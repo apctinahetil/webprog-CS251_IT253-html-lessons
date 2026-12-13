@@ -181,23 +181,47 @@ button{cursor:pointer}
 .tab.subtle.on{color:#fff}
 
 .pane{
-  flex:1;min-height:0;overflow:auto;background:#fff;padding:20px 22px 26px;
-  margin:2px;user-select:text;font-size:13px;line-height:1.58;text-align:center;
+  flex:1;min-height:0;overflow:auto;background:#fff;padding:20px 24px 24px;
+  margin:2px;user-select:text;font-size:13.5px;line-height:1.6;text-align:center;
+  display:flex;flex-direction:column;
 }
-.pane h1{font-size:25px;color:var(--navy);line-height:1.15;margin:2px 0 4px}
+.pane h1{font-size:clamp(22px,2.5vw,30px);color:var(--navy);line-height:1.15;margin:2px 0 6px}
 .pane h2{font-size:18px;color:var(--navy);border-bottom:1px solid #d4d0c8;padding-bottom:4px;margin-bottom:12px;text-align:center}
-.kick{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.06em}
+.kick{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.08em}
 .y2k-divider{
   display:inline-flex;align-items:center;gap:8px;font-size:11px;color:#6c7b96;
-  letter-spacing:.12em;margin:4px 0 10px;
+  letter-spacing:.12em;margin:2px 0 8px;
 }
-.role{font-weight:700;color:#444;margin-bottom:10px}
-.pane p.t{max-width:58ch;margin:0 auto 10px}
+.role{font-weight:700;color:#444;margin-bottom:12px;font-size:13.5px}
+.pane p.t{max-width:58ch;margin:0 auto 12px}
 .two{display:grid;grid-template-columns:1fr;justify-items:center;gap:18px;align-items:start}
-.two.about-wide{grid-template-columns:1fr minmax(185px,230px);text-align:left;justify-items:stretch;align-items:center}
-.two.about-wide p.t{margin-left:0}
-.two.about-wide .btns{justify-content:flex-start}
 .two .wf{width:min(100%,240px)}
+.about-stage{
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;
+  max-width:700px;width:100%;margin:auto;padding:4px 2px;
+}
+.about-hero{
+  display:grid;grid-template-columns:1fr;gap:18px;align-items:center;justify-items:center;text-align:center;
+}
+.about-hero.wide{
+  grid-template-columns:1.35fr 0.85fr;gap:22px;text-align:left;justify-items:stretch;
+}
+.about-hero.wide p.t{margin-left:0;margin-right:0;max-width:none}
+.about-hero.wide .btns{justify-content:flex-start}
+.about-hero.wide .y2k-divider{display:flex;justify-content:flex-start}
+.about-pic-btn{
+  display:block;width:100%;max-width:250px;margin:0 auto;padding:0;
+  border:0;background:none;box-shadow:none;cursor:zoom-in;
+}
+.about-pic-img{
+  display:block;width:100%;max-height:330px;height:auto;object-fit:contain;
+  border:0;outline:0;box-shadow:none;background:transparent;
+}
+.about-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;
+}
+.about-cards .box{padding:11px 10px;font-size:12.5px}
+.about-cards .box b{font-size:16px;margin-bottom:2px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
 .btn98{
   display:inline-flex;align-items:center;gap:5px;padding:4px 12px;
@@ -516,19 +540,24 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
 #lbcap{color:#fff;font-size:12px;margin-top:6px}
 
 .spk{position:fixed;z-index:99;pointer-events:none;font-size:16px}
+.cstar{
+  position:fixed;z-index:199;pointer-events:none;line-height:1;
+  text-shadow:0 0 6px rgba(255,255,255,.9), 0 0 10px rgba(255,158,203,.55);
+  will-change:transform,opacity;
+}
 
 /* Welcome window with popping main pic + minimal Y2K */
 .wl-body{
   background:linear-gradient(180deg,#f5f2eb 0%,#e7eef8 100%);
-  padding:16px 16px 14px;margin:0;flex:1;display:flex;flex-direction:column;justify-content:center;overflow:auto;
+  padding:20px 22px 18px;margin:0;flex:1;display:flex;flex-direction:column;justify-content:center;overflow:auto;
 }
 .wl-card{
-  display:flex;gap:16px;align-items:center;justify-content:center;
+  display:flex;gap:20px;align-items:center;justify-content:center;
 }
 .wl-pic-frame{
-  width:154px;flex:none;background:#fff;padding:6px 6px 12px;
+  width:176px;flex:none;background:#fff;padding:7px 7px 14px;
   border:2px solid #2b2b2b;
-  box-shadow:5px 5px 0 var(--y2k-pink), 7px 7px 0 var(--navy);
+  box-shadow:6px 6px 0 var(--y2k-pink), 8px 8px 0 var(--navy);
   transform:rotate(-2deg);transition:transform .2s ease;position:relative;
 }
 .wl-pic-frame:hover{transform:rotate(0deg) scale(1.03)}
@@ -537,20 +566,20 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
   background:#d8e4f0;border:1px solid #999;
 }
 .wl-pic-tag{
-  display:block;margin-top:5px;text-align:center;
-  font:700 10px/1 "Courier New",monospace;letter-spacing:.08em;color:var(--navy);
+  display:block;margin-top:6px;text-align:center;
+  font:700 11px/1 "Courier New",monospace;letter-spacing:.08em;color:var(--navy);
 }
 .wl-info{flex:1;min-width:0;text-align:left}
 .wl-y2k-badge{
-  display:inline-block;padding:2px 8px;margin-bottom:8px;
-  font:700 10px/1.2 "Courier New",monospace;letter-spacing:.08em;
+  display:inline-block;padding:3px 10px;margin-bottom:10px;
+  font:700 11px/1.2 "Courier New",monospace;letter-spacing:.08em;
   color:var(--navy);background:linear-gradient(90deg,#ffd6ea,#d6ecff);
   border:1px solid #8a9fc0;
 }
-.wl-body h2{font:700 20px/1.18 "Courier New",monospace;margin-bottom:8px;color:#111}
-.wl-body p{font:12px/1.5 "Courier New",monospace;margin-bottom:14px;color:#222}
+.wl-body h2{font:700 25px/1.18 "Courier New",monospace;margin-bottom:10px;color:#111}
+.wl-body p{font:14px/1.55 "Courier New",monospace;margin-bottom:18px;color:#222}
 .wl-btn{
-  display:inline-block;padding:7px 22px;font:700 12px "Courier New",monospace;letter-spacing:.06em;
+  display:inline-block;padding:9px 26px;font:700 13px "Courier New",monospace;letter-spacing:.06em;
   background:linear-gradient(180deg,#ffffff 0%,#d8d8d8 100%);color:#000;
   border-top:2px solid var(--hi);border-left:2px solid var(--hi);
   border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
@@ -867,6 +896,12 @@ const PROJ = [
     imgs:["mc","mc2","mc3","mc4","mc5","mc6","mc7","mc8","mc9"],
     tags:["Digital art","Minecraft","JPCS"],
     d:"Minecraft-themed pin designs for the JPCS computer club: three concept pins and a club mascot in diamond armor, designed to be made into physical pins."
+  },
+  {
+    t:"SOCIT FEST Fiesta Art for Officers ID Design",
+    imgs:["fiesta","f1","f2","f3","f4"],
+    tags:["Digital art","ID Design","SOCIT FEST"],
+    d:"Fiesta-themed character and officer ID card artwork for SOCIT FEST, featuring custom festive illustrations and coordinated officer badge designs."
   }
 ];
 
@@ -937,7 +972,49 @@ function saveNotesToStorage() {
 function lbOpen(src, alt, e) {
   const im = e && e.currentTarget && e.currentTarget.querySelector("img");
   if (im && (!im.complete || !im.naturalWidth)) return;
-  store.lb.src = src; store.lb.alt = alt; store.lb.on = true;
+  store.lb.src = (im && (im.currentSrc || im.src)) || src;
+  store.lb.alt = alt; store.lb.on = true;
+}
+
+function fallbackImg(e, candidates) {
+  const im = e && e.target;
+  if (!im) return;
+  const idx = +(im.dataset.fbIdx || 0) + 1;
+  if (idx < candidates.length) {
+    im.dataset.fbIdx = String(idx);
+    im.src = candidates[idx];
+  } else {
+    im.style.visibility = "hidden";
+  }
+}
+
+function projCandidates(name) {
+  return /\.\w+$/.test(name)
+    ? [B + encodeURI(name)]
+    : [B + encodeURI(name), B + encodeURI(name + ".png"), B + encodeURI(name + ".jpg"), B + encodeURI(name + ".webp")];
+}
+
+function spawnCursorStar(x, y, burst) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const glyphs = ["✦", "★", "✧", "⋆"];
+  const cols = ["#fff59d", "#ff9ecf", "#9fd6ff", "#ffffff"];
+  const n = burst ? 4 : 1;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "cstar";
+    s.textContent = glyphs[(Math.random() * glyphs.length) | 0];
+    const sz = burst ? (11 + Math.random() * 6) : (9 + Math.random() * 5);
+    const col = cols[(Math.random() * cols.length) | 0];
+    s.style.cssText = `left:${x}px;top:${y}px;font-size:${sz}px;color:${col}`;
+    document.body.append(s);
+    const dx = (Math.random() - 0.5) * (burst ? 44 : 18);
+    const dy = burst ? (-14 + Math.random() * 34) : (10 + Math.random() * 16);
+    const rot = (Math.random() - 0.5) * 90;
+    s.animate([
+      { transform: "translate(-50%,-50%) scale(1) rotate(0deg)", opacity: 0.95 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.25) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: burst ? 620 : 540, easing: "ease-out" }).onfinish = () => s.remove();
+  }
 }
 
 function spark(x, y, ch) {
@@ -1827,33 +1904,50 @@ const PhotoBooth = {
 const SecComps = {
   "sec-about": {
     props: ["winW"],
-    components: { Frame },
+    setup() {
+      const aboutPicList = [
+        B + "aboutmepic.png",
+        B + "aboutmepic.jpg",
+        B + "aboutmepic",
+        B + "aboutmepic.webp",
+        B + "pic1.png"
+      ];
+      return {
+        aboutPicList,
+        open: lbOpen,
+        onPicErr: e => fallbackImg(e, aboutPicList)
+      };
+    },
     computed: {
-      isWide() { return (this.winW || 600) >= 540; }
+      isWide() { return (this.winW || 600) >= 520; }
     },
     methods: {
       playMusic() { this.$root.playMusic(); },
       go(id) { this.$root.go(id); }
     },
-    template: `<div class="two" :class="{ 'about-wide': isWide }">
-      <div>
-        <p class="kick">Hello, I’m</p>
-        <h1>Martina Mae Trisha N. Hetil</h1>
-        <div class="y2k-divider">★ · ✦ · ★</div>
-        <p class="role">Computer Science student · artist · cat caretaker</p>
-        <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
-        <div class="btns">
-          <button class="btn98" @click="playMusic">▶ Play Adrianne Lenker</button>
-          <button class="btn98" @click="go('cats')">🐈 Meet my cats</button>
-          <a class="btn98" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
+    template: `<div class="about-stage">
+      <div class="about-hero" :class="{ wide: isWide }">
+        <div>
+          <p class="kick">Hello, I’m</p>
+          <h1>Martina Mae Trisha N. Hetil</h1>
+          <div class="y2k-divider">★ · ✦ · ★</div>
+          <p class="role">Computer Science student · artist · cat caretaker</p>
+          <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
+          <div class="btns">
+            <button class="btn98" @click="playMusic">▶ Play Adrianne Lenker</button>
+            <button class="btn98" @click="go('cats')">🐈 Meet my cats</button>
+            <a class="btn98" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
+          </div>
         </div>
-        <div class="cards">
-          <div class="box"><b>2nd year</b>BS Computer Science</div>
-          <div class="box"><b>10</b>cats at home</div>
-          <div class="box"><b>JPCS</b>computer club member</div>
-        </div>
+        <button class="about-pic-btn" aria-label="Open Tina portrait" @click="open(aboutPicList[0], 'Tina portrait', $event)">
+          <img class="about-pic-img" :src="aboutPicList[0]" alt="Portrait of Tina" data-fb="1" @error="onPicErr">
+        </button>
       </div>
-      <Frame f="pic1.png" title="tina.jpg" alt="Portrait of Tina with long dark curly hair in a black blazer" ratio="15/16" pos="top" />
+      <div class="about-cards">
+        <div class="box"><b>2nd year</b>BS Computer Science</div>
+        <div class="box"><b>10</b>cats at home</div>
+        <div class="box"><b>JPCS</b>computer club member</div>
+      </div>
     </div>`
   },
   "sec-education": {
@@ -1884,17 +1978,24 @@ const SecComps = {
       </div>`
   },
   "sec-projects": {
-    setup() { return { PROJ, B, open: lbOpen }; },
+    setup() {
+      return {
+        PROJ,
+        open: lbOpen,
+        firstSrc: name => projCandidates(name)[0],
+        onImgErr: (e, name) => fallbackImg(e, projCandidates(name))
+      };
+    },
     template: `<h2>Projects</h2>
       <div class="projs">
         <article class="proj" v-for="p in PROJ" :key="p.t">
-          <button class="wb slot" style="aspect-ratio:16/10" :aria-label="'Open ' + p.t + ' preview 1'" @click="open(B + p.imgs[0], p.t + ' preview 1', $event)">
+          <button class="wb slot" style="aspect-ratio:16/10" :aria-label="'Open ' + p.t + ' preview 1'" @click="open(firstSrc(p.imgs[0]), p.t + ' preview 1', $event)">
             <span class="ph">🖼️<br>Preview coming soon</span>
-            <img :src="B + p.imgs[0]" :alt="p.t + ' preview 1'">
+            <img :src="firstSrc(p.imgs[0])" :alt="p.t + ' preview 1'" data-fb="1" @error="onImgErr($event, p.imgs[0])">
           </button>
           <div class="thumbs" v-if="p.imgs.length > 1">
-            <button class="wb" v-for="(f, n) in p.imgs.slice(1)" :key="f" :aria-label="'Open ' + p.t + ' preview ' + (n + 2)" @click="open(B + f, p.t + ' preview ' + (n + 2), $event)">
-              <img :src="B + f" :alt="p.t + ' preview ' + (n + 2)">
+            <button class="wb" v-for="(f, n) in p.imgs.slice(1)" :key="f" :aria-label="'Open ' + p.t + ' preview ' + (n + 2)" @click="open(firstSrc(f), p.t + ' preview ' + (n + 2), $event)">
+              <img :src="firstSrc(f)" :alt="p.t + ' preview ' + (n + 2)" data-fb="1" @error="onImgErr($event, f)">
             </button>
           </div>
           <div class="pbody">
@@ -1906,7 +2007,6 @@ const SecComps = {
       </div>`
   },
   "sec-hobbies": {
-    components: { Frame },
     setup() {
       return {
         items: [
@@ -1918,13 +2018,10 @@ const SecComps = {
       };
     },
     template: `<h2>Hobbies &amp; interests</h2>
-      <div class="two">
-        <div class="cards" style="grid-template-columns:1fr 1fr">
-          <div class="box" v-for="h in items" :key="h[1]">{{ h[0] }}<b>{{ h[1] }}</b>{{ h[2] }}</div>
-        </div>
-        <Frame f="pic5.png" title="beach.png" alt="Person sitting on a sandy beach looking out at the sea" ratio="1/1" pos="center" />
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));max-width:520px;margin:0 auto">
+        <div class="box" v-for="h in items" :key="h[1]">{{ h[0] }}<b>{{ h[1] }}</b>{{ h[2] }}</div>
       </div>
-      <h2 style="margin-top:22px">Goals in life / dream</h2>
+      <h2 style="margin-top:26px">Goals in life / dream</h2>
       <p class="goal">Financial and mental stability, and happiness.</p>
       <p class="t" style="margin-top:12px">Try doodling in MS Paint or listening to Adrianne Lenker in the Media Player while browsing.</p>`
   },
@@ -2103,7 +2200,7 @@ createApp({
       port:    { x: 334, y: 18,  w: 760, h: 660, minW: 340, minH: 280, open: false, max: false, z: 15, taskLabel: "💻 Tina’s Portfolio" },
       paint:   { x: 970, y: 20,  w: 290, h: 304, minW: 250, minH: 230, open: false, max: false, z: 11, taskLabel: "🎨 untitled - Paint" },
       wmp:     { x: 970, y: 338, w: 290, h: 152, minW: 250, minH: 144, open: false, max: false, z: 12, taskLabel: "🎵 Media Player" },
-      welcome: { x: 400, y: 160, w: 440, h: 286, minW: 300, minH: 220, open: true,  max: false, z: 60, taskLabel: "" }
+      welcome: { x: 400, y: 160, w: 540, h: 350, minW: 320, minH: 260, open: true,  max: false, z: 60, taskLabel: "" }
     });
 
     function layoutWindows() {
@@ -2113,10 +2210,10 @@ createApp({
         wins.booth.x = 10; wins.booth.y = 18; wins.booth.w = Math.min(260, vw - 20); wins.booth.h = Math.min(500, vh - 68);
         wins.paint.x = 14; wins.paint.y = 28; wins.paint.w = Math.min(300, vw - 28); wins.paint.h = 304;
         wins.wmp.x = 10; wins.wmp.y = Math.max(60, vh - 190); wins.wmp.w = vw - 20; wins.wmp.h = 152;
-        wins.welcome.w = Math.min(380, vw - 20);
-        wins.welcome.h = Math.min(360, vh - 60);
+        wins.welcome.w = Math.min(420, vw - 20);
+        wins.welcome.h = Math.min(430, vh - 56);
         wins.welcome.x = Math.round((vw - wins.welcome.w) / 2);
-        wins.welcome.y = Math.max(16, Math.round((vh - wins.welcome.h) / 2) - 16);
+        wins.welcome.y = Math.max(14, Math.round((vh - wins.welcome.h) / 2) - 14);
         return;
       }
 
@@ -2141,8 +2238,8 @@ createApp({
       wins.port.x = Math.round(leftEdge + (availW - portW) / 2);
       wins.port.y = 18;
 
-      wins.welcome.w = Math.min(440, vw - 24);
-      wins.welcome.h = Math.min(286, vh - 60);
+      wins.welcome.w = Math.min(540, vw - 24);
+      wins.welcome.h = Math.min(350, vh - 54);
       wins.welcome.x = Math.round((vw - wins.welcome.w) / 2);
       wins.welcome.y = Math.max(20, Math.round((vh - wins.welcome.h) / 2) - 18);
     }
@@ -2303,6 +2400,14 @@ createApp({
     const onDocClick = e => {
       if (!e.target.closest("#sm,#start")) store.smOpen = false;
     };
+    let lastStarAt = 0;
+    const onStarMove = e => {
+      const now = performance.now();
+      if (now - lastStarAt < 42) return;
+      lastStarAt = now;
+      spawnCursorStar(e.clientX, e.clientY, false);
+    };
+    const onStarDown = e => spawnCursorStar(e.clientX, e.clientY, true);
 
     let clockTimer = null;
     onMounted(() => {
@@ -2313,12 +2418,16 @@ createApp({
       addEventListener("hashchange", route);
       addEventListener("keydown", onKey);
       document.addEventListener("click", onDocClick);
+      document.addEventListener("pointermove", onStarMove, { passive: true });
+      document.addEventListener("pointerdown", onStarDown, { passive: true });
     });
     onUnmounted(() => {
       if (clockTimer) clearInterval(clockTimer);
       removeEventListener("hashchange", route);
       removeEventListener("keydown", onKey);
       document.removeEventListener("click", onDocClick);
+      document.removeEventListener("pointermove", onStarMove);
+      document.removeEventListener("pointerdown", onStarDown);
     });
 
     return {
