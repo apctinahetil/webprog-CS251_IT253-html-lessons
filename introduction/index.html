@@ -207,6 +207,8 @@ button.chip.on{background:var(--navy);color:#fff}
 .tag{display:inline-block;margin:0 4px 4px 0;padding:1px 7px;background:#e4e2dc;border:1px solid #b8b5ab;font-size:11px}
 .slot .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#555;font-size:12px;font-weight:700}
 .slot img{position:absolute;inset:0;z-index:1}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;padding:6px 10px 0}
+.thumbs .wb{aspect-ratio:1/1}
 
 .gb{display:grid;grid-template-columns:minmax(180px,220px) 1fr;gap:16px}
 .gb label{display:block;font-weight:700;margin-bottom:8px;font-size:12px}
@@ -400,6 +402,14 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
   .tk{min-width:60px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Welcome window */
+#w-welcome{left:calc(50% - min(170px,50vw - 10px));top:calc(50% - 120px);width:min(340px,calc(100vw - 20px));z-index:60}
+#w-welcome .wl-body{background:#e8e4dc;padding:18px 16px 16px;margin:0}
+#w-welcome h2{font:700 20px/1.2 "Courier New",monospace;margin-bottom:12px;color:#111}
+#w-welcome p{font:12px/1.5 "Courier New",monospace;margin-bottom:16px;color:#222}
+#w-welcome .wl-btn{display:block;margin:0 auto;padding:7px 22px;font:700 12px "Courier New",monospace;letter-spacing:.06em;background:var(--face);color:#000;border-top:2px solid var(--hi);border-left:2px solid var(--hi);border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);box-shadow:inset -1px -1px 0 var(--shadow)}
+#w-welcome .wl-btn:active{border-top-color:var(--dark);border-left-color:var(--dark);border-right-color:var(--hi);border-bottom-color:var(--hi)}
 </style>
 </head>
 <body>
@@ -622,6 +632,23 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
   </div>
 </div>
 
+<!-- Welcome Window -->
+<section class="win bevel-out active" id="w-welcome" aria-label="Welcome">
+  <div class="tb" data-drag="w-welcome">
+    <span class="t">Martina Mae Trisha N. Hetil</span>
+    <span class="tbtn">
+      <button data-win="min:w-welcome" aria-label="Minimize">_</button>
+      <button data-win="max:w-welcome" aria-label="Maximize">□</button>
+      <button data-win="min:w-welcome" aria-label="Close">✕</button>
+    </span>
+  </div>
+  <div class="wl-body bevel-in">
+    <h2>Welcome to My Profile!</h2>
+    <p>Explore my personal computer to learn more about me. Open the apps and tabs to discover my work, cats, and interests.</p>
+    <button class="wl-btn" id="wl-go" data-win="min:w-welcome">LET'S GO!</button>
+  </div>
+</section>
+
 <script>
 const $ = s => document.querySelector(s);
 const B = "https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/";
@@ -644,13 +671,13 @@ const fr = (f, title, alt, ratio, pos) => `
 const PROJ = [
   {
     t:"KLIMAWEAR",
-    img:"klimawear.png",
+    imgs:["klimawear1","klimawear2"],
     tags:["E-commerce","UI/UX","Prototype"],
     d:"A smart adaptive clothing brand concept with an e-commerce site and an interactive mobile app demo. The clothes both cool and warm, made for unpredictable weather. The design takes cues from smart health watches, turning sensor data into simple, glanceable status."
   },
   {
     t:"JPCS Minecraft Pins",
-    img:"jpcs-pins.png",
+    imgs:["mc","mc2","mc3","mc4","mc5","mc6","mc7","mc8","mc9"],
     tags:["Digital art","Minecraft","JPCS"],
     d:"Minecraft-themed pin designs for the JPCS computer club: three concept pins and a club mascot in diamond armor, designed to be made into physical pins."
   }
@@ -697,7 +724,6 @@ const T = [
             </tbody>
           </table>
         </div>
-        ${fr("pic4","memories.jpg","Photo of a person in a black shirt standing by green leaves","3/4","top")}
       </div>`
   },
   {
@@ -724,10 +750,11 @@ const T = [
       <div class="projs">
         ${PROJ.map(p => `
           <article class="proj">
-            <button class="wb slot" data-lb="${B+p.img}" data-alt="${p.t} preview" style="aspect-ratio:16/10" aria-label="Open ${p.t} preview">
+            <button class="wb slot" data-lb="${B+p.imgs[0]}" data-alt="${p.t} preview 1" style="aspect-ratio:16/10" aria-label="Open ${p.t} preview 1">
               <span class="ph">🖼️<br>Preview coming soon</span>
-              <img src="${B+p.img}" alt="${p.t} preview">
+              <img src="${B+p.imgs[0]}" alt="${p.t} preview 1">
             </button>
+            ${p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.slice(1).map((f,n) => `<button class="wb" data-lb="${B+f}" data-alt="${p.t} preview ${n+2}" aria-label="Open ${p.t} preview ${n+2}"><img src="${B+f}" alt="${p.t} preview ${n+2}"></button>`).join("")}</div>` : ""}
             <div class="pbody">
               <h3>${p.t}</h3>
               <p>${p.d}</p>
@@ -832,7 +859,7 @@ const gi = id => T.findIndex(s => s.id === id);
 
 T.forEach((s, k) => {
   const b = document.createElement("button");
-  b.className = "tab"; b.textContent = `${s.i} ${s.t}`;
+  b.className = "tab"; b.textContent = s.t;
   b.onclick = () => go(k);
   $("#tabs").append(b);
 
@@ -1324,6 +1351,10 @@ function game(c) {
 
 updateTrackMeta();
 route();
+
+/* ---------- Welcome window ---------- */
+focusWin("w-welcome");
+document.querySelectorAll('#w-welcome [data-win^="min"]').forEach(b => b.addEventListener("click", () => focusWin("w-port")));
 </script>
 </body>
 </html>
