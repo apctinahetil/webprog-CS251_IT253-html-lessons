@@ -1187,10 +1187,17 @@ const WinResizers = {
 
 const Frame = {
   props: ["f", "title", "alt", "ratio", "pos"],
-  setup(p) { return { src: computed(() => B + p.f), open: lbOpen }; },
+  setup(p) {
+    const list = computed(() => projCandidates(p.f));
+    return {
+      src: computed(() => list.value[0]),
+      open: lbOpen,
+      onErr: e => fallbackImg(e, list.value)
+    };
+  },
   template: `<figure class="wf">
     <button class="wb" :style="{ aspectRatio: ratio }" :aria-label="'Open ' + alt" @click="open(src, alt, $event)">
-      <img :src="src" :alt="alt" :style="{ objectPosition: pos || 'center' }">
+      <img :src="src" :alt="alt" :style="{ objectPosition: pos || 'center' }" data-fb="1" @error="onErr">
     </button>
   </figure>`
 };
@@ -2111,7 +2118,9 @@ const SecComps = {
           ["pic5.png", "beach.png", "Person on a sandy beach by the sea", "1/1", "center"],
           ["pic2.png", "my-cats.png", "My multi-cat household", "16/9", "center"],
           ["pic4", "leaves.jpg", "Person in a black shirt by green leaves", "3/4", "top"],
-          ["pic3.png", "cutout.png", "Cut-out portrait of Tina", "15/16", "top"]
+          ["pic3.png", "cutout.png", "Cut-out portrait of Tina", "15/16", "top"],
+          ["ppg", "ppg", "PPG artwork / photo", "1/1", "center"],
+          ["leo&me", "leo&me", "Leo and me", "3/4", "center"]
         ]
       };
     },
@@ -2722,3 +2731,4 @@ createApp({
 </script>
 </body>
 </html>
+
