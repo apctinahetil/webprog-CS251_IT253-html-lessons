@@ -125,7 +125,7 @@ button{cursor:pointer}
 .dd hr{border:0;border-top:1px solid var(--shadow);border-bottom:1px solid var(--hi);margin:3px 2px}
 
 /* Portfolio Window (left-center) */
-#w-port{left:108px;top:24px;width:min(660px,calc(100vw - 440px));height:min(580px,calc(100vh - 68px))}
+#w-port{left:calc(50% - min(310px,(100vw - 640px) / 2));top:24px;width:min(620px,calc(100vw - 640px));height:min(580px,calc(100vh - 68px))}
 .addr-bar{
   display:flex;align-items:center;gap:6px;padding:3px 6px;
   background:var(--face);border-top:1px solid var(--hi);border-bottom:1px solid var(--shadow);
@@ -136,7 +136,7 @@ button{cursor:pointer}
   box-shadow:inset 1px 1px 0 var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .tabs{
-  display:flex;flex-wrap:wrap;gap:3px;padding:4px 6px;background:var(--face);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px 6px;background:var(--face);
   border-top:1px solid var(--hi);border-bottom:1px solid var(--shadow);
 }
 .tab{
@@ -456,6 +456,25 @@ canvas.g{margin:0 auto}
 .gb input[hidden]{display:none}
 .booth-err{font-size:11.5px;color:#a00;margin-top:6px}
 .note-pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+
+/* Photo Booth window */
+#w-booth{left:calc(50% + 30px);top:46px;width:min(440px,calc(100vw - 20px))}
+#booth-app{display:flex;flex-direction:column;flex:1;min-height:0}
+.bt-body{display:flex;gap:10px;padding:8px;flex-wrap:wrap;background:var(--face);overflow:auto}
+.bt-main{flex:1;min-width:230px}
+.bt-main .btns{margin:8px 0 0;justify-content:center}
+.bt-tip,.booth-err{margin:8px 0 0;text-align:center}
+.bt-strip{width:112px;flex:none;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center;align-self:flex-start;background:#f4efe6;
+  border-top:2px solid var(--shadow);border-left:2px solid var(--shadow);border-right:2px solid var(--hi);border-bottom:2px solid var(--hi)}
+.bt-slot{width:100%;aspect-ratio:4/3;background:#d6d0c4;display:grid;place-items:center;color:#8a8478;font:700 18px Tahoma,sans-serif;overflow:hidden}
+.bt-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.bt-final{width:100%;height:auto;display:block}
+.booth-shot{position:absolute;left:6px;top:6px;padding:1px 6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px}
+.gb-booth{text-align:center;margin-bottom:12px}
+.gb-strip{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px;font-size:12px}
+.gb-strip img{width:64px;height:auto;border:1px solid #aaa;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.note-pic{aspect-ratio:auto;height:auto;object-fit:contain;cursor:zoom-in;background:#fff}
+@media(max-width:960px){#w-booth{left:10px;top:20px;width:calc(100vw - 20px)}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
 <script>window.Vue||document.write('<script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"><\/script>')</script>
@@ -483,6 +502,7 @@ canvas.g{margin:0 auto}
         <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">Open GitHub…</a>
         <button data-open-now="paint">Open MS Paint</button>
         <button data-open-now="wmp">Open Media Player</button>
+        <button data-open-now="booth">Open Photo Booth</button>
         <hr>
         <button data-win="min:w-port">Minimize</button>
       </div>
@@ -628,6 +648,19 @@ canvas.g{margin:0 auto}
   </div>
 </section>
 
+<!-- Photo Booth Window -->
+<section class="win bevel-out hid" id="w-booth" style="z-index:13">
+  <div class="tb" data-drag="w-booth">
+    <span class="ico">📸</span>
+    <span class="t">Photo Booth</span>
+    <span class="tbtn">
+      <button data-win="min:w-booth" aria-label="Minimize Photo Booth">_</button>
+      <button data-win="min:w-booth" aria-label="Close Photo Booth">✕</button>
+    </span>
+  </div>
+  <div id="booth-app" v-cloak></div>
+</section>
+
 <!-- Start Menu & Taskbar -->
 <div id="sm-app" v-cloak></div>
 
@@ -638,6 +671,7 @@ canvas.g{margin:0 auto}
     <button class="tk active" data-task="w-port">💻 Tina’s Portfolio</button>
     <button class="tk" data-task="w-paint">🎨 untitled - Paint</button>
     <button class="tk" data-task="w-wmp">🎵 Media Player</button>
+    <button class="tk" data-task="w-booth">📸 Photo Booth</button>
   </div>
   <div class="tray">
     <span title="Volume">🔊</span>
@@ -670,7 +704,7 @@ canvas.g{margin:0 auto}
 <script>
 const $ = s => document.querySelector(s);
 const { createApp, reactive, computed, nextTick } = Vue;
-const store = reactive({ cur: "about", n: 0, status: "Done", smOpen: false, lb: { on: false, src: "", alt: "" }, time: "", date: "" });
+const store = reactive({ cur: "about", n: 0, status: "Done", smOpen: false, strip: "", lb: { on: false, src: "", alt: "" }, time: "", date: "" });
 const B = "https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/";
 const esc = s => s.replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
 const cats = ["Gelo","Lily","Mamoy","Jiji","Bingbing","Maomao","Mimi","Chichi","Kyatkyat","Twinkle"];
@@ -1138,7 +1172,7 @@ const PROJ = [
 const ICONS = [
   { e:"💻", l:"About Me", g:"about" }, { e:"💼", l:"Projects", g:"projects" }, { e:"🐈", l:"My Cats", g:"cats" },
   { e:"🖼️", l:"Photos", g:"gallery" }, { e:"🎮", l:"Cat Runner", g:"cats" }, { e:"🎨", l:"MS Paint", open:"paint" },
-  { e:"🎵", l:"Media Player", open:"wmp" }, { e:"🌐", l:"My GitHub", url:"https://github.com/apctinahetil" }, { e:"🗑️", l:"Recycle Bin", bin:true }
+  { e:"🎵", l:"Media Player", open:"wmp" }, { e:"📸", l:"Photo Booth", open:"booth" }, { e:"🌐", l:"My GitHub", url:"https://github.com/apctinahetil" }, { e:"🗑️", l:"Recycle Bin", bin:true }
 ];
 const gi = id => id;
 function go(id) { const h = "#" + id; location.hash === h ? route() : location.hash = h; }
@@ -1281,57 +1315,14 @@ const SecComps = {
     data() {
       let L = [];
       try { L = JSON.parse(localStorage.getItem("gbook") || "[]"); } catch (e) {}
-      return { L, n: "", m: "", photo: "", cam: false, count: 0, err: "", flash: false, seed: [{ n: "Tina", m: "Welcome to my corner of the internet! 🐈" }] };
+      return { L, n: "", m: "", seed: [{ n: "Tina", m: "Welcome to my corner of the internet! 🐈" }] };
     },
-    computed: { all() { return [...this.L, ...this.seed]; } },
+    computed: { all() { return [...this.L, ...this.seed]; }, strip() { return store.strip; } },
     methods: {
       isPic(p) { return typeof p === "string" && p.startsWith("data:image/jpeg;base64,"); },
-      async openCam() {
-        this.err = "";
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.err = "This browser can't open a camera. Try uploading a selfie instead."; return; }
-        try {
-          this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
-          this.cam = true; this.photo = "";
-          await this.$nextTick();
-          this.$refs.vid.srcObject = this.stream;
-          await this.$refs.vid.play().catch(() => {});
-        } catch (e) { this.err = "Couldn't open the camera. Please allow camera access, or upload a selfie instead."; }
-      },
-      closeCam() {
-        clearInterval(this.timer); this.count = 0;
-        if (this.stream) this.stream.getTracks().forEach(t => t.stop());
-        this.stream = null; this.cam = false;
-      },
-      snap() {
-        if (this.count) return;
-        this.count = 3;
-        this.timer = setInterval(() => {
-          this.count--;
-          if (this.count <= 0) { clearInterval(this.timer); this.count = 0; this.shoot(); }
-        }, 800);
-      },
-      draw(src, w, h, mirror) {
-        const c = document.createElement("canvas"); c.width = 320; c.height = 240;
-        const x = c.getContext("2d"), r = Math.max(320 / w, 240 / h), dw = w * r, dh = h * r;
-        if (mirror) { x.translate(320, 0); x.scale(-1, 1); }
-        x.drawImage(src, (320 - dw) / 2, (240 - dh) / 2, dw, dh);
-        this.photo = c.toDataURL("image/jpeg", 0.72);
-      },
-      shoot() {
-        const v = this.$refs.vid;
-        if (!v || !v.videoWidth) { this.closeCam(); return; }
-        this.draw(v, v.videoWidth, v.videoHeight, true);
-        this.flash = true; setTimeout(() => (this.flash = false), 250);
-        this.closeCam();
-      },
-      pickFile(e) {
-        const f = e.target.files && e.target.files[0]; e.target.value = "";
-        if (!f || !f.type.startsWith("image/")) return;
-        const url = URL.createObjectURL(f), im = new Image();
-        im.onload = () => { this.closeCam(); this.draw(im, im.naturalWidth, im.naturalHeight, false); URL.revokeObjectURL(url); };
-        im.onerror = () => { this.err = "That file couldn't be opened."; URL.revokeObjectURL(url); };
-        im.src = url;
-      },
+      openBooth() { focusWin("w-booth"); },
+      clearStrip() { store.strip = ""; },
+      zoom(x) { lbOpen(x.p, "Photo strip from " + x.n); },
       save() {
         try { localStorage.setItem("gbook", JSON.stringify(this.L)); return; } catch (er) {}
         this.L.forEach((x, i) => { if (i > 2) delete x.p; });
@@ -1339,40 +1330,27 @@ const SecComps = {
       },
       sign() {
         const note = { n: this.n.trim(), m: this.m.trim() };
-        if (this.photo) note.p = this.photo;
+        if (store.strip) note.p = store.strip;
         this.L.unshift(note);
         this.L = this.L.slice(0, 30);
         this.save();
-        this.n = this.m = ""; this.photo = ""; store.status = "Guestbook signed!";
+        this.n = this.m = ""; store.strip = ""; store.status = "Guestbook signed!";
       }
     },
-    unmounted() { this.closeCam(); },
     template: `<h2>Guestbook</h2>
       <div class="gb">
-        <div class="booth">
-          <div class="booth-screen">
-            <video v-show="cam" ref="vid" playsinline muted></video>
-            <img v-if="!cam && photo" :src="photo" alt="Your selfie">
-            <div v-if="!cam && !photo" class="booth-empty">📷<br>Photo booth</div>
-            <div v-if="count" class="booth-count">{{ count }}</div>
-            <div v-if="flash" class="booth-flash"></div>
-          </div>
-          <div class="btns">
-            <button type="button" class="btn98" v-if="!cam" @click="openCam">📷 {{ photo ? 'Retake' : 'Open camera' }}</button>
-            <button type="button" class="btn98" v-if="cam" @click="snap" :disabled="count > 0">📸 Take photo</button>
-            <button type="button" class="btn98" v-if="cam" @click="closeCam">Cancel</button>
-            <label class="btn98" v-if="!cam">Upload selfie<input type="file" accept="image/*" capture="user" hidden @change="pickFile"></label>
-            <button type="button" class="btn98" v-if="photo && !cam" @click="photo = ''">Remove photo</button>
-          </div>
-          <p class="t booth-err" v-if="err">{{ err }}</p>
+        <div class="gb-booth">
+          <button type="button" class="btn98" @click="openBooth">📸 Open Photo Booth</button>
+          <p class="t fine">Take a 4-photo strip in the Photo Booth window and leave it here.</p>
+          <div class="gb-strip" v-if="strip"><img :src="strip" alt="Your photo strip"><div>Your strip is attached.<br><button type="button" class="btn98" @click="clearStrip">Remove strip</button></div></div>
         </div>
         <form @submit.prevent="sign">
           <label>Your name<input v-model="n" maxlength="30" required></label>
           <label>Leave a note<textarea v-model="m" maxlength="140" rows="4" required></textarea></label>
-          <button class="btn98" type="submit">✍ Sign guestbook{{ photo ? ' with selfie' : '' }}</button>
-          <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser. Your photo never leaves your device.</p>
+          <button class="btn98" type="submit">✍ Sign guestbook{{ strip ? ' with photo strip' : '' }}</button>
+          <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser. Your photos never leave your device.</p>
         </form>
-        <div class="notes"><div class="note" v-for="(x, i) in all" :key="i"><img v-if="isPic(x.p)" class="note-pic" :src="x.p" :alt="'Selfie from ' + x.n"><b>{{ x.n }}</b><br>{{ x.m }}</div></div>
+        <div class="notes"><div class="note" v-for="(x, i) in all" :key="i"><img v-if="isPic(x.p)" class="note-pic" :src="x.p" :alt="'Photo strip from ' + x.n" @click="zoom(x)"><b>{{ x.n }}</b><br>{{ x.m }}</div></div>
       </div>`
   }
 };
@@ -1406,6 +1384,7 @@ mount("#sm-app", {
       <hr>
       <button data-open-now="paint">🎨 MS Paint</button>
       <button data-open-now="wmp">🎵 Windows Media Player</button>
+      <button data-open-now="booth">📸 Photo Booth</button>
       <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
     </div>
   </div>`
@@ -1422,6 +1401,130 @@ mount("#lb-app", {
     </div>
   </div>`
 });
+const Booth = {
+  data() { return { cam: false, busy: false, count: 0, shot: 0, shots: [], strip: "", flash: false, err: "", bw: false }; },
+  computed: { statusText() { return this.err ? "Camera problem" : this.busy ? "Shot " + this.shot + " of 4" : this.strip ? "Strip ready" : this.cam ? "Camera on" : "Ready"; } },
+  mounted() {
+    const w = document.getElementById("w-booth");
+    this.obs = new MutationObserver(() => { if (w.classList.contains("hid")) this.cancel(); });
+    this.obs.observe(w, { attributes: true, attributeFilter: ["class"] });
+  },
+  unmounted() { this.obs && this.obs.disconnect(); this.cancel(); },
+  methods: {
+    sleep(ms) { return new Promise(r => setTimeout(r, ms)); },
+    act(e, fn) { e.currentTarget.blur(); fn(); },
+    async startCam() {
+      this.err = "";
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.err = "This browser can't open a camera. Try uploading photos instead."; return false; }
+      try {
+        this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+        this.cam = true;
+        await this.$nextTick();
+        this.$refs.vid.srcObject = this.stream;
+        await this.$refs.vid.play().catch(() => {});
+        return true;
+      } catch (e) { this.err = "Couldn't open the camera. Allow camera access, or upload photos instead."; return false; }
+    },
+    closeCam() { if (this.stream) this.stream.getTracks().forEach(t => t.stop()); this.stream = null; this.cam = false; },
+    cancel() { this.cancelled = true; this.closeCam(); this.count = 0; },
+    frame(src, w, h, mirror) {
+      const c = document.createElement("canvas"); c.width = 260; c.height = 195;
+      const x = c.getContext("2d"), r = Math.max(260 / w, 195 / h), dw = w * r, dh = h * r;
+      if (this.bw) x.filter = "grayscale(1) contrast(1.1)";
+      if (mirror) { x.translate(260, 0); x.scale(-1, 1); }
+      x.drawImage(src, (260 - dw) / 2, (195 - dh) / 2, dw, dh);
+      return c;
+    },
+    async run() {
+      if (this.busy) return;
+      this.strip = ""; this.shots = []; this.cancelled = false;
+      if (!this.cam && !(await this.startCam())) return;
+      this.busy = true;
+      const frames = [];
+      for (let i = 0; i < 4 && !this.cancelled; i++) {
+        this.shot = i + 1;
+        for (let c = 3; c > 0 && !this.cancelled; c--) { this.count = c; await this.sleep(750); }
+        this.count = 0;
+        const v = this.$refs.vid;
+        if (this.cancelled || !v || !v.videoWidth) break;
+        const cv = this.frame(v, v.videoWidth, v.videoHeight, true);
+        frames.push(cv); this.shots.push(cv.toDataURL("image/jpeg", 0.6));
+        this.flash = true; setTimeout(() => (this.flash = false), 220);
+        await this.sleep(450);
+      }
+      this.busy = false; this.shot = 0; this.closeCam();
+      if (frames.length === 4) this.compose(frames); else this.shots = [];
+    },
+    compose(frames) {
+      const W = 300, P = 20, fw = 260, fh = 195, gap = 14, foot = 66, H = P + 4 * fh + 3 * gap + foot;
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d");
+      x.fillStyle = "#f4efe6"; x.fillRect(0, 0, W, H);
+      frames.forEach((f, i) => { const y = P + i * (fh + gap); x.fillStyle = "#fff"; x.fillRect(P - 4, y - 4, fw + 8, fh + 8); x.drawImage(f, P, y); });
+      x.fillStyle = "#3a3a3a"; x.textAlign = "center";
+      x.font = "bold 17px 'Courier New',monospace"; x.fillText("TINA'S PHOTO BOOTH", W / 2, H - 36);
+      x.font = "13px 'Courier New',monospace"; x.fillText(new Date().toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" }), W / 2, H - 16);
+      this.strip = c.toDataURL("image/jpeg", 0.82); this.shots = [];
+    },
+    pickFiles(e) {
+      const files = [...(e.target.files || [])].filter(f => f.type.startsWith("image/")).slice(0, 4); e.target.value = "";
+      if (!files.length) return;
+      this.strip = ""; this.err = "";
+      Promise.all(files.map(f => new Promise(res => {
+        const u = URL.createObjectURL(f), im = new Image();
+        im.onload = () => { const c = this.frame(im, im.naturalWidth, im.naturalHeight, false); URL.revokeObjectURL(u); res(c); };
+        im.onerror = () => { URL.revokeObjectURL(u); res(null); };
+        im.src = u;
+      }))).then(list => {
+        list = list.filter(Boolean);
+        if (!list.length) { this.err = "Those files couldn't be opened."; return; }
+        const f4 = []; for (let i = 0; i < 4; i++) f4.push(list[i % list.length]);
+        this.compose(f4);
+      });
+    },
+    useIt() { store.strip = this.strip; go("guestbook"); focusWin("w-port"); store.status = "Photo strip attached — sign the guestbook!"; }
+  },
+  template: `<div class="mb">
+      <div class="m"><button>File</button><div class="dd">
+        <button @click="act($event, run)">Take new strip</button>
+        <button :disabled="!strip" @click="act($event, useIt)">Leave strip in guestbook</button>
+        <hr><button data-win="min:w-booth">Close</button>
+      </div></div>
+      <div class="m"><button>Options</button><div class="dd">
+        <button @click="act($event, () => (bw = !bw))"><span>Black & white</span><span>{{ bw ? '✓' : '' }}</span></button>
+      </div></div>
+    </div>
+    <div class="bt-body">
+      <div class="bt-main">
+        <div class="booth-screen">
+          <video v-show="cam" ref="vid" playsinline muted></video>
+          <div v-if="!cam" class="booth-empty">📷<br>{{ strip ? 'Strip ready!' : 'Photo booth' }}</div>
+          <div v-if="count" class="booth-count">{{ count }}</div>
+          <div v-if="busy && !count" class="booth-shot">Shot {{ shot }} / 4</div>
+          <div v-if="flash" class="booth-flash"></div>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn98" v-if="!busy" @click="run">📸 {{ strip ? 'Retake strip' : 'Take 4 photos' }}</button>
+          <button type="button" class="btn98" v-if="busy" @click="cancel">Cancel</button>
+          <label class="btn98" v-if="!busy">Upload photos<input type="file" accept="image/*" multiple hidden @change="pickFiles"></label>
+        </div>
+        <div class="btns" v-if="strip">
+          <a class="btn98" :href="strip" download="tina-photo-strip.jpg">Save strip</a>
+          <button type="button" class="btn98" @click="useIt">✍ Leave in guestbook</button>
+        </div>
+        <p class="booth-err" v-if="err">{{ err }}</p>
+        <p class="fine bt-tip" v-else>Get ready to pose: 4 photos, 3-second countdown each.</p>
+      </div>
+      <div class="bt-strip">
+        <img v-if="strip" class="bt-final" :src="strip" alt="Your photo strip">
+        <template v-else>
+          <div class="bt-slot" v-for="i in 4" :key="i"><img v-if="shots[i - 1]" :src="shots[i - 1]" alt=""><span v-else>{{ i }}</span></div>
+        </template>
+      </div>
+    </div>
+    <div class="status-bar"><span class="status-cell">{{ statusText }}</span></div>`
+};
+mount("#booth-app", { components: { Booth }, template: `<Booth />` });
 Vue.watch(() => store.smOpen, v => $("#start").classList.toggle("on", v));
 route();
 
