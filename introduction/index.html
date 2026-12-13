@@ -18,6 +18,8 @@ html,body{height:100%}
   --navy:#000080;
   --sky:#1084d0;
   --txt:#111111;
+  --y2k-pink:#ff9ecf;
+  --y2k-blue:#a8d5ff;
 }
 
 body{
@@ -155,6 +157,11 @@ button{cursor:pointer}
   flex:1;background:#fff;padding:2px 6px;border:1px solid var(--shadow);
   box-shadow:inset 1px 1px 0 var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.y2k-pill{
+  font-size:10px;padding:1px 6px;letter-spacing:.04em;color:var(--navy);
+  background:linear-gradient(90deg,#e9f3ff,#ffe8f4);
+  border:1px solid #9db4d6;white-space:nowrap;
+}
 .tabs{
   display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px 6px;flex:none;background:var(--face);
   border-top:1px solid var(--hi);border-bottom:1px solid var(--shadow);
@@ -168,17 +175,28 @@ button{cursor:pointer}
   background:var(--navy);color:#fff;font-weight:700;
   border-color:var(--dark) var(--hi) var(--hi) var(--dark);
 }
+.tab.subtle{
+  color:#555;font-size:10.5px;padding:3px 6px;
+}
+.tab.subtle.on{color:#fff}
 
 .pane{
-  flex:1;min-height:0;overflow:auto;background:#fff;padding:18px 20px 24px;
+  flex:1;min-height:0;overflow:auto;background:#fff;padding:20px 22px 26px;
   margin:2px;user-select:text;font-size:13px;line-height:1.58;text-align:center;
 }
-.pane h1{font-size:24px;color:var(--navy);line-height:1.15;margin:2px 0 4px}
+.pane h1{font-size:25px;color:var(--navy);line-height:1.15;margin:2px 0 4px}
 .pane h2{font-size:18px;color:var(--navy);border-bottom:1px solid #d4d0c8;padding-bottom:4px;margin-bottom:12px;text-align:center}
 .kick{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.06em}
+.y2k-divider{
+  display:inline-flex;align-items:center;gap:8px;font-size:11px;color:#6c7b96;
+  letter-spacing:.12em;margin:4px 0 10px;
+}
 .role{font-weight:700;color:#444;margin-bottom:10px}
 .pane p.t{max-width:58ch;margin:0 auto 10px}
 .two{display:grid;grid-template-columns:1fr;justify-items:center;gap:18px;align-items:start}
+.two.about-wide{grid-template-columns:1fr minmax(185px,230px);text-align:left;justify-items:stretch;align-items:center}
+.two.about-wide p.t{margin-left:0}
+.two.about-wide .btns{justify-content:flex-start}
 .two .wf{width:min(100%,240px)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
 .btn98{
@@ -194,7 +212,7 @@ button{cursor:pointer}
 }
 .btn98:disabled{opacity:.6;cursor:default}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px;justify-items:stretch}
-.box{background:#f5f4f0;border:1px solid #b5b2a8;padding:8px 10px;font-size:12px}
+.box{background:#f5f4f0;border:1px solid #b5b2a8;padding:8px 10px;font-size:12px;text-align:center}
 .box b{display:block;font-size:15px;color:var(--navy)}
 
 table{border-collapse:collapse;width:100%;font-size:12.5px}
@@ -228,7 +246,8 @@ button.chip.on{background:var(--navy);color:#fff}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;padding:6px 10px 0}
 .thumbs .wb{aspect-ratio:1/1}
 
-.gb{display:grid;grid-template-columns:1fr;gap:14px;max-width:460px;margin:0 auto}
+/* Guestbook */
+.gb{display:grid;grid-template-columns:1fr;gap:14px;max-width:500px;margin:0 auto}
 .gb label:not(.btn98){display:block;font-weight:700;margin-bottom:8px;font-size:12px;text-align:left}
 .gb input,.gb textarea{
   display:block;width:100%;margin-top:3px;padding:5px 7px;background:#fff;
@@ -236,13 +255,30 @@ button.chip.on{background:var(--navy);color:#fff}
   border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
 }
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.note{padding:9px;background:#fff7b2;border:1px solid #d5c86e;font-size:12px;word-wrap:break-word;text-align:left}
+.note{padding:9px;background:#fff7b2;border:1px solid #d5c86e;font-size:12px;word-wrap:break-word;text-align:left;position:relative}
 .note:nth-child(3n+2){background:#ffd9ec;border-color:#d49fbc}
 .note:nth-child(3n){background:#d4ebff;border-color:#94badd}
-.note-pic{display:block;width:100%;height:auto;object-fit:contain;margin-bottom:6px;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:zoom-in;background:#fff}
+.note-pic-wrap{position:relative;margin-bottom:6px}
+.note-pic{display:block;width:100%;height:auto;object-fit:contain;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:zoom-in;background:#fff}
+.note-rm-pic{
+  display:inline-flex;align-items:center;gap:3px;margin-top:4px;padding:2px 6px;
+  font-size:10.5px;background:var(--face);color:#333;
+  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
+  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
+}
+.note-rm-pic:hover{background:#ffe5e5;color:#900}
 .gb-booth{text-align:center;margin-bottom:4px}
 .gb-strip{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px;font-size:12px}
 .gb-strip img{width:64px;height:auto;border:1px solid #aaa;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:zoom-in}
+
+/* Subtle Credits Section */
+.credits-wrap{
+  max-width:440px;margin:14px auto 0;padding:14px 16px;
+  background:#f7f7f5;border:1px solid #cfcdc4;text-align:center;color:#444;
+}
+.credits-kicker{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#777;margin-bottom:6px}
+.credits-line{font-size:12.5px;line-height:1.65;color:#333}
+.credits-meta{font-size:11px;color:#666;margin-top:10px;padding-top:8px;border-top:1px dotted #ccc}
 
 .goal{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25;max-width:22ch;margin:0 auto}
 canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid var(--shadow);cursor:pointer}
@@ -367,14 +403,38 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
 .bt-actions{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:100%}
 .bt-btn{padding:3px 7px;font-size:11px}
 .bt-btn.on{background:var(--navy);color:#fff;border-color:var(--dark) var(--hi) var(--hi) var(--dark)}
+.bt-themes{
+  display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;width:100%;
+  padding:4px 5px;background:#dcdcdc;
+  border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
+  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
+}
+.bt-th{
+  width:16px;height:16px;padding:0;border:1px solid #555;position:relative;
+}
+.bt-th.on{outline:2px solid var(--navy);outline-offset:1px}
+.bt-th-lbl{width:100%;text-align:center;font-size:10px;color:#333;margin-top:1px}
 .bt-tip,.booth-err{font-size:11px;text-align:center;line-height:1.35}
 .booth-err{color:#a00}
 .bt-strip{
-  width:100%;max-width:176px;flex:none;padding:7px 7px 9px;display:flex;flex-direction:column;gap:5px;
-  align-items:center;background:#f4efe6;
+  width:100%;max-width:176px;flex:none;padding:8px 8px 10px;display:flex;flex-direction:column;gap:5px;
+  align-items:center;position:relative;
   border-top:2px solid var(--shadow);border-left:2px solid var(--shadow);
   border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);
   box-shadow:1px 2px 5px rgba(0,0,0,.18);
+}
+.bt-strip.deco-film{
+  padding-left:14px;padding-right:14px;
+  background-image:
+    radial-gradient(circle, #eee 2.2px, transparent 2.5px),
+    radial-gradient(circle, #eee 2.2px, transparent 2.5px);
+  background-size:10px 14px;
+  background-position:left 2px top 4px, right 2px top 4px;
+  background-repeat:repeat-y;
+}
+.bt-strip.deco-checker{
+  background-image:repeating-conic-gradient(rgba(255,158,203,.32) 0% 25%, rgba(255,255,255,.55) 0% 50%);
+  background-size:12px 12px;
 }
 .bt-body.wide .bt-strip{width:138px;max-width:160px}
 .bt-slot{
@@ -383,7 +443,7 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
 }
 .bt-slot img{width:100%;height:100%;object-fit:cover;display:block}
 .bt-strip-cap{
-  font:700 10px/1.2 "Courier New",monospace;letter-spacing:.05em;color:#3a3a3a;text-align:center;margin-top:2px;
+  font:700 10px/1.25 "Courier New",monospace;letter-spacing:.05em;text-align:center;margin-top:2px;
 }
 .bt-final{width:100%;height:auto;display:block;cursor:zoom-in}
 
@@ -457,14 +517,44 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
 
 .spk{position:fixed;z-index:99;pointer-events:none;font-size:16px}
 
-/* Welcome window */
-.wl-body{background:#e8e4dc;padding:18px 16px 16px;margin:0;flex:1;display:flex;flex-direction:column;justify-content:center}
-.wl-body h2{font:700 20px/1.2 "Courier New",monospace;margin-bottom:12px;color:#111}
-.wl-body p{font:12px/1.5 "Courier New",monospace;margin-bottom:16px;color:#222}
+/* Welcome window with popping main pic + minimal Y2K */
+.wl-body{
+  background:linear-gradient(180deg,#f5f2eb 0%,#e7eef8 100%);
+  padding:16px 16px 14px;margin:0;flex:1;display:flex;flex-direction:column;justify-content:center;overflow:auto;
+}
+.wl-card{
+  display:flex;gap:16px;align-items:center;justify-content:center;
+}
+.wl-pic-frame{
+  width:154px;flex:none;background:#fff;padding:6px 6px 12px;
+  border:2px solid #2b2b2b;
+  box-shadow:5px 5px 0 var(--y2k-pink), 7px 7px 0 var(--navy);
+  transform:rotate(-2deg);transition:transform .2s ease;position:relative;
+}
+.wl-pic-frame:hover{transform:rotate(0deg) scale(1.03)}
+.wl-pic-frame img{
+  display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;
+  background:#d8e4f0;border:1px solid #999;
+}
+.wl-pic-tag{
+  display:block;margin-top:5px;text-align:center;
+  font:700 10px/1 "Courier New",monospace;letter-spacing:.08em;color:var(--navy);
+}
+.wl-info{flex:1;min-width:0;text-align:left}
+.wl-y2k-badge{
+  display:inline-block;padding:2px 8px;margin-bottom:8px;
+  font:700 10px/1.2 "Courier New",monospace;letter-spacing:.08em;
+  color:var(--navy);background:linear-gradient(90deg,#ffd6ea,#d6ecff);
+  border:1px solid #8a9fc0;
+}
+.wl-body h2{font:700 20px/1.18 "Courier New",monospace;margin-bottom:8px;color:#111}
+.wl-body p{font:12px/1.5 "Courier New",monospace;margin-bottom:14px;color:#222}
 .wl-btn{
-  display:block;margin:0 auto;padding:7px 22px;font:700 12px "Courier New",monospace;letter-spacing:.06em;
-  background:var(--face);color:#000;border-top:2px solid var(--hi);border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);box-shadow:inset -1px -1px 0 var(--shadow);
+  display:inline-block;padding:7px 22px;font:700 12px "Courier New",monospace;letter-spacing:.06em;
+  background:linear-gradient(180deg,#ffffff 0%,#d8d8d8 100%);color:#000;
+  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
+  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
+  box-shadow:inset -1px -1px 0 var(--shadow), 2px 2px 0 rgba(0,0,128,.2);
 }
 .wl-btn:active{border-top-color:var(--dark);border-left-color:var(--dark);border-right-color:var(--hi);border-bottom-color:var(--hi)}
 
@@ -491,6 +581,9 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
 @media(max-width:960px){
   .icons{display:none}
   .tk{min-width:54px;padding:0 5px}
+  .wl-card{flex-direction:column;text-align:center}
+  .wl-info{text-align:center}
+  .wl-pic-frame{width:130px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -516,7 +609,7 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
     </button>
   </div>
 
-  <!-- Photo Booth Photostrip Window (Always Open, Left Corner) -->
+  <!-- Photo Booth Photostrip Window (Left Corner) -->
   <section
     class="win bevel-out"
     id="w-booth"
@@ -578,28 +671,30 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
         <div class="dd">
           <button @click="go('about'); $event.currentTarget.blur()">About Tina</button>
           <button @click="go('guestbook'); $event.currentTarget.blur()">Sign Guestbook</button>
+          <button @click="go('credits'); $event.currentTarget.blur()">Credits</button>
         </div>
       </div>
     </div>
     <div class="addr-bar">
       <span>Address</span>
       <div class="addr-box">C:\Users\Tina\Portfolio\{{ store.cur }}.htm</div>
+      <span class="y2k-pill">✦ 2000s</span>
     </div>
     <nav class="tabs" aria-label="Portfolio sections">
       <button
         class="tab"
         v-for="s in SECS"
         :key="s.id"
-        :class="{ on: store.cur === s.id }"
+        :class="{ on: store.cur === s.id, subtle: s.subtle }"
         @click="go(s.id)"
       >{{ s.t }}</button>
     </nav>
     <article class="pane bevel-in" id="pane" ref="paneRef" tabindex="-1" aria-live="polite">
-      <component :is="'sec-' + store.cur" :key="store.cur + store.n"></component>
+      <component :is="'sec-' + store.cur" :key="store.cur + store.n" :win-w="wins.port.w"></component>
     </article>
     <div class="status-bar">
       <span class="status-cell">{{ store.status }}</span>
-      <span class="status-cell" style="flex:0 0 110px">My Computer</span>
+      <span class="status-cell" style="flex:0 0 110px">✦ My Computer</span>
       <span class="resize-grip" title="Drag to resize" @pointerdown="startResize('port', 'se', $event)"></span>
     </div>
   </section>
@@ -652,7 +747,7 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
     ></media-player>
   </section>
 
-  <!-- Welcome Window -->
+  <!-- Welcome Window (Shown First) -->
   <section
     class="win bevel-out"
     id="w-welcome"
@@ -663,6 +758,7 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
   >
     <win-resizers @start="(dir, e) => startResize('welcome', dir, e)"></win-resizers>
     <div class="tb" @pointerdown="startDrag('welcome', $event)" @dblclick="toggleMax('welcome')">
+      <span class="ico">✦</span>
       <span class="t">Martina Mae Trisha N. Hetil</span>
       <span class="tbtn">
         <button @click.stop="dismissWelcome" aria-label="Minimize">_</button>
@@ -671,9 +767,23 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
       </span>
     </div>
     <div class="wl-body bevel-in">
-      <h2>Welcome to My Profile!</h2>
-      <p>Explore my personal computer to learn more about me. Open the apps and tabs to discover my work, cats, and interests.</p>
-      <button class="wl-btn" @click="dismissWelcome">LET'S GO!</button>
+      <div class="wl-card">
+        <div class="wl-pic-frame">
+          <img
+            :src="welcomePicSrc"
+            alt="Tina main portrait"
+            data-fb="1"
+            @error="nextWelcomePic"
+          >
+          <span class="wl-pic-tag">★ TINA.EXE ★</span>
+        </div>
+        <div class="wl-info">
+          <span class="wl-y2k-badge">｡･:*:･ﾟ★ WELCOME ★･ﾟ:*:･｡</span>
+          <h2>Welcome to My Profile!</h2>
+          <p>Explore my personal computer to learn more about me. Tap below to open my portfolio, photobooth, paint, and music.</p>
+          <button class="wl-btn" @click="dismissWelcome">LET'S GO! ✦</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -681,11 +791,11 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
   <div id="sm" :class="{ on: store.smOpen }">
     <div class="sm-side">Windows 98</div>
     <div class="sm-list">
-      <button v-for="s in SECS" :key="s.id" @click="go(s.id); focusWin('port'); store.smOpen = false">{{ s.i }} {{ s.t }}</button>
+      <button v-for="s in SECS" :key="s.id" @click="go(s.id); enterDesktop('port'); store.smOpen = false">{{ s.i }} {{ s.t }}</button>
       <hr>
-      <button @click="focusWin('paint'); store.smOpen = false">🎨 MS Paint</button>
-      <button @click="focusWin('wmp'); store.smOpen = false">🎵 Windows Media Player</button>
-      <button @click="focusWin('booth'); store.smOpen = false">📸 Photo Booth</button>
+      <button @click="enterDesktop('paint'); store.smOpen = false">🎨 MS Paint</button>
+      <button @click="enterDesktop('wmp'); store.smOpen = false">🎵 Windows Media Player</button>
+      <button @click="enterDesktop('booth'); store.smOpen = false">📸 Photo Booth</button>
       <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
     </div>
   </div>
@@ -694,7 +804,7 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
   <div id="task">
     <button class="start" id="start" :class="{ on: store.smOpen }" @click.stop="store.smOpen = !store.smOpen"><span>🪟</span>Start</button>
     <span class="tk-sep"></span>
-    <div class="tks">
+    <div class="tks" v-if="entered">
       <button
         class="tk"
         v-for="id in TASK_ORDER"
@@ -702,6 +812,9 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
         :class="{ active: wins[id].open && activeWin === id }"
         @click="toggleTask(id)"
       >{{ wins[id].taskLabel }}</button>
+    </div>
+    <div class="tks" v-else>
+      <button class="tk active" @click="focusWin('welcome')">✦ Welcome</button>
     </div>
     <div class="tray">
       <span title="Volume">🔊</span>
@@ -737,7 +850,8 @@ const SECS = [
   { id:"hobbies", t:"Hobbies & Goals", i:"🎨" },
   { id:"cats", t:"My Cats", i:"🐈" },
   { id:"gallery", t:"Photos", i:"🖼️" },
-  { id:"guestbook", t:"Guestbook", i:"📒" }
+  { id:"guestbook", t:"Guestbook", i:"📒" },
+  { id:"credits", t:"Credits", i:"✨", subtle: true }
 ];
 const ALIAS = { course: "education", goals: "hobbies", play: "cats" };
 
@@ -775,8 +889,25 @@ const TRACKS = [
   {title:"not a lot, just forever", artist:"Adrianne Lenker", yt:"_kM3-mwcrP0", url:"https://www.youtube.com/watch?v=_kM3-mwcrP0"}
 ];
 
+const BOOTH_THEMES = [
+  { id:"cream",    name:"Cream",     bg:"#f4efe6", mat:"#ffffff", txt:"#3a3a3a", deco:"",        swatch:"#f4efe6" },
+  { id:"y2kpink",  name:"Y2K Pink",  bg:"#ffd6ea", mat:"#fff7fb", txt:"#8f1d58", deco:"★ ♥ ★",   swatch:"#ff9ecf" },
+  { id:"skyblue",  name:"Sky Y2K",   bg:"#d6ecff", mat:"#ffffff", txt:"#0b3d7a", deco:"✦ ☁ ✦",   swatch:"#8cc8ff" },
+  { id:"mint",     name:"Mint Soda", bg:"#d8f7e4", mat:"#ffffff", txt:"#155c3b", deco:"✿ ✧ ✿",   swatch:"#8de3b5" },
+  { id:"lavender", name:"Lilac",     bg:"#eadcff", mat:"#fcf9ff", txt:"#4a257a", deco:"✧ ★ ✧",   swatch:"#c7a6ff" },
+  { id:"noir",     name:"35mm Film", bg:"#1b1b22", mat:"#ffffff", txt:"#f5e6b3", deco:"film",    swatch:"#262630" },
+  { id:"checker",  name:"Checker",   bg:"#ffe8f3", mat:"#ffffff", txt:"#73184c", deco:"checker", swatch:"repeating-conic-gradient(#ff9ecf 0% 25%, #fff 0% 50%) 0 0/8px 8px" }
+];
+
+const BOOTH_FILTERS = [
+  { id:"color", name:"Color",   css:"none" },
+  { id:"bw",    name:"B&W",     css:"grayscale(1) contrast(1.1)" },
+  { id:"dream", name:"Y2K Soft",css:"saturate(1.2) contrast(1.04) brightness(1.04)" },
+  { id:"retro", name:"Sepia",   css:"sepia(.65) contrast(1.05)" }
+];
+
 document.addEventListener("error", e => {
-  if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+  if (e.target.tagName === "IMG" && !e.target.dataset.fb) e.target.style.visibility = "hidden";
 }, true);
 
 /* ---------- Shared Reactive Store ---------- */
@@ -1364,7 +1495,6 @@ const MediaPlayer = {
 /* ---------- Photo Booth Photostrip Component ---------- */
 const PhotoBooth = {
   props: ["winW", "isOpen"],
-  emits: [],
   data() {
     return {
       cam: false,
@@ -1372,21 +1502,27 @@ const PhotoBooth = {
       count: 0,
       shot: 0,
       shots: [],
+      rawSources: [],
       strip: "",
       flash: false,
       err: "",
-      bw: false,
+      themeId: "cream",
+      filterId: "color",
       runToken: 0,
-      stream: null
+      stream: null,
+      BOOTH_THEMES,
+      BOOTH_FILTERS
     };
   },
   computed: {
     isWide() { return this.winW >= 360; },
+    theme() { return BOOTH_THEMES.find(t => t.id === this.themeId) || BOOTH_THEMES[0]; },
+    filterObj() { return BOOTH_FILTERS.find(f => f.id === this.filterId) || BOOTH_FILTERS[0]; },
     todayLabel() {
       return new Date().toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" });
     },
     statusText() {
-      return this.err ? "Camera error" : this.busy ? `Shot ${this.shot} of 4` : this.strip ? "Strip ready for guestbook" : this.cam ? "Camera on" : "Ready";
+      return this.err ? "Camera error" : this.busy ? `Shot ${this.shot} of 4` : this.strip ? `Strip ready (${this.theme.name})` : this.cam ? "Camera on" : `Ready · ${this.theme.name}`;
     }
   },
   watch: {
@@ -1396,6 +1532,19 @@ const PhotoBooth = {
   methods: {
     sleep(ms) { return new Promise(r => setTimeout(r, ms)); },
     act(e, fn) { e.currentTarget.blur(); fn(); },
+    setTheme(id) {
+      this.themeId = id;
+      if (this.rawSources.length === 4) this.composeFromRaw();
+    },
+    cycleFilter() {
+      const idx = BOOTH_FILTERS.findIndex(f => f.id === this.filterId);
+      this.filterId = BOOTH_FILTERS[(idx + 1) % BOOTH_FILTERS.length].id;
+      if (this.rawSources.length === 4) this.composeFromRaw();
+    },
+    setFilter(id) {
+      this.filterId = id;
+      if (this.rawSources.length === 4) this.composeFromRaw();
+    },
     async startCam() {
       this.err = "";
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1432,10 +1581,19 @@ const PhotoBooth = {
       this.shots = [];
       this.closeCam();
     },
-    frame(src, w, h, mirror) {
+    clearStrip() {
+      if (this.strip && store.strip === this.strip) store.strip = "";
+      if (this.strip && store.latestBoothStrip === this.strip) store.latestBoothStrip = "";
+      this.strip = "";
+      this.shots = [];
+      this.rawSources = [];
+      this.err = "";
+      store.status = "Photo strip removed.";
+    },
+    captureCanvas(src, w, h, mirror, filterCss) {
       const c = document.createElement("canvas"); c.width = 260; c.height = 195;
       const x = c.getContext("2d"), r = Math.max(260 / w, 195 / h), dw = w * r, dh = h * r;
-      if (this.bw) x.filter = "grayscale(1) contrast(1.1)";
+      if (filterCss && filterCss !== "none") x.filter = filterCss;
       if (mirror) { x.translate(260, 0); x.scale(-1, 1); }
       x.drawImage(src, (260 - dw) / 2, (195 - dh) / 2, dw, dh);
       return c;
@@ -1443,14 +1601,14 @@ const PhotoBooth = {
     async run() {
       if (this.busy) return;
       const token = ++this.runToken;
-      this.strip = ""; this.shots = []; this.err = "";
+      this.strip = ""; this.shots = []; this.rawSources = []; this.err = "";
       this.busy = true;
       if (!this.cam && !(await this.startCam())) {
         this.busy = false;
         return;
       }
       if (token !== this.runToken) return;
-      const frames = [];
+      const rawList = [];
       for (let i = 0; i < 4 && token === this.runToken; i++) {
         this.shot = i + 1;
         for (let c = 3; c > 0 && token === this.runToken; c--) {
@@ -1461,33 +1619,79 @@ const PhotoBooth = {
         if (token !== this.runToken) break;
         const v = this.$refs.vid;
         if (!v || !v.videoWidth) break;
-        const cv = this.frame(v, v.videoWidth, v.videoHeight, true);
-        frames.push(cv);
-        this.shots.push(cv.toDataURL("image/jpeg", 0.6));
+        const rawCv = this.captureCanvas(v, v.videoWidth, v.videoHeight, true, "none");
+        const previewCv = this.captureCanvas(rawCv, rawCv.width, rawCv.height, false, this.filterObj.css);
+        rawList.push(rawCv);
+        this.shots.push(previewCv.toDataURL("image/jpeg", 0.6));
         this.flash = true;
         setTimeout(() => (this.flash = false), 220);
         await this.sleep(450);
       }
       if (token !== this.runToken) return;
       this.busy = false; this.shot = 0; this.closeCam();
-      if (frames.length === 4) this.compose(frames); else this.shots = [];
+      if (rawList.length === 4) {
+        this.rawSources = rawList;
+        this.composeFromRaw();
+      } else {
+        this.shots = [];
+      }
     },
-    compose(frames) {
-      const W = 300, P = 20, fw = 260, fh = 195, gap = 14, foot = 66, H = P + 4 * fh + 3 * gap + foot;
+    composeFromRaw() {
+      if (this.rawSources.length !== 4) return;
+      const th = this.theme;
+      const fCss = this.filterObj.css;
+      const frames = this.rawSources.map(src => this.captureCanvas(src, src.width, src.height, false, fCss));
+
+      const sidePad = th.deco === "film" ? 28 : 20;
+      const fw = 260, fh = 195, gap = 14, foot = 72;
+      const W = fw + sidePad * 2, P = 20, H = P + 4 * fh + 3 * gap + foot;
       const c = document.createElement("canvas"); c.width = W; c.height = H;
       const x = c.getContext("2d");
-      x.fillStyle = "#f4efe6"; x.fillRect(0, 0, W, H);
+
+      x.fillStyle = th.bg;
+      x.fillRect(0, 0, W, H);
+
+      if (th.deco === "checker") {
+        x.fillStyle = "rgba(255,158,203,0.34)";
+        const sq = 14;
+        for (let yy = 0; yy < H; yy += sq) {
+          for (let xx = 0; xx < W; xx += sq) {
+            if (((xx / sq) + (yy / sq)) % 2 === 0) x.fillRect(xx, yy, sq, sq);
+          }
+        }
+      }
+
+      if (th.deco === "film") {
+        x.fillStyle = "#ece7dc";
+        for (let yy = 12; yy < H - 10; yy += 22) {
+          x.beginPath(); x.roundRect(7, yy, 11, 13, 2); x.fill();
+          x.beginPath(); x.roundRect(W - 18, yy, 11, 13, 2); x.fill();
+        }
+      }
+
       frames.forEach((f, i) => {
         const y = P + i * (fh + gap);
-        x.fillStyle = "#fff"; x.fillRect(P - 4, y - 4, fw + 8, fh + 8);
-        x.drawImage(f, P, y);
+        x.fillStyle = th.mat;
+        x.fillRect(sidePad - 4, y - 4, fw + 8, fh + 8);
+        x.drawImage(f, sidePad, y);
       });
-      x.fillStyle = "#3a3a3a"; x.textAlign = "center";
-      x.font = "bold 17px 'Courier New',monospace"; x.fillText("TINA'S PHOTO BOOTH", W / 2, H - 36);
-      x.font = "13px 'Courier New',monospace"; x.fillText(this.todayLabel, W / 2, H - 16);
+
+      x.fillStyle = th.txt;
+      x.textAlign = "center";
+      if (th.deco && th.deco !== "film" && th.deco !== "checker") {
+        x.font = "bold 12px 'Courier New',monospace";
+        x.fillText(th.deco, W / 2, H - 52);
+      }
+      x.font = "bold 16px 'Courier New',monospace";
+      x.fillText("TINA'S PHOTO BOOTH", W / 2, H - 32);
+      x.font = "12px 'Courier New',monospace";
+      x.fillText(this.todayLabel, W / 2, H - 14);
+
+      const wasAttached = this.strip && store.strip === this.strip;
       this.strip = c.toDataURL("image/jpeg", 0.82);
       this.shots = [];
       store.latestBoothStrip = this.strip;
+      if (wasAttached) store.strip = this.strip;
     },
     pickFiles(e) {
       const files = [...(e.target.files || [])].filter(f => f.type.startsWith("image/")).slice(0, 4);
@@ -1497,7 +1701,7 @@ const PhotoBooth = {
       Promise.all(files.map(f => new Promise(res => {
         const u = URL.createObjectURL(f), im = new Image();
         im.onload = () => {
-          const c = this.frame(im, im.naturalWidth, im.naturalHeight, false);
+          const c = this.captureCanvas(im, im.naturalWidth, im.naturalHeight, false, "none");
           URL.revokeObjectURL(u);
           res(c);
         };
@@ -1508,7 +1712,8 @@ const PhotoBooth = {
         if (!list.length) { this.err = "Those files couldn't be opened."; return; }
         const f4 = [];
         for (let i = 0; i < 4; i++) f4.push(list[i % list.length]);
-        this.compose(f4);
+        this.rawSources = f4;
+        this.composeFromRaw();
       });
     },
     useIt() {
@@ -1530,14 +1735,21 @@ const PhotoBooth = {
           <div class="dd">
             <button @click="act($event, run)">Take new strip</button>
             <button :disabled="!strip" @click="act($event, useIt)">Leave strip in guestbook</button>
+            <button :disabled="!strip" @click="act($event, clearStrip)">Remove current strip</button>
             <hr>
             <button @click="$root.minWin('booth')">Close</button>
           </div>
         </div>
         <div class="m">
-          <button>Options</button>
+          <button>Design</button>
           <div class="dd">
-            <button @click="act($event, () => (bw = !bw))"><span>Black &amp; white</span><span>{{ bw ? '✓' : '' }}</span></button>
+            <button v-for="t in BOOTH_THEMES" :key="t.id" @click="act($event, () => setTheme(t.id))">
+              <span>{{ t.name }}</span><span>{{ themeId === t.id ? '✓' : '' }}</span>
+            </button>
+            <hr>
+            <button v-for="f in BOOTH_FILTERS" :key="f.id" @click="act($event, () => setFilter(f.id))">
+              <span>Filter: {{ f.name }}</span><span>{{ filterId === f.id ? '✓' : '' }}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1545,7 +1757,7 @@ const PhotoBooth = {
       <div class="bt-body" :class="{ wide: isWide }">
         <div class="bt-cam-col">
           <div class="booth-screen">
-            <video v-show="cam" ref="vid" playsinline muted></video>
+            <video v-show="cam" ref="vid" playsinline muted :style="{ filter: filterObj.css }"></video>
             <div v-if="!cam" class="booth-empty">📷<br>{{ strip ? 'Strip ready!' : 'Guestbook Booth' }}</div>
             <div v-if="count" class="booth-count">{{ count }}</div>
             <div v-if="busy && !count" class="booth-shot">Shot {{ shot }} / 4</div>
@@ -1556,26 +1768,49 @@ const PhotoBooth = {
             <button type="button" class="btn98 bt-btn" v-if="!busy" @click="run">📸 {{ strip ? 'Retake' : 'Take 4' }}</button>
             <button type="button" class="btn98 bt-btn" v-if="busy" @click="cancel">Cancel</button>
             <label class="btn98 bt-btn" v-if="!busy" style="cursor:pointer">📁 Upload<input type="file" accept="image/*" multiple hidden @change="pickFiles"></label>
-            <button type="button" class="btn98 bt-btn" :class="{ on: bw }" @click="bw = !bw" title="Black & white filter">B&amp;W</button>
+            <button type="button" class="btn98 bt-btn" @click="cycleFilter" title="Switch camera filter">{{ filterObj.name }}</button>
+          </div>
+
+          <div class="bt-themes" title="Strip color & design">
+            <button
+              type="button"
+              class="bt-th"
+              v-for="t in BOOTH_THEMES"
+              :key="t.id"
+              :class="{ on: themeId === t.id }"
+              :style="{ background: t.swatch }"
+              :title="t.name"
+              :aria-label="'Strip design ' + t.name"
+              @click="setTheme(t.id)"
+            ></button>
+            <span class="bt-th-lbl">{{ theme.name }}</span>
           </div>
 
           <div class="bt-actions" v-if="strip">
             <a class="btn98 bt-btn" :href="strip" download="tina-photo-strip.jpg">💾 Save</a>
             <button type="button" class="btn98 bt-btn" @click="useIt">✍ Sign Guestbook</button>
+            <button type="button" class="btn98 bt-btn" @click="clearStrip">🗑 Remove</button>
           </div>
 
           <p class="booth-err" v-if="err">{{ err }}</p>
-          <p class="bt-tip" v-else>4 photos · 3s countdown each</p>
+          <p class="bt-tip" v-else>4 photos · 3s countdown · pick a strip design</p>
         </div>
 
-        <div class="bt-strip">
+        <div
+          class="bt-strip"
+          :class="{ 'deco-film': theme.deco === 'film', 'deco-checker': theme.deco === 'checker' }"
+          :style="{ backgroundColor: theme.bg, color: theme.txt }"
+        >
           <img v-if="strip" class="bt-final" :src="strip" alt="Your photo strip" @click="zoomStrip" title="Click to zoom">
           <template v-else>
-            <div class="bt-slot" v-for="i in 4" :key="i">
+            <div class="bt-slot" v-for="i in 4" :key="i" :style="{ borderColor: theme.mat }">
               <img v-if="shots[i - 1]" :src="shots[i - 1]" alt="">
               <span v-else>{{ i }}</span>
             </div>
-            <div class="bt-strip-cap">TINA'S BOOTH<br>{{ todayLabel }}</div>
+            <div class="bt-strip-cap">
+              <div v-if="theme.deco && theme.deco !== 'film' && theme.deco !== 'checker'">{{ theme.deco }}</div>
+              TINA'S BOOTH<br>{{ todayLabel }}
+            </div>
           </template>
         </div>
       </div>
@@ -1591,15 +1826,20 @@ const PhotoBooth = {
 /* ---------- Portfolio Section Components ---------- */
 const SecComps = {
   "sec-about": {
+    props: ["winW"],
     components: { Frame },
+    computed: {
+      isWide() { return (this.winW || 600) >= 540; }
+    },
     methods: {
       playMusic() { this.$root.playMusic(); },
       go(id) { this.$root.go(id); }
     },
-    template: `<div class="two">
+    template: `<div class="two" :class="{ 'about-wide': isWide }">
       <div>
         <p class="kick">Hello, I’m</p>
         <h1>Martina Mae Trisha N. Hetil</h1>
+        <div class="y2k-divider">★ · ✦ · ★</div>
         <p class="role">Computer Science student · artist · cat caretaker</p>
         <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
         <div class="btns">
@@ -1751,6 +1991,14 @@ const SecComps = {
       openBooth() { this.$root.focusWin("booth"); },
       attachLatest() { if (store.latestBoothStrip) store.strip = store.latestBoothStrip; },
       clearStrip() { store.strip = ""; },
+      removePostedStrip(index) {
+        if (index < 0 || index >= store.notes.length) return;
+        const copy = { ...store.notes[index] };
+        delete copy.p;
+        store.notes.splice(index, 1, copy);
+        saveNotesToStorage();
+        store.status = "Photo strip removed from guestbook note.";
+      },
       zoom(x) { lbOpen(x.p, "Photo strip from " + x.n); },
       zoomPreview() { if (this.strip) lbOpen(this.strip, "Your photo strip"); },
       sign() {
@@ -1776,7 +2024,7 @@ const SecComps = {
           <p class="t" style="font-size:12px">Take a 4-photo strip in the left Photo Booth window and leave it here.</p>
           <div class="gb-strip" v-if="strip">
             <img :src="strip" alt="Your photo strip" @click="zoomPreview" title="Click to zoom">
-            <div>Your strip is attached.<br><button type="button" class="btn98" style="margin-top:4px" @click="clearStrip">Remove strip</button></div>
+            <div>Your strip is attached.<br><button type="button" class="btn98" style="margin-top:4px" @click="clearStrip">🗑 Remove strip</button></div>
           </div>
         </div>
         <form @submit.prevent="sign">
@@ -1787,10 +2035,32 @@ const SecComps = {
         </form>
         <div class="notes">
           <div class="note" v-for="(x, i) in all" :key="i">
-            <img v-if="isPic(x.p)" class="note-pic" :src="x.p" :alt="'Photo strip from ' + x.n" @click="zoom(x)">
+            <div class="note-pic-wrap" v-if="isPic(x.p)">
+              <img class="note-pic" :src="x.p" :alt="'Photo strip from ' + x.n" @click="zoom(x)">
+              <button
+                v-if="i < store.notes.length"
+                type="button"
+                class="note-rm-pic"
+                @click="removePostedStrip(i)"
+                title="Remove photo strip from this entry"
+              >✕ Remove strip</button>
+            </div>
             <b>{{ x.n }}</b><br>{{ x.m }}
           </div>
         </div>
+      </div>`
+  },
+  "sec-credits": {
+    template: `<h2>Credits</h2>
+      <div class="credits-wrap">
+        <div class="credits-kicker">✦ acknowledgements ✦</div>
+        <p class="credits-line">
+          Built with assistance from <b>Claude</b> and <b>Antigravity</b> for the interactive
+          <b>Photo Booth</b> strip studio and <b>Guestbook</b> experience.
+        </p>
+        <p class="credits-meta">
+          Portfolio, art &amp; cats by Martina Mae Trisha N. Hetil · Powered by Vue.js 3
+        </p>
       </div>`
   }
 };
@@ -1802,57 +2072,79 @@ createApp({
     const paneRef = ref(null);
     const wmpRef = ref(null);
     const selIcon = ref("");
+    const entered = ref(false);
     const activeWin = ref("welcome");
     const wmpTrackTitle = ref("Adrianne Lenker - anything");
     const TASK_ORDER = ["port", "paint", "wmp", "booth"];
 
+    const welcomeCandidates = [
+      B + "main%20pic.png",
+      B + "main%20pic.jpg",
+      B + "main%20pic",
+      B + "mainpic.png",
+      B + "mainpic.jpg",
+      B + "mainpic",
+      B + "main_pic.png",
+      B + "pic1.png"
+    ];
+    const welcomePicIdx = ref(0);
+    const welcomePicSrc = computed(() => welcomeCandidates[welcomePicIdx.value] || (B + "pic1.png"));
+    function nextWelcomePic(e) {
+      if (welcomePicIdx.value < welcomeCandidates.length - 1) {
+        welcomePicIdx.value++;
+      } else if (e && e.target) {
+        e.target.style.visibility = "hidden";
+      }
+    }
+
     let topZ = 25;
     const wins = reactive({
-      booth: { x: 94, y: 24, w: 236, h: 560, minW: 196, minH: 340, open: true, max: false, z: 13, taskLabel: "📸 Photo Booth" },
-      port:  { x: 350, y: 24, w: 600, h: 580, minW: 320, minH: 260, open: true, max: false, z: 15, taskLabel: "💻 Tina’s Portfolio" },
-      paint: { x: 970, y: 24, w: 300, h: 310, minW: 250, minH: 230, open: true, max: false, z: 11, taskLabel: "🎨 untitled - Paint" },
-      wmp:   { x: 970, y: 354, w: 300, h: 152, minW: 250, minH: 144, open: true, max: false, z: 12, taskLabel: "🎵 Media Player" },
-      welcome: { x: 400, y: 200, w: 340, h: 210, minW: 260, minH: 170, open: true, max: false, z: 60, taskLabel: "" }
+      booth:   { x: 88,  y: 24,  w: 230, h: 560, minW: 196, minH: 340, open: false, max: false, z: 13, taskLabel: "📸 Photo Booth" },
+      port:    { x: 334, y: 18,  w: 760, h: 660, minW: 340, minH: 280, open: false, max: false, z: 15, taskLabel: "💻 Tina’s Portfolio" },
+      paint:   { x: 970, y: 20,  w: 290, h: 304, minW: 250, minH: 230, open: false, max: false, z: 11, taskLabel: "🎨 untitled - Paint" },
+      wmp:     { x: 970, y: 338, w: 290, h: 152, minW: 250, minH: 144, open: false, max: false, z: 12, taskLabel: "🎵 Media Player" },
+      welcome: { x: 400, y: 160, w: 440, h: 286, minW: 300, minH: 220, open: true,  max: false, z: 60, taskLabel: "" }
     });
 
     function layoutWindows() {
       const vw = window.innerWidth, vh = window.innerHeight;
       if (vw <= 960) {
-        wins.port.x = 10; wins.port.y = 10; wins.port.w = Math.max(280, vw - 20); wins.port.h = Math.max(260, vh - 160);
+        wins.port.x = 10; wins.port.y = 10; wins.port.w = Math.max(280, vw - 20); wins.port.h = Math.max(280, vh - 160);
         wins.booth.x = 10; wins.booth.y = 18; wins.booth.w = Math.min(260, vw - 20); wins.booth.h = Math.min(500, vh - 68);
-        wins.paint.x = 14; wins.paint.y = 28; wins.paint.w = Math.min(300, vw - 28); wins.paint.h = 310;
+        wins.paint.x = 14; wins.paint.y = 28; wins.paint.w = Math.min(300, vw - 28); wins.paint.h = 304;
         wins.wmp.x = 10; wins.wmp.y = Math.max(60, vh - 190); wins.wmp.w = vw - 20; wins.wmp.h = 152;
-        wins.welcome.w = Math.min(340, vw - 20); wins.welcome.h = 210;
+        wins.welcome.w = Math.min(380, vw - 20);
+        wins.welcome.h = Math.min(360, vh - 60);
         wins.welcome.x = Math.round((vw - wins.welcome.w) / 2);
-        wins.welcome.y = Math.max(20, Math.round((vh - wins.welcome.h) / 2) - 20);
+        wins.welcome.y = Math.max(16, Math.round((vh - wins.welcome.h) / 2) - 16);
         return;
       }
 
-      const rightW = Math.min(300, Math.max(250, Math.round(vw * 0.22)));
-      const rightX = vw - rightW - 22;
-      wins.paint.w = rightW; wins.paint.h = 310; wins.paint.x = rightX; wins.paint.y = 24;
-      wins.wmp.w = rightW; wins.wmp.x = rightX; wins.wmp.y = 352;
+      const rightW = Math.min(290, Math.max(246, Math.round(vw * 0.205)));
+      const rightX = vw - rightW - 18;
+      wins.paint.w = rightW; wins.paint.h = 304; wins.paint.x = rightX; wins.paint.y = 20;
+      wins.wmp.w = rightW; wins.wmp.x = rightX; wins.wmp.y = 338;
 
-      const boothW = Math.min(244, Math.max(210, Math.round(vw * 0.175)));
-      const boothH = Math.min(560, vh - 66);
+      const boothW = Math.min(234, Math.max(204, Math.round(vw * 0.165)));
+      const boothH = Math.min(580, vh - 62);
       wins.booth.w = boothW;
       wins.booth.h = boothH;
-      wins.booth.x = 94;
-      wins.booth.y = Math.max(24, vh - 42 - boothH);
+      wins.booth.x = 88;
+      wins.booth.y = Math.max(20, vh - 40 - boothH);
 
-      const leftEdge = wins.booth.x + wins.booth.w + 16;
-      const rightEdge = rightX - 16;
-      const availW = Math.max(340, rightEdge - leftEdge);
-      const portW = Math.min(640, availW);
+      const leftEdge = wins.booth.x + wins.booth.w + 12;
+      const rightEdge = rightX - 12;
+      const availW = Math.max(360, rightEdge - leftEdge);
+      const portW = Math.min(780, availW);
       wins.port.w = portW;
-      wins.port.h = Math.min(580, vh - 68);
+      wins.port.h = Math.min(680, vh - 58);
       wins.port.x = Math.round(leftEdge + (availW - portW) / 2);
-      wins.port.y = 24;
+      wins.port.y = 18;
 
-      wins.welcome.w = Math.min(340, vw - 20);
-      wins.welcome.h = 210;
+      wins.welcome.w = Math.min(440, vw - 24);
+      wins.welcome.h = Math.min(286, vh - 60);
       wins.welcome.x = Math.round((vw - wins.welcome.w) / 2);
-      wins.welcome.y = Math.max(24, Math.round((vh - wins.welcome.h) / 2) - 20);
+      wins.welcome.y = Math.max(20, Math.round((vh - wins.welcome.h) / 2) - 18);
     }
 
     function winStyle(id) {
@@ -1892,8 +2184,26 @@ createApp({
       if (e && e.currentTarget) e.currentTarget.blur();
     }
 
+    function enterDesktop(targetId) {
+      if (!entered.value) {
+        entered.value = true;
+        wins.welcome.open = false;
+        wins.booth.open = true;
+        wins.paint.open = true;
+        wins.wmp.open = true;
+        wins.port.open = true;
+      }
+      focusWin(targetId || "port");
+    }
+
     function dismissWelcome() {
       wins.welcome.open = false;
+      entered.value = true;
+      wins.booth.open = true;
+      wins.paint.open = true;
+      wins.wmp.open = true;
+      wins.port.open = true;
+      go("about");
       focusWin("port");
     }
 
@@ -1970,14 +2280,14 @@ createApp({
     }
 
     function actIcon(d) {
-      if (d.g) { go(d.g); focusWin("port"); }
-      else if (d.open) focusWin(d.open);
-      else if (d.bin) { focusWin("port"); store.status = "Recycle Bin is empty. All 10 cats are safe."; }
+      if (d.g) { go(d.g); enterDesktop("port"); }
+      else if (d.open) enterDesktop(d.open);
+      else if (d.bin) { enterDesktop("port"); store.status = "Recycle Bin is empty. All 10 cats are safe."; }
       else if (d.url) open(d.url, "_blank", "noopener");
     }
 
     function playMusic() {
-      focusWin("wmp");
+      enterDesktop("wmp");
       if (wmpRef.value) wmpRef.value.playTrack(Math.max(0, wmpRef.value.cur));
     }
 
@@ -2012,10 +2322,10 @@ createApp({
     });
 
     return {
-      store, SECS, ICONS, TASK_ORDER, wins, activeWin, selIcon, wmpTrackTitle,
-      paneRef, wmpRef, winStyle, focusWin, minWin, toggleMax, toggleTask,
-      openAndBlur, dismissWelcome, onWmpVidToggle, startDrag, startResize,
-      go, actIcon, playMusic
+      store, SECS, ICONS, TASK_ORDER, wins, entered, activeWin, selIcon, wmpTrackTitle,
+      welcomePicSrc, nextWelcomePic, paneRef, wmpRef, winStyle, focusWin, minWin,
+      toggleMax, toggleTask, openAndBlur, enterDesktop, dismissWelcome, onWmpVidToggle,
+      startDrag, startResize, go, actIcon, playMusic
     };
   }
 }).mount("#app");
