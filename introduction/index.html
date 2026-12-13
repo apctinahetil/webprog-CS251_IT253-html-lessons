@@ -181,10 +181,29 @@ button{cursor:pointer}
 .tab.subtle.on{color:#fff}
 
 .pane{
-  flex:1;min-height:0;overflow:auto;background:#fff;padding:20px 24px 24px;
+  flex:1;min-height:0;overflow:auto;scroll-behavior:smooth;background:#fff;padding:0 24px 28px;
   margin:2px;user-select:text;font-size:13.5px;line-height:1.6;text-align:center;
-  display:flex;flex-direction:column;
+  display:block;position:relative;
 }
+.pane-sticky-hdr{
+  position:sticky;top:0;z-index:8;margin:0 -24px 6px;padding:5px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:linear-gradient(90deg,#f1efe9,#e8eef9);
+  border-bottom:1px solid #c9c6bd;font-size:11.5px;color:var(--navy);font-weight:700;
+}
+.pane-sticky-hdr .sh-nav{display:flex;gap:4px}
+.pane-sticky-hdr button{
+  padding:1px 7px;font-size:10.5px;background:var(--face);color:#000;
+  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
+  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
+}
+.port-sec{
+  padding:26px 0 30px;border-bottom:1px dashed #d6d3cb;
+}
+.port-sec:first-of-type{
+  min-height:calc(100% - 8px);display:flex;flex-direction:column;justify-content:center;padding-top:14px;
+}
+.port-sec:last-of-type{border-bottom:0;padding-bottom:12px}
 .pane h1{font-size:clamp(22px,2.5vw,30px);color:var(--navy);line-height:1.15;margin:2px 0 6px}
 .pane h2{font-size:18px;color:var(--navy);border-bottom:1px solid #d4d0c8;padding-bottom:4px;margin-bottom:12px;text-align:center}
 .kick{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.08em}
@@ -197,24 +216,24 @@ button{cursor:pointer}
 .two{display:grid;grid-template-columns:1fr;justify-items:center;gap:18px;align-items:start}
 .two .wf{width:min(100%,240px)}
 .about-stage{
-  flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;
-  max-width:700px;width:100%;margin:auto;padding:4px 2px;
+  display:flex;flex-direction:column;justify-content:center;gap:18px;
+  max-width:740px;width:100%;margin:0 auto;padding:4px 2px;
 }
 .about-hero{
   display:grid;grid-template-columns:1fr;gap:18px;align-items:center;justify-items:center;text-align:center;
 }
 .about-hero.wide{
-  grid-template-columns:1.35fr 0.85fr;gap:22px;text-align:left;justify-items:stretch;
+  grid-template-columns:1.1fr 1.05fr;gap:20px;text-align:left;justify-items:stretch;
 }
 .about-hero.wide p.t{margin-left:0;margin-right:0;max-width:none}
 .about-hero.wide .btns{justify-content:flex-start}
 .about-hero.wide .y2k-divider{display:flex;justify-content:flex-start}
 .about-pic-btn{
-  display:block;width:100%;max-width:250px;margin:0 auto;padding:0;
+  display:block;width:100%;max-width:340px;margin:0 auto;padding:0;
   border:0;background:none;box-shadow:none;cursor:zoom-in;
 }
 .about-pic-img{
-  display:block;width:100%;max-height:330px;height:auto;object-fit:contain;
+  display:block;width:100%;max-height:430px;height:auto;object-fit:contain;
   border:0;outline:0;box-shadow:none;background:transparent;
 }
 .about-cards{
@@ -222,6 +241,13 @@ button{cursor:pointer}
 }
 .about-cards .box{padding:11px 10px;font-size:12.5px}
 .about-cards .box b{font-size:16px;margin-bottom:2px}
+.gb-cam-box{
+  max-width:340px;margin:0 auto 8px;padding:8px;background:#f4f2ec;
+  border:1px solid #bdbab0;
+}
+.gb-say-cheese{
+  font-size:13px;font-weight:700;color:var(--navy);margin:0 auto 10px;
+}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
 .btn98{
   display:inline-flex;align-items:center;gap:5px;padding:4px 12px;
@@ -669,8 +695,8 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
   >
     <win-resizers @start="(dir, e) => startResize('port', dir, e)"></win-resizers>
     <div class="tb" @pointerdown="startDrag('port', $event)" @dblclick="toggleMax('port')">
-      <span class="ico">💻</span>
-      <span class="t">Tina’s Portfolio – Microsoft Internet Explorer</span>
+      <span class="ico">{{ currentSec.i }}</span>
+      <span class="t">Tina’s Portfolio – {{ currentSec.t }}</span>
       <span class="tbtn">
         <button @click.stop="minWin('port')" aria-label="Minimize">_</button>
         <button @click.stop="toggleMax('port')" aria-label="Maximize">□</button>
@@ -718,8 +744,24 @@ canvas.g{width:100%;max-width:600px;display:block;margin:0 auto;border:2px solid
         @click="go(s.id)"
       >{{ s.t }}</button>
     </nav>
-    <article class="pane bevel-in" id="pane" ref="paneRef" tabindex="-1" aria-live="polite">
-      <component :is="'sec-' + store.cur" :key="store.cur + store.n" :win-w="wins.port.w"></component>
+    <article class="pane bevel-in" id="pane" ref="paneRef" tabindex="-1" aria-live="polite" @scroll="onPaneScroll">
+      <div class="pane-sticky-hdr" v-show="paneScrolled">
+        <span>{{ currentSec.i }} {{ currentSec.t }}</span>
+        <span class="sh-nav">
+          <button type="button" v-if="prevSec" @click="go(prevSec.id)" :title="'Jump to ' + prevSec.t">↑ {{ prevSec.t }}</button>
+          <button type="button" v-if="nextSec" @click="go(nextSec.id)" :title="'Jump to ' + nextSec.t">↓ {{ nextSec.t }}</button>
+          <button type="button" @click="go('about')" title="Back to top">Top</button>
+        </span>
+      </div>
+      <section
+        v-for="s in SECS"
+        :key="s.id"
+        :id="'sec-block-' + s.id"
+        :data-sec="s.id"
+        class="port-sec"
+      >
+        <component :is="'sec-' + s.id" :win-w="wins.port.w"></component>
+      </section>
     </article>
     <div class="status-bar">
       <span class="status-cell">{{ store.status }}</span>
@@ -874,15 +916,14 @@ const cats = ["Gelo","Lily","Mamoy","Jiji","Bingbing","Maomao","Mimi","Chichi","
 
 const SECS = [
   { id:"about", t:"About Me", i:"💻" },
-  { id:"education", t:"Education", i:"🎓" },
+  { id:"education", t:"Education & Hobbies", i:"🎓" },
   { id:"projects", t:"Projects", i:"💼" },
-  { id:"hobbies", t:"Hobbies & Goals", i:"🎨" },
   { id:"cats", t:"My Cats", i:"🐈" },
   { id:"gallery", t:"Photos", i:"🖼️" },
   { id:"guestbook", t:"Guestbook", i:"📒" },
   { id:"credits", t:"Credits", i:"✨", subtle: true }
 ];
-const ALIAS = { course: "education", goals: "hobbies", play: "cats" };
+const ALIAS = { course: "education", hobbies: "education", goals: "education", play: "cats" };
 
 const PROJ = [
   {
@@ -1047,8 +1088,16 @@ function runCatGame(c, scoreRef, bestRef) {
     if (st.dead) { reset(); return; }
     if (st.y >= G) st.v = -12;
   };
-  c.onclick = jump;
-  const kd = e => { if (e.code === "Space" || e.key === "ArrowUp") { e.preventDefault(); jump(); } };
+  c.onclick = () => { c.focus(); jump(); };
+  const kd = e => {
+    if (e.target && e.target.closest && e.target.closest("input,textarea,select")) return;
+    const focused = document.activeElement === c;
+    const onCats = store.cur === "cats" && !e.target.closest("button,a");
+    if ((e.code === "Space" && (focused || onCats)) || (e.key === "ArrowUp" && focused)) {
+      e.preventDefault();
+      jump();
+    }
+  };
   addEventListener("keydown", kd);
 
   const cactus = o => {
@@ -1569,6 +1618,80 @@ const MediaPlayer = {
   `
 };
 
+/* ---------- Shared Photo Strip Helpers ---------- */
+function capturePhotoCanvas(src, w, h, mirror, filterCss) {
+  const c = document.createElement("canvas"); c.width = 260; c.height = 195;
+  const x = c.getContext("2d"), r = Math.max(260 / w, 195 / h), dw = w * r, dh = h * r;
+  if (filterCss && filterCss !== "none") x.filter = filterCss;
+  if (mirror) { x.translate(260, 0); x.scale(-1, 1); }
+  x.drawImage(src, (260 - dw) / 2, (195 - dh) / 2, dw, dh);
+  return c;
+}
+
+function buildPhotoStrip(rawSources, th, filterCss, dateLabel) {
+  const frames = rawSources.map(src => capturePhotoCanvas(src, src.width, src.height, false, filterCss));
+  const sidePad = th.deco === "film" ? 28 : 20;
+  const fw = 260, fh = 195, gap = 14, foot = 72;
+  const W = fw + sidePad * 2, P = 20, H = P + 4 * fh + 3 * gap + foot;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+
+  x.fillStyle = th.bg;
+  x.fillRect(0, 0, W, H);
+
+  if (th.deco === "checker") {
+    x.fillStyle = "rgba(255,158,203,0.34)";
+    const sq = 14;
+    for (let yy = 0; yy < H; yy += sq) {
+      for (let xx = 0; xx < W; xx += sq) {
+        if (((xx / sq) + (yy / sq)) % 2 === 0) x.fillRect(xx, yy, sq, sq);
+      }
+    }
+  }
+
+  if (th.deco === "film") {
+    x.fillStyle = "#ece7dc";
+    for (let yy = 12; yy < H - 10; yy += 22) {
+      x.beginPath(); x.roundRect(7, yy, 11, 13, 2); x.fill();
+      x.beginPath(); x.roundRect(W - 18, yy, 11, 13, 2); x.fill();
+    }
+  }
+
+  frames.forEach((f, i) => {
+    const y = P + i * (fh + gap);
+    x.fillStyle = th.mat;
+    x.fillRect(sidePad - 4, y - 4, fw + 8, fh + 8);
+    x.drawImage(f, sidePad, y);
+  });
+
+  x.fillStyle = th.txt;
+  x.textAlign = "center";
+  if (th.deco && th.deco !== "film" && th.deco !== "checker") {
+    x.font = "bold 12px 'Courier New',monospace";
+    x.fillText(th.deco, W / 2, H - 52);
+  }
+  x.font = "bold 16px 'Courier New',monospace";
+  x.fillText("TINA'S PHOTO BOOTH", W / 2, H - 32);
+  x.font = "12px 'Courier New',monospace";
+  x.fillText(dateLabel, W / 2, H - 14);
+  return c.toDataURL("image/jpeg", 0.82);
+}
+
+function loadUploadCanvases(fileList) {
+  const files = [...(fileList || [])].filter(f => f.type.startsWith("image/")).slice(0, 4);
+  if (!files.length) return Promise.resolve([]);
+  return Promise.all(files.map(f => new Promise(res => {
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      const c = capturePhotoCanvas(im, im.naturalWidth, im.naturalHeight, false, "none");
+      URL.revokeObjectURL(u);
+      res(c);
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); res(null); };
+    im.src = u;
+  }))).then(list => list.filter(Boolean));
+}
+
 /* ---------- Photo Booth Photostrip Component ---------- */
 const PhotoBooth = {
   props: ["winW", "isOpen"],
@@ -1667,14 +1790,6 @@ const PhotoBooth = {
       this.err = "";
       store.status = "Photo strip removed.";
     },
-    captureCanvas(src, w, h, mirror, filterCss) {
-      const c = document.createElement("canvas"); c.width = 260; c.height = 195;
-      const x = c.getContext("2d"), r = Math.max(260 / w, 195 / h), dw = w * r, dh = h * r;
-      if (filterCss && filterCss !== "none") x.filter = filterCss;
-      if (mirror) { x.translate(260, 0); x.scale(-1, 1); }
-      x.drawImage(src, (260 - dw) / 2, (195 - dh) / 2, dw, dh);
-      return c;
-    },
     async run() {
       if (this.busy) return;
       const token = ++this.runToken;
@@ -1696,8 +1811,8 @@ const PhotoBooth = {
         if (token !== this.runToken) break;
         const v = this.$refs.vid;
         if (!v || !v.videoWidth) break;
-        const rawCv = this.captureCanvas(v, v.videoWidth, v.videoHeight, true, "none");
-        const previewCv = this.captureCanvas(rawCv, rawCv.width, rawCv.height, false, this.filterObj.css);
+        const rawCv = capturePhotoCanvas(v, v.videoWidth, v.videoHeight, true, "none");
+        const previewCv = capturePhotoCanvas(rawCv, rawCv.width, rawCv.height, false, this.filterObj.css);
         rawList.push(rawCv);
         this.shots.push(previewCv.toDataURL("image/jpeg", 0.6));
         this.flash = true;
@@ -1715,78 +1830,18 @@ const PhotoBooth = {
     },
     composeFromRaw() {
       if (this.rawSources.length !== 4) return;
-      const th = this.theme;
-      const fCss = this.filterObj.css;
-      const frames = this.rawSources.map(src => this.captureCanvas(src, src.width, src.height, false, fCss));
-
-      const sidePad = th.deco === "film" ? 28 : 20;
-      const fw = 260, fh = 195, gap = 14, foot = 72;
-      const W = fw + sidePad * 2, P = 20, H = P + 4 * fh + 3 * gap + foot;
-      const c = document.createElement("canvas"); c.width = W; c.height = H;
-      const x = c.getContext("2d");
-
-      x.fillStyle = th.bg;
-      x.fillRect(0, 0, W, H);
-
-      if (th.deco === "checker") {
-        x.fillStyle = "rgba(255,158,203,0.34)";
-        const sq = 14;
-        for (let yy = 0; yy < H; yy += sq) {
-          for (let xx = 0; xx < W; xx += sq) {
-            if (((xx / sq) + (yy / sq)) % 2 === 0) x.fillRect(xx, yy, sq, sq);
-          }
-        }
-      }
-
-      if (th.deco === "film") {
-        x.fillStyle = "#ece7dc";
-        for (let yy = 12; yy < H - 10; yy += 22) {
-          x.beginPath(); x.roundRect(7, yy, 11, 13, 2); x.fill();
-          x.beginPath(); x.roundRect(W - 18, yy, 11, 13, 2); x.fill();
-        }
-      }
-
-      frames.forEach((f, i) => {
-        const y = P + i * (fh + gap);
-        x.fillStyle = th.mat;
-        x.fillRect(sidePad - 4, y - 4, fw + 8, fh + 8);
-        x.drawImage(f, sidePad, y);
-      });
-
-      x.fillStyle = th.txt;
-      x.textAlign = "center";
-      if (th.deco && th.deco !== "film" && th.deco !== "checker") {
-        x.font = "bold 12px 'Courier New',monospace";
-        x.fillText(th.deco, W / 2, H - 52);
-      }
-      x.font = "bold 16px 'Courier New',monospace";
-      x.fillText("TINA'S PHOTO BOOTH", W / 2, H - 32);
-      x.font = "12px 'Courier New',monospace";
-      x.fillText(this.todayLabel, W / 2, H - 14);
-
       const wasAttached = this.strip && store.strip === this.strip;
-      this.strip = c.toDataURL("image/jpeg", 0.82);
+      this.strip = buildPhotoStrip(this.rawSources, this.theme, this.filterObj.css, this.todayLabel);
       this.shots = [];
       store.latestBoothStrip = this.strip;
       if (wasAttached) store.strip = this.strip;
     },
     pickFiles(e) {
-      const files = [...(e.target.files || [])].filter(f => f.type.startsWith("image/")).slice(0, 4);
-      e.target.value = "";
-      if (!files.length) return;
-      this.strip = ""; this.err = "";
-      Promise.all(files.map(f => new Promise(res => {
-        const u = URL.createObjectURL(f), im = new Image();
-        im.onload = () => {
-          const c = this.captureCanvas(im, im.naturalWidth, im.naturalHeight, false, "none");
-          URL.revokeObjectURL(u);
-          res(c);
-        };
-        im.onerror = () => { URL.revokeObjectURL(u); res(null); };
-        im.src = u;
-      }))).then(list => {
-        list = list.filter(Boolean);
+      const files = e.target.files;
+      loadUploadCanvases(files).then(list => {
+        e.target.value = "";
         if (!list.length) { this.err = "Those files couldn't be opened."; return; }
+        this.strip = ""; this.err = "";
         const f4 = [];
         for (let i = 0; i < 4; i++) f4.push(list[i % list.length]);
         this.rawSources = f4;
@@ -1959,20 +2014,32 @@ const SecComps = {
           ["Senior High School", "Pasay City National High School", "2023 – 2025"],
           ["Junior High School", "Pasay City National High School", "2019 – 2023"],
           ["Elementary", "Padre Burgos Elementary School", "2013 – 2019"]
+        ],
+        items: [
+          ["🎨", "Drawing", "Traditional and digital, in ibisPaint X."],
+          ["✏️", "Design & digital art", "Layouts, pins, characters."],
+          ["📖", "Reading", "Stories that feed the next drawing."],
+          ["🐈", "Cat care", "Ten cats, one busy home."]
         ]
       };
     },
-    template: `<div class="two"><div>
-      <h2>Education &amp; achievements</h2>
-      <table>
-        <thead><tr><th>Level</th><th>School</th><th>Years</th></tr></thead>
-        <tbody><tr v-for="r in rows" :key="r[0]"><td v-for="c in r" :key="c">{{ c }}</td></tr></tbody>
-      </table>
-    </div></div>
+    template: `<h2>Education &amp; achievements</h2>
+      <div class="two" style="max-width:600px;margin:0 auto">
+        <table style="width:100%">
+          <thead><tr><th>Level</th><th>School</th><th>Years</th></tr></thead>
+          <tbody><tr v-for="r in rows" :key="r[0]"><td v-for="c in r" :key="c">{{ c }}</td></tr></tbody>
+        </table>
+      </div>
       <h2 style="margin-top:22px">Bachelor of Science in Computer Science</h2>
       <p class="t">First year: 2025 · Currently second year: 2026</p>
       <div class="chips"><span class="chip" v-for="c in chips" :key="c">{{ c }}</span></div>
-      <div class="btns">
+      <h2 style="margin-top:24px">Hobbies &amp; interests</h2>
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));max-width:540px;margin:0 auto">
+        <div class="box" v-for="h in items" :key="h[1]">{{ h[0] }}<b>{{ h[1] }}</b>{{ h[2] }}</div>
+      </div>
+      <h2 style="margin-top:24px">Goals in life / dream</h2>
+      <p class="goal">Financial and mental stability, and happiness.</p>
+      <div class="btns" style="margin-top:14px">
         <button class="btn98" @click="$root.focusWin('paint')">🎨 Doodle in Paint</button>
         <button class="btn98" @click="$root.go('cats')">🎮 Take a game break</button>
       </div>`
@@ -2005,25 +2072,6 @@ const SecComps = {
           </div>
         </article>
       </div>`
-  },
-  "sec-hobbies": {
-    setup() {
-      return {
-        items: [
-          ["🎨", "Drawing", "Traditional and digital, in ibisPaint X."],
-          ["✏️", "Design & digital art", "Layouts, pins, characters."],
-          ["📖", "Reading", "Stories that feed the next drawing."],
-          ["🐈", "Cat care", "Ten cats, one busy home."]
-        ]
-      };
-    },
-    template: `<h2>Hobbies &amp; interests</h2>
-      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));max-width:520px;margin:0 auto">
-        <div class="box" v-for="h in items" :key="h[1]">{{ h[0] }}<b>{{ h[1] }}</b>{{ h[2] }}</div>
-      </div>
-      <h2 style="margin-top:26px">Goals in life / dream</h2>
-      <p class="goal">Financial and mental stability, and happiness.</p>
-      <p class="t" style="margin-top:12px">Try doodling in MS Paint or listening to Adrianne Lenker in the Media Player while browsing.</p>`
   },
   "sec-cats": {
     components: { Frame },
@@ -2075,19 +2123,163 @@ const SecComps = {
       return {
         n: "",
         m: "",
+        cam: false,
+        busy: false,
+        count: 0,
+        shot: 0,
+        flash: false,
+        camErr: "",
+        stream: null,
+        runToken: 0,
+        themeId: "cream",
+        filterId: "color",
+        rawSources: [],
+        BOOTH_THEMES,
+        BOOTH_FILTERS,
         seed: [{ n: "Tina", m: "Welcome to my corner of the internet! 🐈" }]
       };
     },
     computed: {
       all() { return [...store.notes, ...this.seed]; },
       strip() { return store.strip; },
-      latestBoothStrip() { return store.latestBoothStrip; }
+      latestBoothStrip() { return store.latestBoothStrip; },
+      theme() { return BOOTH_THEMES.find(t => t.id === this.themeId) || BOOTH_THEMES[0]; },
+      filterObj() { return BOOTH_FILTERS.find(f => f.id === this.filterId) || BOOTH_FILTERS[0]; },
+      todayLabel() { return new Date().toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" }); }
     },
+    unmounted() { this.cancelCam(); },
     methods: {
+      sleep(ms) { return new Promise(r => setTimeout(r, ms)); },
       isPic(p) { return typeof p === "string" && p.startsWith("data:image/jpeg;base64,"); },
       openBooth() { this.$root.focusWin("booth"); },
       attachLatest() { if (store.latestBoothStrip) store.strip = store.latestBoothStrip; },
-      clearStrip() { store.strip = ""; },
+      clearStrip() {
+        store.strip = "";
+        this.rawSources = [];
+      },
+      setTheme(id) {
+        this.themeId = id;
+        if (this.rawSources.length === 4) {
+          store.strip = buildPhotoStrip(this.rawSources, this.theme, this.filterObj.css, this.todayLabel);
+          store.latestBoothStrip = store.strip;
+        }
+      },
+      cycleFilter() {
+        const idx = BOOTH_FILTERS.findIndex(f => f.id === this.filterId);
+        this.filterId = BOOTH_FILTERS[(idx + 1) % BOOTH_FILTERS.length].id;
+        if (this.rawSources.length === 4) {
+          store.strip = buildPhotoStrip(this.rawSources, this.theme, this.filterObj.css, this.todayLabel);
+          store.latestBoothStrip = store.strip;
+        }
+      },
+      async startCam() {
+        this.camErr = "";
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          this.camErr = "Camera unsupported here. Upload a photo instead.";
+          return false;
+        }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          this.cam = true;
+          await this.$nextTick();
+          if (this.$refs.gbVid) {
+            this.$refs.gbVid.srcObject = this.stream;
+            await this.$refs.gbVid.play().catch(() => {});
+          }
+          return true;
+        } catch (e) {
+          this.camErr = "Allow camera access, or upload photos instead.";
+          return false;
+        }
+      },
+      closeCam() {
+        if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+        this.stream = null;
+        this.cam = false;
+      },
+      cancelCam() {
+        this.runToken++;
+        this.busy = false;
+        this.shot = 0;
+        this.count = 0;
+        this.closeCam();
+      },
+      async snapOne() {
+        if (this.busy) return;
+        const token = ++this.runToken;
+        this.camErr = "";
+        this.busy = true;
+        if (!this.cam && !(await this.startCam())) { this.busy = false; return; }
+        for (let c = 3; c > 0 && token === this.runToken; c--) {
+          this.count = c;
+          await this.sleep(650);
+        }
+        this.count = 0;
+        if (token !== this.runToken) return;
+        const v = this.$refs.gbVid;
+        if (v && v.videoWidth) {
+          const cv = capturePhotoCanvas(v, v.videoWidth, v.videoHeight, true, this.filterObj.css);
+          this.rawSources = [];
+          store.strip = cv.toDataURL("image/jpeg", 0.82);
+          store.latestBoothStrip = store.strip;
+          this.flash = true;
+          setTimeout(() => (this.flash = false), 220);
+        }
+        this.busy = false;
+        this.closeCam();
+      },
+      async snapStrip() {
+        if (this.busy) return;
+        const token = ++this.runToken;
+        this.camErr = ""; this.rawSources = [];
+        this.busy = true;
+        if (!this.cam && !(await this.startCam())) { this.busy = false; return; }
+        const rawList = [];
+        for (let i = 0; i < 4 && token === this.runToken; i++) {
+          this.shot = i + 1;
+          for (let c = 3; c > 0 && token === this.runToken; c--) {
+            this.count = c;
+            await this.sleep(700);
+          }
+          this.count = 0;
+          if (token !== this.runToken) break;
+          const v = this.$refs.gbVid;
+          if (!v || !v.videoWidth) break;
+          rawList.push(capturePhotoCanvas(v, v.videoWidth, v.videoHeight, true, "none"));
+          this.flash = true;
+          setTimeout(() => (this.flash = false), 220);
+          await this.sleep(400);
+        }
+        if (token !== this.runToken) return;
+        this.busy = false; this.shot = 0; this.closeCam();
+        if (rawList.length === 4) {
+          this.rawSources = rawList;
+          store.strip = buildPhotoStrip(rawList, this.theme, this.filterObj.css, this.todayLabel);
+          store.latestBoothStrip = store.strip;
+        }
+      },
+      pickUpload(e) {
+        const files = e.target.files;
+        loadUploadCanvases(files).then(list => {
+          e.target.value = "";
+          if (!list.length) return;
+          this.camErr = "";
+          if (list.length === 1) {
+            this.rawSources = [];
+            const cv = capturePhotoCanvas(list[0], list[0].width, list[0].height, false, this.filterObj.css);
+            store.strip = cv.toDataURL("image/jpeg", 0.82);
+          } else {
+            const f4 = [];
+            for (let i = 0; i < 4; i++) f4.push(list[i % list.length]);
+            this.rawSources = f4;
+            store.strip = buildPhotoStrip(f4, this.theme, this.filterObj.css, this.todayLabel);
+          }
+          store.latestBoothStrip = store.strip;
+        });
+      },
       removePostedStrip(index) {
         if (index < 0 || index >= store.notes.length) return;
         const copy = { ...store.notes[index] };
@@ -2096,8 +2288,8 @@ const SecComps = {
         saveNotesToStorage();
         store.status = "Photo strip removed from guestbook note.";
       },
-      zoom(x) { lbOpen(x.p, "Photo strip from " + x.n); },
-      zoomPreview() { if (this.strip) lbOpen(this.strip, "Your photo strip"); },
+      zoom(x) { lbOpen(x.p, "Photo from " + x.n); },
+      zoomPreview() { if (this.strip) lbOpen(this.strip, "Your guestbook photo"); },
       sign() {
         const name = this.n.trim(), msg = this.m.trim();
         if (!name || !msg) return;
@@ -2108,26 +2300,55 @@ const SecComps = {
         saveNotesToStorage();
         this.n = this.m = "";
         store.strip = "";
+        this.rawSources = [];
         store.status = "Guestbook signed!";
       }
     },
     template: `<h2>Guestbook</h2>
+      <p class="gb-say-cheese">Say cheese! Snap a pic or leave a comment for my guestbook 📸✨</p>
       <div class="gb">
-        <div class="gb-booth">
-          <div class="btns" style="margin:0 0 6px">
-            <button type="button" class="btn98" @click="openBooth">📸 Photo Booth</button>
-            <button type="button" class="btn98" v-if="!strip && latestBoothStrip" @click="attachLatest">📎 Attach latest strip</button>
+        <div class="gb-cam-box">
+          <div class="booth-screen">
+            <video v-show="cam" ref="gbVid" playsinline muted :style="{ filter: filterObj.css }"></video>
+            <img v-if="!cam && strip" :src="strip" alt="Guestbook photo preview" style="object-fit:contain;background:#f4efe6;cursor:zoom-in" @click="zoomPreview">
+            <div v-if="!cam && !strip" class="booth-empty">📷<br>Guestbook Camera<br><span style="font-size:11px">Snap a pic, take a 4-strip, or upload!</span></div>
+            <div v-if="count" class="booth-count">{{ count }}</div>
+            <div v-if="busy && shot" class="booth-shot">Shot {{ shot }} / 4</div>
+            <div v-if="flash" class="booth-flash"></div>
           </div>
-          <p class="t" style="font-size:12px">Take a 4-photo strip in the left Photo Booth window and leave it here.</p>
-          <div class="gb-strip" v-if="strip">
-            <img :src="strip" alt="Your photo strip" @click="zoomPreview" title="Click to zoom">
-            <div>Your strip is attached.<br><button type="button" class="btn98" style="margin-top:4px" @click="clearStrip">🗑 Remove strip</button></div>
+          <div class="btns" style="margin:8px 0 4px">
+            <button type="button" class="btn98" v-if="!cam && !busy" @click="startCam">📷 Open Camera</button>
+            <button type="button" class="btn98" v-if="!busy" @click="snapOne">✨ Snap 1 Pic</button>
+            <button type="button" class="btn98" v-if="!busy" @click="snapStrip">🎞️ 4-Shot Strip</button>
+            <button type="button" class="btn98" v-if="cam || busy" @click="cancelCam">Stop Camera</button>
+            <label class="btn98" v-if="!busy" style="cursor:pointer">📁 Upload<input type="file" accept="image/*" multiple hidden @change="pickUpload"></label>
+            <button type="button" class="btn98" @click="cycleFilter">{{ filterObj.name }}</button>
+            <button type="button" class="btn98" v-if="strip" @click="clearStrip">🗑 Remove pic</button>
+          </div>
+          <div class="bt-themes" style="margin-top:6px" title="Strip theme">
+            <button
+              type="button"
+              class="bt-th"
+              v-for="t in BOOTH_THEMES"
+              :key="t.id"
+              :class="{ on: themeId === t.id }"
+              :style="{ background: t.swatch }"
+              :title="t.name"
+              @click="setTheme(t.id)"
+            ></button>
+            <span class="bt-th-lbl">Strip: {{ theme.name }}</span>
+          </div>
+          <p class="booth-err" v-if="camErr">{{ camErr }}</p>
+          <div class="btns" style="margin:6px 0 0">
+            <button type="button" class="btn98" @click="openBooth">📸 Side Photo Booth</button>
+            <button type="button" class="btn98" v-if="!strip && latestBoothStrip" @click="attachLatest">📎 Attach side strip</button>
           </div>
         </div>
+
         <form @submit.prevent="sign">
           <label>Your name<input v-model="n" maxlength="30" required></label>
           <label>Leave a note<textarea v-model="m" maxlength="140" rows="4" required></textarea></label>
-          <button class="btn98" type="submit">✍ Sign guestbook{{ strip ? ' with photo strip' : '' }}</button>
+          <button class="btn98" type="submit">✍ Sign guestbook{{ strip ? ' with photo' : '' }}</button>
           <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser. Your photos never leave your device.</p>
         </form>
         <div class="notes">
@@ -2364,16 +2585,75 @@ createApp({
       addEventListener("pointerup", up);
     }
 
-    function route() {
+    const paneScrolled = ref(false);
+    const currentSec = computed(() => SECS.find(s => s.id === store.cur) || SECS[0]);
+    const currentIdx = computed(() => SECS.findIndex(s => s.id === store.cur));
+    const prevSec = computed(() => currentIdx.value > 0 ? SECS[currentIdx.value - 1] : null);
+    const nextSec = computed(() => currentIdx.value >= 0 && currentIdx.value < SECS.length - 1 ? SECS[currentIdx.value + 1] : null);
+
+    let scrollLockUntil = 0, scrollRaf = 0;
+
+    function scrollToSection(id, instant) {
+      nextTick(() => {
+        const p = paneRef.value;
+        if (!p) return;
+        const el = p.querySelector("#sec-block-" + id);
+        if (!el) return;
+        const top = id === "about" ? 0 : Math.max(0, el.offsetTop - 30);
+        scrollLockUntil = performance.now() + (instant ? 80 : 650);
+        p.scrollTo({ top, behavior: instant ? "auto" : "smooth" });
+        paneScrolled.value = top > 24;
+      });
+    }
+
+    function onPaneScroll() {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const p = paneRef.value;
+        if (!p) return;
+        const st = p.scrollTop;
+        paneScrolled.value = st > 24;
+        if (performance.now() < scrollLockUntil) return;
+
+        const blocks = p.querySelectorAll(".port-sec");
+        if (!blocks.length) return;
+        let found = SECS[0].id;
+        if (st + p.clientHeight >= p.scrollHeight - 10) {
+          found = SECS[SECS.length - 1].id;
+        } else {
+          const trigger = st + Math.min(130, p.clientHeight * 0.28);
+          for (const b of blocks) {
+            if (b.offsetTop - 34 <= trigger) found = b.dataset.sec;
+          }
+        }
+        if (found && found !== store.cur) {
+          store.cur = found;
+          const secObj = SECS.find(x => x.id === found);
+          if (secObj) store.status = "Viewing " + secObj.t;
+          if (location.hash !== "#" + found) {
+            try { history.replaceState(null, "", "#" + found); } catch (e) {}
+          }
+        }
+      });
+    }
+
+    function route(instant) {
       const raw = location.hash.slice(1), id = ALIAS[raw] || raw;
       const s = SECS.find(x => x.id === id) || SECS[0];
       store.cur = s.id; store.n++; store.status = "Viewing " + s.t;
-      nextTick(() => { if (paneRef.value) paneRef.value.scrollTop = 0; });
+      scrollToSection(s.id, instant === true);
     }
 
     function go(id) {
-      const h = "#" + id;
-      location.hash === h ? route() : (location.hash = h);
+      const resolved = ALIAS[id] || id;
+      const s = SECS.find(x => x.id === resolved) || SECS[0];
+      store.cur = s.id;
+      store.status = "Viewing " + s.t;
+      if (location.hash !== "#" + s.id) {
+        try { history.replaceState(null, "", "#" + s.id); } catch (e) {}
+      }
+      scrollToSection(s.id, false);
     }
 
     function actIcon(d) {
@@ -2409,13 +2689,14 @@ createApp({
     };
     const onStarDown = e => spawnCursorStar(e.clientX, e.clientY, true);
 
+    const onHash = () => route(false);
     let clockTimer = null;
     onMounted(() => {
       layoutWindows();
-      route();
+      route(true);
       updClock();
       clockTimer = setInterval(updClock, 20000);
-      addEventListener("hashchange", route);
+      addEventListener("hashchange", onHash);
       addEventListener("keydown", onKey);
       document.addEventListener("click", onDocClick);
       document.addEventListener("pointermove", onStarMove, { passive: true });
@@ -2423,7 +2704,7 @@ createApp({
     });
     onUnmounted(() => {
       if (clockTimer) clearInterval(clockTimer);
-      removeEventListener("hashchange", route);
+      removeEventListener("hashchange", onHash);
       removeEventListener("keydown", onKey);
       document.removeEventListener("click", onDocClick);
       document.removeEventListener("pointermove", onStarMove);
@@ -2432,9 +2713,9 @@ createApp({
 
     return {
       store, SECS, ICONS, TASK_ORDER, wins, entered, activeWin, selIcon, wmpTrackTitle,
-      welcomePicSrc, nextWelcomePic, paneRef, wmpRef, winStyle, focusWin, minWin,
-      toggleMax, toggleTask, openAndBlur, enterDesktop, dismissWelcome, onWmpVidToggle,
-      startDrag, startResize, go, actIcon, playMusic
+      welcomePicSrc, nextWelcomePic, paneRef, wmpRef, paneScrolled, currentSec, prevSec, nextSec,
+      onPaneScroll, winStyle, focusWin, minWin, toggleMax, toggleTask, openAndBlur,
+      enterDesktop, dismissWelcome, onWmpVidToggle, startDrag, startResize, go, actIcon, playMusic
     };
   }
 }).mount("#app");
