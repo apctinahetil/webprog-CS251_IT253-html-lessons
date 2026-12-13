@@ -3,715 +3,954 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Martina Mae Trisha N. Hetil | Y2K Portfolio</title>
-<meta name="description" content="Y2K desktop portfolio of Tina Hetil, BS Computer Science student, artist and cat caretaker, featuring Windows Media Player, MS Paint, a photo carousel, and Cat Runner.">
+<title>Tina's Profile | Martina Mae Trisha N. Hetil</title>
+<meta name="description" content="Retro RPG pixel-art portfolio of Tina Hetil — BS Computer Science student, artist, and cat caretaker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-
 :root{
-  --face:#ece9d8;
-  --c98:#c0c0c0;
-  --hi:#ffffff;
-  --light:#dfdfdf;
-  --shadow:#808080;
-  --dark:#404040;
-  --navy:#003399;
-  --sky:#2b71e8;
-  --xp1:#3a82f6;
-  --xp2:#0a45bd;
-  --txt:#1a1a1a;
+  --bg:#212529;
+  --dark:#0d1117;
+  --mid:#161b22;
+  --card:#141820;
+  --gold:#e1b12c;
+  --yellow:#ffcc00;
+  --white:#f1f2f6;
+  --muted:#b8c0cc;
+  --cyan:#00d4ff;
+  --green:#00ff66;
+  --red:#ff4d4d;
+  --magenta:#ff00ff;
 }
 
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 body{
-  font:13px/1.5 Tahoma,"Segoe UI",Verdana,sans-serif;
-  color:var(--txt);
-  overflow:hidden;
-  user-select:none;
-  background-color:#4fa3f7;
-  background-image:
-    radial-gradient(ellipse 320px 140px at 18% 20%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.45) 50%,transparent 76%),
-    radial-gradient(ellipse 440px 180px at 46% 28%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.4) 55%,transparent 78%),
-    radial-gradient(ellipse 300px 130px at 80% 16%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 52%,transparent 76%),
-    radial-gradient(ellipse 360px 150px at 70% 62%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.28) 52%,transparent 78%),
-    radial-gradient(ellipse 340px 140px at 20% 76%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.3) 52%,transparent 78%),
-    linear-gradient(180deg,#358de6 0%,#63b3f9 52%,#96cdfc 100%);
+  background:var(--bg);
+  color:var(--white);
+  font:14px/1.65 "Space Grotesk",system-ui,sans-serif;
+  overflow-x:hidden;
 }
 
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:1px dotted #000;outline-offset:1px}
+.px{font-family:"Press Start 2P",cursive}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
 
-/* Gentle Y2K Sky Bubbles (behind windows) */
-#bubbles{position:fixed;inset:0 0 32px 0;overflow:hidden;pointer-events:none;z-index:1}
-.bub{
-  position:absolute;bottom:-120px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.7);
-  background:
-    radial-gradient(circle at 28% 26%,rgba(255,255,255,.85),rgba(255,255,255,0) 32%),
-    radial-gradient(circle,transparent 58%,rgba(255,150,235,.22) 76%,rgba(120,235,255,.35) 90%,rgba(255,255,255,.65));
-  animation:rise linear infinite;
-  opacity:.72;
+/* ---------- Top Pull-Down Navigation HUD ---------- */
+.hud-trigger{
+  position:fixed;top:0;left:0;right:0;height:18px;z-index:998;
 }
-@keyframes rise{
-  0%{transform:translateY(0) translateX(0)}
-  50%{transform:translateY(-60vh) translateX(18px)}
-  100%{transform:translateY(-125vh) translateX(-10px)}
+.story-hud{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(10,12,16,.96);
+  border-bottom:3px solid var(--yellow);
+  padding:12px 96px 14px 20px;
+  transform:translateY(-100%);
+  transition:transform .28s ease-out;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);
 }
+.hud-trigger:hover + .story-hud,
+.story-hud:hover,
+.story-hud.open{transform:translateY(0)}
 
-/* Desktop Icons */
-.icons{
-  position:fixed;left:12px;top:12px;bottom:40px;
-  display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;
-  gap:8px 10px;z-index:2;
+.hud-links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;
+  max-width:1100px;margin:0 auto;
 }
-.di{
-  width:76px;background:none;border:1px solid transparent;border-radius:3px;
-  color:#fff;text-align:center;padding:5px 2px;
-  text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:11px;line-height:1.25;
-  transition:background .15s,transform .15s;
+.hud-links a{
+  text-decoration:none;font:10px/1.4 "Press Start 2P",cursive;
+  color:var(--white);padding:6px 10px;border:2px solid transparent;
+  transition:all .15s steps(2);
 }
-.di:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
-.di span{display:block;font-size:28px;line-height:1.2;margin-bottom:2px}
-.di.sel{background:rgba(11,88,216,.62);border:1px dotted #fff}
+.hud-links a:hover{color:var(--yellow);border-color:var(--yellow);background:rgba(255,204,0,.1)}
 
-/* Classic Win98 / XP Hybrid Chrome */
-.bevel-out{
-  background:var(--c98);
-  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
-  box-shadow:inset -1px -1px 0 var(--shadow),inset 1px 1px 0 var(--light);
-}
-.bevel-in{
-  border-top:2px solid var(--shadow);border-left:2px solid var(--shadow);
-  border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);
-  box-shadow:inset 1px 1px 0 var(--dark),inset -1px -1px 0 var(--light);
+.nav-pull-tab{
+  position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);
+  background:var(--yellow);color:#000;border:2px solid #8b4513;border-top:0;
+  padding:5px 14px;font:9px/1 "Press Start 2P",cursive;
+  box-shadow:3px 3px 0 #000;white-space:nowrap;
 }
 
-.win{
-  position:fixed;display:flex;flex-direction:column;padding:3px;
-  box-shadow:0 10px 28px rgba(0,25,80,.28);
-  transition:opacity .18s ease,transform .18s ease;
+/* ---------- Top-Right Pause / Menu Button & Overlay ---------- */
+.pause-btn{
+  position:fixed;top:16px;right:16px;z-index:10000;
+  background:var(--yellow);color:#000;border:3px solid #000;
+  padding:9px 14px;font:10px/1 "Press Start 2P",cursive;
+  box-shadow:4px 4px 0 #000;transition:transform .12s steps(2);
 }
-.win.hid{opacity:0;transform:scale(.95);pointer-events:none}
-.win.max{
-  left:0!important;top:0!important;right:0!important;bottom:32px!important;
-  width:auto!important;height:auto!important;translate:none!important;
-}
+.pause-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
 
-.tb{
-  display:flex;align-items:center;gap:6px;padding:3px 6px;height:24px;
-  background:linear-gradient(180deg,#9fb0cf,#7e90b3);color:#eef4ff;
-  font-weight:700;font-size:12px;cursor:grab;touch-action:none;
+.pause-overlay{
+  position:fixed;inset:0;z-index:9999;display:none;place-items:center;
+  background:rgba(8,10,14,.92);backdrop-filter:blur(6px);padding:24px;
 }
-.win.active .tb{
-  background:linear-gradient(180deg,#5299ff 0%,#2466db 38%,#1450c4 85%,#1b5be0 100%);
-  color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.5);
+.pause-overlay.on{display:grid;animation:fadeStep .24s steps(4)}
+@keyframes fadeStep{from{opacity:0}to{opacity:1}}
+.pause-box{
+  width:min(460px,100%);background:#0c0f14;border:4px solid #fff;
+  box-shadow:10px 10px 0 #000;padding:28px 24px;text-align:center;
 }
-.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbtn{display:flex;gap:3px}
-.tbtn button{
-  width:18px;height:16px;padding:0;font:700 10px/1 Tahoma,sans-serif;
-  background:linear-gradient(180deg,#fff,#cfd8ea);color:#0b2a5c;
-  border:1px solid #163b8c;border-radius:2px;
+.pause-box h2{font:16px/1.4 "Press Start 2P",cursive;color:var(--yellow);margin-bottom:20px}
+.pause-links{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.pause-links a,.pause-links button{
+  display:block;width:100%;padding:11px 14px;background:#171c24;border:2px solid #444;
+  text-decoration:none;font:11px/1.4 "Press Start 2P",cursive;color:#fff;
+  transition:all .15s steps(2);
 }
-.tbtn button.x{background:linear-gradient(180deg,#ff9e8a,#d63c22);color:#fff;border-color:#7c1808}
-.tbtn button:hover{filter:brightness(1.08)}
+.pause-links a:hover,.pause-links button:hover{border-color:var(--cyan);color:var(--cyan);transform:translateX(4px)}
 
-/* Menu Bar */
-.mb{display:flex;background:var(--face);padding:1px 3px;border-bottom:1px solid #b5b0a2;position:relative;z-index:14}
-.m{position:relative}
-.m>button{background:none;border:0;padding:2px 8px;font-size:11px;color:#000}
-.m>button:hover,.m:focus-within>button{background:#2361d8;color:#fff}
-.dd{
-  display:none;position:absolute;top:100%;left:0;z-index:30;min-width:195px;
-  background:#fff;padding:2px;border:1px solid #7f9db9;
-  box-shadow:2px 3px 8px rgba(0,0,0,.22);
-}
-.m:hover .dd,.m:focus-within .dd{display:block}
-.dd button,.dd a{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  width:100%;text-align:left;background:none;border:0;
-  padding:5px 12px;font-size:11px;color:#111;text-decoration:none;
-}
-.dd button:hover,.dd a:hover{background:#2361d8;color:#fff}
-.dd hr{border:0;border-top:1px solid #dcd9cf;margin:3px 4px}
-
-/* Portfolio Explorer Window (Left-Center) */
-#w-port{
-  left:106px;top:22px;width:min(660px,calc(100vw - 448px));height:min(590px,calc(100vh - 68px));
-  background:var(--face);border:2px solid #0c47b8;border-radius:6px 6px 2px 2px;padding:2px;
-}
-.addr-bar{
-  display:flex;align-items:center;gap:6px;padding:4px 6px;
-  background:var(--face);border-bottom:1px solid #c2beb0;font-size:11px;
-}
-.addr-box{
-  flex:1;background:#fff;padding:2px 7px;border:1px solid #7f9db9;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.tabs{
-  display:flex;flex-wrap:wrap;gap:3px;padding:4px 6px;background:var(--face);
-  border-bottom:1px solid #b8b3a5;
-}
-.tab{
-  padding:3px 9px;font-size:11px;background:linear-gradient(180deg,#fff,#dcd9cf);
-  border:1px solid #8c8a80;border-radius:3px;transition:transform .12s,background .12s;
-}
-.tab:hover{transform:translateY(-1px);border-color:#2361d8}
-.tab.on{background:linear-gradient(180deg,#3b7ef2,#1852bd);color:#fff;border-color:#0e3d96;font-weight:700}
-
-.pane{
-  flex:1;overflow:auto;background:#fff;padding:18px 22px 26px;
-  margin:2px;border:1px solid #8f9bb3;user-select:text;font-size:13px;line-height:1.6;
-}
-.pane-anim{animation:paneIn .24s cubic-bezier(.2,.8,.2,1)}
-@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-.pane h1{font:700 26px/1.1 'Pixelify Sans',Tahoma,sans-serif;color:#1144aa;margin:2px 0 4px}
-.pane h2{
-  font:700 20px/1.2 'Pixelify Sans',Tahoma,sans-serif;color:#1144aa;
-  border-bottom:1px solid #dce4f2;padding-bottom:5px;margin-bottom:12px;
-}
-.kick{font:18px VT323,monospace;color:#3d66b5}
-.role{font-weight:700;color:#4a5568;margin-bottom:10px}
-.pane p.t{max-width:58ch;margin-bottom:10px}
-.two{display:grid;grid-template-columns:1fr minmax(175px,225px);gap:18px;align-items:start}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-
-.btn-y2k{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 14px;
-  border-radius:99px;border:1px solid #2b64c6;
-  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.75),transparent 60%),linear-gradient(180deg,#64a4f9,#2261cc);
-  color:#fff;font-weight:700;font-size:12px;text-decoration:none;
-  text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 2px 5px rgba(0,40,120,.22);
-  transition:transform .14s,filter .14s;
-}
-.btn-y2k:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.btn-y2k.sec{
-  background:linear-gradient(180deg,#fff,#dcd9cf);color:#112;border-color:#888;text-shadow:none;
-}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
-.box{
-  background:#f4f7fc;border:1px solid #b9cae6;border-radius:4px;padding:9px 11px;font-size:12px;
-  transition:transform .15s,box-shadow .15s;
-}
-.box:hover{transform:translateY(-2px);box-shadow:0 3px 8px rgba(20,70,170,.12)}
-.box b{display:block;font:700 17px 'Pixelify Sans',sans-serif;color:#1144aa}
-
-table{border-collapse:collapse;width:100%;font-size:12.5px}
-th{text-align:left;background:#e6eefc;padding:7px 9px;border:1px solid #b5c6e3;color:#1144aa}
-td{padding:7px 9px;border:1px solid #cdd8eb}
-tbody tr:nth-child(even) td{background:#f7faff}
-
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.chip{
-  padding:4px 12px;border-radius:99px;background:#eef3fc;border:1px solid #a9bfe6;
-  font-size:12px;transition:all .15s;
-}
-button.chip:hover{background:#2b64c6;color:#fff;border-color:#1a4799;transform:translateY(-1px)}
-button.chip.on{background:#1144aa;color:#fff;border-color:#0b2f7a}
-
-/* Y2K Photo Frame + Subtle Scanlines */
-.wf{background:linear-gradient(180deg,#5299ff,#1b5be0);padding:2px;border-radius:4px;border:1px solid #133c94}
-.wf .wt{color:#fff;font-size:11px;font-weight:700;padding:2px 6px;display:flex;justify-content:space-between}
-.wb{
-  display:block;width:100%;border:0;padding:0;background:#111;cursor:zoom-in;overflow:hidden;position:relative;
-}
-.wb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
-.wb:hover img{transform:scale(1.04)}
-.wb::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);
-}
-
-/* Interactive Photo Carousel */
-.car-box{
-  border:2px solid #2b64c6;border-radius:6px;background:linear-gradient(180deg,#dce8fa,#eef4ff);
-  padding:10px;margin-bottom:16px;
-}
-.car-view{overflow:hidden;border:1px solid #7f9db9;background:#091429;border-radius:3px}
-.car-track{display:flex;transition:transform .42s cubic-bezier(.22,.85,.32,1)}
-.car-slide{flex:0 0 100%;position:relative}
-.car-slide button{display:block;width:100%;height:260px;border:0;padding:0;background:#091429;cursor:zoom-in;position:relative}
-.car-slide img{width:100%;height:100%;object-fit:contain;display:block}
-.car-slide::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px);
-}
-.car-cap{
-  background:rgba(8,22,52,.85);color:#fff;font-size:12px;padding:5px 10px;
-  display:flex;justify-content:space-between;align-items:center;
-}
-.car-bar{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
-.car-nav{display:flex;gap:6px}
-.car-btn{
-  width:32px;height:24px;background:linear-gradient(180deg,#fff,#cfd8ea);
-  border:1px solid #48679e;border-radius:3px;font-weight:700;color:#0b2a5c;
-}
-.car-btn:hover{filter:brightness(1.06)}
-.car-dots{display:flex;gap:6px;align-items:center}
-.car-dot{
-  width:9px;height:9px;border-radius:50%;border:1px solid #1e4b9e;background:#fff;padding:0;
-  transition:transform .15s,background .15s;
-}
-.car-dot.on{background:#1e56cc;transform:scale(1.25)}
-
-.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.proj{background:#f7faff;border:1px solid #a9bfe6;border-radius:4px;overflow:hidden;transition:transform .18s}
-.proj:hover{transform:translateY(-3px)}
-.proj .pbody{padding:11px}
-.proj h3{font:700 16px 'Pixelify Sans',sans-serif;color:#1144aa;margin-bottom:4px}
-.proj p{font-size:12.5px;margin-bottom:8px}
-.tag{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border-radius:99px;background:#e3ecfc;border:1px solid #adc3eb;font-size:11px}
-.slot .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cfe0ff;font-size:12px;font-weight:700}
-.slot img{position:absolute;inset:0;z-index:1}
-
-.gb{display:grid;grid-template-columns:minmax(180px,220px) 1fr;gap:16px}
-.gb label{display:block;font-weight:700;margin-bottom:8px;font-size:12px}
-.gb input,.gb textarea{
-  display:block;width:100%;margin-top:3px;padding:6px 8px;background:#fff;
-  border:1px solid #7f9db9;border-radius:2px;
-}
-.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.note{padding:10px;background:#fff7b2;border:1px solid #d5c86e;font-size:12px;word-wrap:break-word;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
-.note:nth-child(3n+2){background:#ffd9ec;border-color:#d49fbc}
-.note:nth-child(3n){background:#d4ebff;border-color:#94badd}
-.goal{font:700 22px/1.25 'Pixelify Sans',sans-serif;color:#1144aa;max-width:22ch}
-canvas.g{width:100%;max-width:600px;display:block;border:2px solid #2b64c6;border-radius:4px;cursor:pointer}
-
-.status-bar{display:flex;gap:4px;padding:3px 2px 1px;font-size:11px}
-.status-cell{
-  flex:1;padding:1px 6px;border-top:1px solid #aca899;border-left:1px solid #aca899;
-  border-right:1px solid #fff;border-bottom:1px solid #fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-
-/* MS Paint Window (Top-Right) */
-#w-paint{right:24px;top:22px;width:308px;height:292px}
-.paint-body{flex:1;display:flex;min-height:0;gap:3px;padding:3px}
-.paint-tools{width:50px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px;padding:2px;background:var(--c98)}
-.pt{
-  height:22px;padding:0;font-size:12px;background:var(--c98);
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
-}
-.pt.on{background:#dfdfdf;border-top:1px solid var(--dark);border-left:1px solid var(--dark);border-right:1px solid var(--hi);border-bottom:1px solid var(--hi)}
-.paint-stage{flex:1;background:#808080;padding:3px;overflow:hidden;display:flex}
-#pcv{background:#fff;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
-.paint-pal{display:flex;align-items:center;gap:6px;padding:3px 4px;background:var(--c98);border-top:1px solid var(--hi)}
-.cur-col{
-  width:26px;height:26px;position:relative;flex:none;
-  border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);background:#dfdfdf;
-}
-.cur-fg{position:absolute;left:3px;top:3px;width:13px;height:13px;border:1px solid #404040;background:#000}
-.cur-bg{position:absolute;right:3px;bottom:3px;width:13px;height:13px;border:1px solid #404040;background:#fff}
-.swatches{display:grid;grid-template-columns:repeat(14,13px);gap:1px}
-.sw{
-  width:13px;height:13px;padding:0;
-  border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
-}
-
-/* Y2K Glossy Blue Windows Media Player (Bottom-Right, like Images 1 & 3) */
-#w-wmp{
-  right:24px;top:330px;width:308px;
-  background:linear-gradient(180deg,#649ef8,#215ed4 14%,#123da4 100%);
-  border:2px solid #0e3594;border-radius:8px 8px 4px 4px;padding:2px;
-}
-#w-wmp .mb{
-  background:linear-gradient(180deg,#5290f5,#2966da);border-bottom:1px solid #0f368d;
-}
-#w-wmp .m>button{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.4)}
-#w-wmp .m>button:hover,#w-wmp .m:focus-within>button{background:#0f3a99}
-
-.wmp-screen{
-  position:relative;height:142px;margin:2px;background:#060c1f;
-  border:2px solid #163d99;overflow:hidden;
-}
-.wmp-screen img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:opacity .45s ease;
-}
-.wmp-screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wmp-screen::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
-}
-.wmp-overlay{
-  position:absolute;left:0;right:0;bottom:0;padding:5px 8px;z-index:2;
-  background:linear-gradient(transparent,rgba(0,8,28,.82));
-  color:#fff;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;
-}
-.wmp-overlay b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wmp-overlay span{font:15px VT323,monospace;color:#9cf7a8;flex:none}
-
-.wmp-seek-wrap{
-  padding:4px 8px 2px;background:linear-gradient(180deg,#dbe6f9,#b4c9ec);
-}
-#seek{width:100%;accent-color:#34c759;height:5px;cursor:pointer}
-
-.wmp-deck{
-  display:flex;align-items:center;gap:4px;padding:4px 8px 6px;
-  background:linear-gradient(180deg,#eef4ff 0%,#b8ccf0 52%,#92b0e4 100%);
-  border-top:1px solid #fff;border-radius:0 0 3px 3px;
-}
-.xp-play{
-  width:34px;height:34px;border-radius:50%;border:2px solid #1d4fb8;
-  background:radial-gradient(circle at 35% 28%,#fff,#7eb3ff 42%,#1f5ee0 92%);
-  color:#fff;font-size:13px;display:grid;place-items:center;
-  box-shadow:0 2px 5px rgba(0,25,90,.35);
-}
-.xp-play:hover{filter:brightness(1.08);transform:scale(1.04)}
-.xp-btn{
-  width:24px;height:22px;border-radius:99px;border:1px solid #6b88bd;
-  background:linear-gradient(180deg,#fff,#cddbf2);color:#12377d;
-  font-size:10px;display:grid;place-items:center;
-}
-.xp-btn:hover{filter:brightness(1.05)}
-#vol{width:56px;accent-color:#28b446;height:4px;margin-left:auto;cursor:pointer}
-.wmp-drop{
-  background:#091228;color:#9cc4ff;font:11px "Courier New",monospace;
-  padding:2px 8px;display:flex;justify-content:space-between;align-items:center;
-}
-
-/* Taskbar & Start Menu */
-#task{
-  position:fixed;left:0;right:0;bottom:0;height:32px;z-index:60;
-  display:flex;align-items:center;gap:5px;padding:2px 4px;
-  background:linear-gradient(180deg,#3b88f5 0%,#2362d6 40%,#194bb8 100%);
-  border-top:1px solid #75b0ff;color:#fff;
-}
-.start{
-  height:26px;padding:0 14px 0 10px;display:flex;align-items:center;gap:5px;
-  font:italic 700 14px 'Pixelify Sans',Tahoma,sans-serif;color:#fff;
-  background:linear-gradient(180deg,#6fd35a 0%,#3a9f29 55%,#277c1b 100%);
-  border:1px solid #1e5f14;border-radius:0 12px 12px 0;
-  text-shadow:0 1px 1px rgba(0,0,0,.5);box-shadow:inset 0 1px rgba(255,255,255,.6);
-}
-.tks{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
-.tk{
-  height:24px;min-width:105px;max-width:185px;padding:0 9px;border-radius:3px;
-  display:flex;align-items:center;gap:5px;font-size:11px;color:#fff;
-  background:linear-gradient(180deg,#4c8df5,#2b6ad9);border:1px solid #184ab0;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.tk.active{
-  background:linear-gradient(180deg,#1a48a8,#1e55c2);font-weight:700;
-  box-shadow:inset 1px 1px 3px rgba(0,0,0,.4);
-}
-.tray{
-  height:24px;padding:0 10px;display:flex;align-items:center;gap:7px;font-size:11px;
-  background:linear-gradient(180deg,#1b93eb,#1374c4);border-left:1px solid #0b4c8f;
-  line-height:1.1;text-align:right;
-}
-
-#sm{
-  position:fixed;left:2px;bottom:32px;z-index:70;width:230px;display:none;
-  background:#fff;border:2px solid #1752c7;border-radius:6px 6px 0 0;
-  box-shadow:4px -4px 18px rgba(0,0,0,.35);overflow:hidden;
-}
-#sm.on{display:block;animation:paneIn .16s ease}
-.sm-head{
-  background:linear-gradient(180deg,#3d8bff,#1250c4);color:#fff;
-  padding:8px 12px;font:700 14px 'Pixelify Sans',sans-serif;display:flex;align-items:center;gap:8px;
-}
-.sm-list{padding:4px}
-.sm-list button,.sm-list a{
-  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
-  padding:6px 10px;background:none;border:0;color:#112;text-decoration:none;font-size:12px;border-radius:2px;
-}
-.sm-list button:hover,.sm-list a:hover{background:#2463d8;color:#fff}
-.sm-list hr{border:0;border-top:1px solid #dce3f0;margin:4px 6px}
-
-/* Immediate Y2K Welcome Modal */
+/* ---------- Immediate Welcome / Press Start Modal ---------- */
 #welcome{
-  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
-  background:rgba(10,32,82,.48);backdrop-filter:blur(3px);
+  position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:20px;
+  background:rgba(5,7,12,.9);backdrop-filter:blur(5px);
   transition:opacity .28s ease;
 }
 #welcome.gone{opacity:0;pointer-events:none}
-.wel-win{
-  width:min(490px,100%);background:var(--face);border:2px solid #0e46b8;
-  border-radius:8px 8px 4px 4px;padding:3px;box-shadow:0 20px 50px rgba(0,18,70,.45);
-  animation:popIn .32s cubic-bezier(.2,.9,.3,1.1);
+.wel-card{
+  width:min(580px,100%);background:#0d1117;border:4px solid #fff;
+  box-shadow:10px 10px 0 #000,0 0 30px rgba(0,212,255,.22);padding:26px;
+  animation:popIn .3s cubic-bezier(.2,.9,.3,1.1);
 }
-@keyframes popIn{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:none}}
-.wel-body{
-  background:#fff;padding:18px;border:1px solid #8ea6d1;
-  display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;
-}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.wel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:2px dashed #333;padding-bottom:10px}
+.wel-tag{font:9px/1.4 "Press Start 2P",cursive;color:var(--green)}
+.wel-grid{display:grid;grid-template-columns:136px 1fr;gap:20px;align-items:center}
 .wel-pic{
-  width:120px;height:132px;border:2px solid #2463d8;border-radius:4px;overflow:hidden;
-  box-shadow:0 4px 12px rgba(20,70,170,.2);
+  width:136px;height:148px;border:3px solid var(--gold);background:#000;
+  box-shadow:5px 5px 0 #000;overflow:hidden;
 }
 .wel-pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.wel-body h2{font:700 22px/1.15 'Pixelify Sans',sans-serif;color:#1144aa;margin-bottom:4px}
-.wel-sub{font-weight:700;color:#4a5a75;font-size:12px;margin-bottom:8px}
-.wel-body p{font-size:12.5px;margin-bottom:12px}
+.wel-card h1{font:15px/1.45 "Press Start 2P",cursive;color:var(--gold);margin-bottom:8px}
+.wel-sub{font:9px/1.6 "Press Start 2P",cursive;color:var(--cyan);margin-bottom:10px}
+.wel-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
-/* Lightbox */
+.rpg-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 16px;border:3px solid #fff;background:var(--gold);color:#000;
+  font:10px/1.3 "Press Start 2P",cursive;text-decoration:none;
+  box-shadow:4px 4px 0 #000;transition:transform .12s steps(2);
+}
+.rpg-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;background:#fff}
+.rpg-btn.cyan{background:var(--cyan);color:#000}
+.rpg-btn.dark{background:#181d26;color:#fff;border-color:#888}
+.rpg-btn.dark:hover{border-color:var(--gold);color:var(--gold);background:#181d26}
+
+/* ---------- Shared Section Styling ---------- */
+section{position:relative;padding:88px 20px 76px}
+.wrap{max-width:1100px;margin:0 auto}
+.sec-title{
+  font:clamp(1rem,2.6vw,1.5rem)/1.4 "Press Start 2P",cursive;
+  color:var(--gold);text-shadow:3px 3px 0 #000;margin-bottom:12px;
+}
+.sec-line{width:min(360px,75%);height:6px;background:var(--gold);box-shadow:3px 3px 0 #000;margin-bottom:34px}
+.center-head{text-align:center;margin-bottom:46px}
+.center-head .sec-line{margin:12px auto 0}
+
+/* ---------- Section 1: #about (Player Profile) ---------- */
+#about{
+  min-height:100vh;padding-top:96px;
+  /* Pixel-art starry night & blossom horizon backdrop */
+  background:
+    radial-gradient(2px 2px at 12% 18%,#fff,transparent),
+    radial-gradient(2px 2px at 26% 10%,#ffe680,transparent),
+    radial-gradient(2px 2px at 48% 14%,#fff,transparent),
+    radial-gradient(2px 2px at 68% 22%,#9ce8ff,transparent),
+    radial-gradient(2px 2px at 84% 12%,#fff,transparent),
+    radial-gradient(2px 2px at 91% 28%,#ffb8e6,transparent),
+    radial-gradient(2px 2px at 36% 32%,#fff,transparent),
+    linear-gradient(180deg,#090d1a 0%,#151d36 52%,#222846 82%,#161a24 100%);
+  border-bottom:4px solid #000;
+}
+
+.quest-banner{
+  display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:28px;
+  background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(22,27,34,.8));
+  border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  box-shadow:6px 6px 0 #000;text-decoration:none;
+}
+.quest-bang{
+  width:38px;height:38px;flex:none;display:grid;place-items:center;
+  background:var(--gold);color:#000;border:2px solid #fff;
+  font:15px/1 "Press Start 2P",cursive;animation:jump .7s infinite steps(2);
+}
+@keyframes jump{50%{transform:translateY(-4px)}}
+.quest-banner b{display:block;font:10px/1.5 "Press Start 2P",cursive;color:var(--gold)}
+.quest-banner span{font-size:13px;color:var(--muted)}
+
+.profile-grid{display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}
+.profile-main{display:flex;gap:20px;align-items:flex-start}
+.portrait-col{flex:none;text-align:center}
+.portrait-box{
+  width:164px;height:176px;border:4px solid #fff;background:#111;
+  box-shadow:6px 6px 0 #000;overflow:hidden;position:relative;cursor:pointer;
+}
+.portrait-box img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.portrait-hint{margin-top:8px;font:8px/1.4 "Press Start 2P",cursive;color:var(--cyan)}
+
+.dialogue-stack{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rpg-dialogue{
+  position:relative;background:rgba(8,10,15,.95);border:4px solid #fff;
+  padding:24px 20px 20px;box-shadow:8px 8px 0 #000;
+}
+.speaker-badge{
+  position:absolute;top:-15px;left:16px;background:#fff;color:#000;
+  padding:4px 12px;font:10px/1.2 "Press Start 2P",cursive;border:2px solid #000;
+}
+.rpg-dialogue p{font-size:14.5px;color:var(--white);margin-bottom:6px}
+.blink-arrow{
+  position:absolute;right:14px;bottom:10px;color:var(--gold);
+  font:11px/1 "Press Start 2P",cursive;animation:blink .85s infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+.lore-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  background:rgba(8,10,15,.88);border:2px dashed #555;padding:12px 14px;
+}
+.lore-item span{display:block;font:8px/1.4 "Press Start 2P",cursive;color:var(--gold);margin-bottom:3px}
+.lore-item b{font-size:13.5px;color:#fff}
+
+.buff-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  background:rgba(8,10,15,.88);border-left:4px solid var(--gold);padding:10px 14px;
+}
+.buff-bar .lbl{font:9px/1.4 "Press Start 2P",cursive;color:var(--green)}
+.buff-pill{
+  padding:4px 10px;background:#18202c;border:2px solid #444;
+  font:9px/1.3 "Press Start 2P",cursive;color:#fff;
+}
+
+/* Contacts Inventory Box */
+.inv-box{
+  background:rgba(8,10,15,.94);border:4px solid #fff;padding:16px;
+  box-shadow:8px 8px 0 #000;
+}
+.inv-title{
+  font:10px/1.4 "Press Start 2P",cursive;color:var(--gold);
+  text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:14px;
+}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.inv-slot{
+  aspect-ratio:1/1;background:#181c24;border:2px solid #555;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;padding:6px;text-align:center;
+  transition:all .15s steps(2);
+}
+.inv-slot span{font-size:24px;line-height:1}
+.inv-slot small{font:8px/1.3 "Press Start 2P",cursive;color:#fff}
+.inv-slot:hover{
+  transform:scale(1.04);background:#252c38;border-color:var(--gold);
+  box-shadow:inset 0 0 12px rgba(225,177,44,.3);
+}
+.inv-stats{border-top:2px solid #333;padding-top:12px;font:9px/1.8 "Press Start 2P",cursive}
+.inv-stats div{display:flex;justify-content:space-between}
+.hp{color:var(--green)}.mp{color:var(--cyan)}.st{color:var(--gold)}
+
+/* ---------- Section 2: #education (Training Grounds) ---------- */
+#education{background:var(--bg);border-bottom:4px solid #000}
+.timeline{position:relative;max-width:980px;margin:0 auto;padding:16px 0}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,var(--gold) 0 14px,transparent 14px 26px);
+}
+.t-row{display:flex;align-items:center;gap:24px;margin-bottom:54px;position:relative}
+.t-row.rev{flex-direction:row-reverse}
+.t-side{flex:1}
+.t-spacer{flex:1}
+.t-node{
+  width:72px;height:72px;flex:none;border-radius:50%;background:#111;
+  border:4px solid #fff;display:grid;place-items:center;font-size:28px;
+  box-shadow:0 0 0 4px #000;z-index:2;
+}
+.t-node.active{border-color:var(--gold);box-shadow:0 0 18px rgba(225,177,44,.45),0 0 0 4px #000}
+.edu-card{
+  background:rgba(10,12,16,.94);border:3px solid #fff;padding:20px;
+  box-shadow:8px 8px 0 #000;transition:transform .16s steps(2),border-color .16s;
+}
+.edu-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.edu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.edu-yr{font:9px/1.4 "Press Start 2P",cursive;color:var(--muted)}
+.badge{padding:4px 8px;font:8px/1 "Press Start 2P",cursive;border:2px solid}
+.badge.now{color:var(--green);border-color:var(--green);background:rgba(0,255,102,.08)}
+.badge.done{color:var(--gold);border-color:var(--gold);background:rgba(225,177,44,.1)}
+.edu-card h3{font:12px/1.5 "Press Start 2P",cursive;color:#fff;margin-bottom:6px}
+.edu-sub{font-size:13.5px;color:#d6dce6;margin-bottom:10px}
+.xp-bar{height:10px;background:#222;border:2px solid #555;overflow:hidden;margin-bottom:10px}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),#fff6b0)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  padding:3px 8px;background:#1e2430;border:1px solid #555;
+  font:8px/1.3 "Press Start 2P",cursive;color:var(--gold);
+}
+
+/* ---------- Section 3: #skills (Skill Tree & Projects) ---------- */
+#skills{
+  background:radial-gradient(circle at center,#1b2029 0%,#080a0e 100%);
+  border-bottom:4px solid #000;
+}
+.skills-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-bottom:44px}
+.rpg-panel{
+  background:rgba(10,12,16,.9);border:4px solid #fff;padding:22px;
+  box-shadow:10px 10px 0 #000;
+}
+.panel-head{
+  font:11px/1.4 "Press Start 2P",cursive;color:var(--gold);
+  border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:18px;
+}
+
+.stat-row{margin-bottom:16px}
+.stat-meta{display:flex;justify-content:space-between;font:9px/1.4 "Press Start 2P",cursive;margin-bottom:6px}
+.stat-track{height:14px;background:#1d222b;border:2px solid #fff;overflow:hidden}
+.stat-fill{height:100%;box-shadow:0 0 10px currentColor}
+
+.eq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.skill-btn{
+  background:#141820;border:3px solid #555;padding:14px 8px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:all .15s steps(2);
+}
+.skill-btn span{font-size:26px}
+.skill-btn b{font:8px/1.4 "Press Start 2P",cursive;color:#fff}
+.skill-btn:hover,.skill-btn.on{
+  transform:scale(1.06);border-color:var(--gold);
+  box-shadow:0 0 14px rgba(225,177,44,.45);background:#1e2432;
+}
+.skill-readout{
+  border:2px dashed #444;background:#090b0f;padding:12px 14px;min-height:62px;
+  font:9px/1.7 "Press Start 2P",cursive;color:var(--green);
+}
+
+/* Featured Projects inside Skill/Quest Zone */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.proj-card{
+  background:#0f131a;border:3px solid #fff;box-shadow:8px 8px 0 #000;
+  overflow:hidden;transition:transform .18s steps(2),border-color .18s;
+}
+.proj-card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.proj-img{
+  display:block;width:100%;aspect-ratio:16/9;border:0;border-bottom:3px solid #fff;
+  padding:0;background:#161b24;position:relative;cursor:zoom-in;overflow:hidden;
+}
+.proj-img .ph{
+  position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  font:9px/1.6 "Press Start 2P",cursive;color:var(--cyan);padding:12px;
+}
+.proj-img img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.proj-body{padding:18px}
+.proj-body h3{font:12px/1.5 "Press Start 2P",cursive;color:var(--gold);margin-bottom:8px}
+.proj-body p{font-size:13.5px;color:#dbe1ea;margin-bottom:12px}
+
+.quest-divider{
+  margin:46px auto 22px;max-width:520px;border-top:3px dashed var(--red);position:relative;
+}
+.quest-divider span{
+  position:absolute;left:50%;top:-11px;transform:translateX(-50%);
+  background:#0b0d12;padding:0 12px;font:9px/1 "Press Start 2P",cursive;color:var(--red);
+}
+
+/* ---------- Section 4: #goals (Objectives) ---------- */
+#goals{
+  background:
+    radial-gradient(2px 2px at 18% 24%,#ff9ef7,transparent),
+    radial-gradient(2px 2px at 78% 18%,#00d4ff,transparent),
+    radial-gradient(2px 2px at 60% 34%,#fff,transparent),
+    linear-gradient(180deg,#120e24 0%,#1d1738 52%,#111521 100%);
+  border-bottom:4px solid #000;
+}
+.goals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;max-width:920px;margin:0 auto 40px}
+.goal-card{
+  position:relative;background:rgba(10,10,14,.95);border:3px solid;padding:26px;
+  box-shadow:10px 10px 0 #000;overflow:hidden;
+}
+.goal-card.epic{border-color:var(--green)}
+.goal-card.legend{border-color:var(--magenta)}
+.goal-card.epic::after{
+  content:"";position:absolute;left:0;right:0;height:36px;
+  background:linear-gradient(transparent,rgba(0,255,102,.09),transparent);
+  animation:scan 4s linear infinite;pointer-events:none;
+}
+@keyframes scan{0%{top:-40px}100%{top:105%}}
+.goal-card.legend:hover{animation:wiggle .22s infinite}
+@keyframes wiggle{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.goal-rarity{font:9px/1.4 "Press Start 2P",cursive;margin-bottom:12px}
+.epic .goal-rarity{color:var(--green)}
+.legend .goal-rarity{color:var(--magenta)}
+.goal-card h3{font:13px/1.6 "Press Start 2P",cursive;color:#fff;margin-bottom:12px}
+.goal-card p{font-size:13.5px;color:#cfd6e0;margin-bottom:18px}
+.load-bar{height:12px;background:#111;border:2px solid #444;overflow:hidden}
+.load-fill{height:100%}
+.epic .load-fill{width:68%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.legend .load-fill{width:42%;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+
+.portal-cta{text-align:center}
+.portal-rings{
+  width:180px;height:6px;margin:0 auto 16px;
+  background:var(--cyan);box-shadow:0 0 14px var(--cyan);
+  animation:pulseW 2s ease-in-out infinite;
+}
+@keyframes pulseW{50%{width:240px;opacity:.65}}
+
+/* ---------- Section 5: #gallery (Carousel + Polaroids + 10 Cats) ---------- */
+#gallery{background:var(--bg);border-bottom:4px solid #000;overflow-x:hidden}
+
+/* Smooth Carousel */
+.carousel-wrap{
+  max-width:760px;margin:0 auto 44px;background:#10141c;border:4px solid #fff;
+  box-shadow:10px 10px 0 #000;padding:14px;
+}
+.car-stage{overflow:hidden;border:3px solid var(--cyan);background:#05080f}
+.car-track{display:flex;transition:transform .42s cubic-bezier(.22,.85,.32,1)}
+.car-slide{flex:0 0 100%}
+.car-slide button{display:block;width:100%;height:330px;border:0;padding:0;background:#05080f;cursor:zoom-in}
+.car-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.car-cap{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 12px;background:#0b101a;border-top:2px solid #222;
+  font:9px/1.4 "Press Start 2P",cursive;color:var(--cyan);
+}
+.car-controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.car-dots{display:flex;gap:8px;align-items:center}
+.car-dot{
+  width:12px;height:12px;border:2px solid #fff;background:#1c222e;padding:0;
+  transition:transform .15s,background .15s;
+}
+.car-dot.on{background:var(--cyan);border-color:var(--cyan);transform:scale(1.2)}
+
+/* Polaroid Grid (from Gwen's Memory Archive) */
+.polaroid-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;
+  margin-bottom:44px;
+}
+.shard{
+  background:#fff;padding:12px 12px 26px;border:2px solid #ddd;
+  box-shadow:8px 8px 0 rgba(0,0,0,.55);color:#222;text-align:center;
+  transform:rotate(-1.8deg);transition:all .22s steps(4);cursor:zoom-in;
+}
+.shard:nth-child(even){transform:rotate(1.8deg)}
+.shard:nth-child(3n){transform:rotate(-1.2deg)}
+.shard:hover{
+  transform:rotate(0deg) scale(1.06);z-index:5;
+  border-color:var(--cyan);box-shadow:12px 12px 0 var(--cyan);
+}
+.shard-frame{aspect-ratio:1/1;background:#000;overflow:hidden;margin-bottom:10px}
+.shard-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:grayscale(20%) contrast(1.1);transition:filter .2s;
+}
+.shard:hover .shard-frame img{filter:grayscale(0%) contrast(1)}
+.shard-cap{font:9px/1.5 "Press Start 2P",cursive;color:#222}
+
+/* Meet My 10 Cats Party Roster */
+.cat-roster{
+  background:#11151d;border:4px solid var(--gold);padding:22px;
+  box-shadow:8px 8px 0 #000;max-width:920px;margin:0 auto;
+}
+.cat-roster h3{font:12px/1.5 "Press Start 2P",cursive;color:var(--gold);margin-bottom:12px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.cat-chip{
+  padding:8px 13px;background:#1b2230;border:2px solid #666;color:#fff;
+  font:9px/1 "Press Start 2P",cursive;transition:all .14s steps(2);
+}
+.cat-chip:hover,.cat-chip.on{
+  background:var(--gold);color:#000;border-color:#fff;transform:translateY(-2px);
+}
+#cat-talk{font:10px/1.6 "Press Start 2P",cursive;color:var(--cyan)}
+
+/* ---------- Section 6: #arcade (Guestbook + Cat Runner) ---------- */
+#arcade{
+  background:linear-gradient(180deg,#151922 0%,#0b0e14 100%);
+}
+.arcade-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.gb-form label{display:block;font:9px/1.5 "Press Start 2P",cursive;color:var(--gold);margin-bottom:12px}
+.gb-form input,.gb-form textarea{
+  width:100%;margin-top:6px;padding:9px 11px;background:#090b10;color:#fff;
+  border:2px solid #555;font:13px/1.4 "Space Grotesk",sans-serif;
+}
+.gb-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:16px}
+.gb-note{
+  padding:10px;background:#1a202c;border:2px solid #444;font-size:12.5px;word-wrap:break-word;
+}
+.gb-note b{display:block;font:8px/1.5 "Press Start 2P",cursive;color:var(--cyan);margin-bottom:4px}
+
+canvas.g{
+  width:100%;display:block;border:3px solid var(--gold);background:#000;cursor:pointer;
+  box-shadow:6px 6px 0 #000;
+}
+.game-meta{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;
+  font:9px/1.5 "Press Start 2P",cursive;color:#fff;
+}
+
+/* ---------- Floating Collapsible RPG Jukebox (Zero Ads) ---------- */
+.jukebox{
+  position:fixed;left:16px;bottom:16px;z-index:9000;
+  background:#0d1117;border:3px solid #fff;box-shadow:6px 6px 0 #000;
+  width:288px;overflow:hidden;transition:width .2s ease;
+}
+.jukebox.mini{width:auto}
+.jukebox.mini .jb-body{display:none}
+.jb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#19202c;padding:7px 10px;border-bottom:2px solid #333;
+}
+.jb-head button{
+  background:none;border:0;color:var(--gold);font:9px/1.2 "Press Start 2P",cursive;
+  display:flex;align-items:center;gap:6px;
+}
+.jb-body{padding:10px 12px}
+.jb-track{font:9px/1.5 "Press Start 2P",cursive;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.jb-ctl{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.jb-btn{
+  padding:5px 8px;background:#1c2330;border:2px solid #666;color:#fff;
+  font:9px/1 "Press Start 2P",cursive;
+}
+.jb-btn:hover,.jb-btn.on{border-color:var(--gold);color:var(--gold)}
+#jb-vol{width:64px;accent-color:var(--gold);margin-left:auto}
+.jb-hint{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+/* ---------- Lightbox ---------- */
 #lb{
-  position:fixed;inset:0;background:rgba(6,14,38,.85);display:none;
-  place-items:center;z-index:95;padding:20px;
+  position:fixed;inset:0;z-index:12000;display:none;place-items:center;padding:20px;
+  background:rgba(5,7,12,.9);
 }
 #lb.on{display:grid}
-.lb-win{max-width:min(92vw,760px);padding:3px;border:2px solid #1651c6;border-radius:6px 6px 2px 2px;background:var(--face)}
-.lb-inner{background:#060c1f;padding:8px;text-align:center}
-.lb-inner img{max-width:100%;max-height:74vh;display:block;margin:0 auto}
-#lbcap{color:#fff;font-size:12px;margin-top:6px}
+.lb-card{
+  max-width:min(92vw,760px);background:#0d1117;border:4px solid #fff;
+  box-shadow:10px 10px 0 #000;padding:12px;text-align:center;
+}
+.lb-card img{max-width:100%;max-height:74vh;display:block;margin:0 auto 10px;border:2px solid #333}
+.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#lbcap{font:9px/1.5 "Press Start 2P",cursive;color:var(--cyan);text-align:left}
 
-.spk{position:fixed;z-index:99;pointer-events:none;font-size:16px}
+.spk{position:fixed;z-index:13000;pointer-events:none;font-size:18px}
 
-@media(max-width:980px){
-  .icons{display:none}
-  #w-port{left:8px;top:8px;width:calc(100vw - 16px);height:calc(100vh - 220px)}
-  #w-paint{left:16px;top:24px;right:auto;width:min(308px,calc(100vw - 32px))}
-  #w-wmp{left:8px;right:8px;top:auto;bottom:36px;width:auto}
-  .wmp-screen{height:84px}
-  .two,.gb,.wel-body{grid-template-columns:1fr}
+@media(max-width:900px){
+  .profile-grid,.skills-grid,.arcade-grid{grid-template-columns:1fr}
+  .profile-main{flex-direction:column;align-items:center;text-align:center}
+  .lore-grid{grid-template-columns:1fr}
+  .timeline::before{left:36px}
+  .t-row,.t-row.rev{flex-direction:column;align-items:flex-start;padding-left:88px}
+  .t-node{position:absolute;left:0;top:12px}
+  .t-spacer{display:none}
+  .wel-grid{grid-template-columns:1fr;text-align:center}
   .wel-pic{margin:0 auto}
-  .tk{min-width:58px}
+  .nav-pull-tab{left:16px;transform:none}
+}
+@media(max-width:520px){
+  .eq-grid{grid-template-columns:1fr 1fr}
+  .car-slide button{height:230px}
+  .jukebox{left:10px;bottom:10px;width:calc(100vw - 20px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div id="bubbles" aria-hidden="true"></div>
+<!-- Pull-Down Navigation HUD (from Gwen's Reference) -->
+<div class="hud-trigger" aria-hidden="true"></div>
+<nav class="story-hud" id="hud" aria-label="Primary Navigation">
+  <div class="hud-links">
+    <a href="#about">PROFILE</a>
+    <a href="#education">TRAINING</a>
+    <a href="#skills">SKILLS &amp; QUESTS</a>
+    <a href="#goals">OBJECTIVES</a>
+    <a href="#gallery">ARCHIVE &amp; CATS</a>
+    <a href="#arcade">LEDGER &amp; ARCADE</a>
+  </div>
+  <button class="nav-pull-tab" id="hud-toggle" aria-label="Toggle navigation bar">▼ NAVIGATION ▼</button>
+</nav>
 
-<div class="icons" id="icons">
-  <button class="di" data-open="port" data-g="about"><span>💻</span>About Me</button>
-  <button class="di" data-open="port" data-g="projects"><span>💼</span>Projects</button>
-  <button class="di" data-open="port" data-g="cats"><span>🐈</span>My Cats</button>
-  <button class="di" data-open="port" data-g="gallery"><span>🖼️</span>Photos</button>
-  <button class="di" data-open="port" data-g="play"><span>🎮</span>Cat Runner</button>
-  <button class="di" data-open="paint"><span>🎨</span>MS Paint</button>
-  <button class="di" data-open="wmp"><span>🎵</span>Media Player</button>
-  <button class="di" data-url="https://github.com/apctinahetil"><span>🌐</span>My GitHub</button>
-  <button class="di" data-bin><span>🗑️</span>Recycle Bin</button>
-</div>
+<button class="pause-btn" id="pause-btn">= MENU</button>
 
-<!-- Portfolio Explorer Window -->
-<section class="win active" id="w-port" style="z-index:10">
-  <div class="tb" data-drag="w-port">
-    <span>💻</span>
-    <span class="t">Tina’s Portfolio – Internet Explorer</span>
-    <span class="tbtn">
-      <button data-win="min:w-port" aria-label="Minimize">_</button>
-      <button data-win="max:w-port" aria-label="Maximize">□</button>
-      <button class="x" data-win="min:w-port" aria-label="Close">✕</button>
-    </span>
-  </div>
-  <div class="mb">
-    <div class="m">
-      <button>File</button>
-      <div class="dd">
-        <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">Open My GitHub…</a>
-        <button data-open-now="paint">Open MS Paint</button>
-        <button data-open-now="wmp">Open Media Player</button>
-        <hr>
-        <button id="reopen-wel">Show Welcome Screen</button>
-        <button data-win="min:w-port">Minimize</button>
-      </div>
+<!-- Full-Screen Game Paused Overlay -->
+<div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-label="Game Paused Menu">
+  <div class="pause-box">
+    <h2>- GAME PAUSED -</h2>
+    <div class="pause-links">
+      <a href="#about" class="pm-link">PLAYER PROFILE</a>
+      <a href="#education" class="pm-link">TRAINING GROUNDS</a>
+      <a href="#skills" class="pm-link">SKILL TREE &amp; PROJECTS</a>
+      <a href="#goals" class="pm-link">MAIN OBJECTIVES</a>
+      <a href="#gallery" class="pm-link">MEMORY ARCHIVE (PHOTOS)</a>
+      <a href="#arcade" class="pm-link">GUILD LEDGER &amp; CAT RUNNER</a>
+      <button id="pm-welcome">REPLAY WELCOME SCREEN</button>
+      <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">OPEN GITHUB ↗</a>
     </div>
-    <div class="m">
-      <button>Favorites</button>
-      <div class="dd" id="fav-dd"></div>
-    </div>
-    <div class="m">
-      <button>Help</button>
-      <div class="dd">
-        <button data-g="about">About Tina</button>
-        <button data-g="guestbook">Sign Guestbook</button>
-      </div>
-    </div>
-  </div>
-  <div class="addr-bar">
-    <span>Address</span>
-    <div class="addr-box" id="addr">C:\Users\Tina\Portfolio\about.htm</div>
-  </div>
-  <nav class="tabs" id="tabs" aria-label="Portfolio sections"></nav>
-  <article class="pane" id="pane" tabindex="-1" aria-live="polite"></article>
-  <div class="status-bar">
-    <span class="status-cell" id="p-status">Done</span>
-    <span class="status-cell" style="flex:0 0 120px">Y2K Desktop</span>
-  </div>
-</section>
-
-<!-- MS Paint Window (Top-Right) -->
-<section class="win bevel-out" id="w-paint" style="z-index:11">
-  <div class="tb" data-drag="w-paint">
-    <span>🎨</span>
-    <span class="t">untitled - Paint</span>
-    <span class="tbtn">
-      <button data-win="min:w-paint" aria-label="Minimize Paint">_</button>
-      <button class="x" data-win="min:w-paint" aria-label="Close Paint">✕</button>
-    </span>
-  </div>
-  <div class="mb">
-    <div class="m">
-      <button>File</button>
-      <div class="dd">
-        <button id="p-new">New / Clear Canvas</button>
-        <button id="p-save">Save Drawing (.png)</button>
-      </div>
-    </div>
-    <div class="m">
-      <button>Help</button>
-      <div class="dd">
-        <button id="p-help">About Paint</button>
-      </div>
-    </div>
-  </div>
-  <div class="paint-body">
-    <div class="paint-tools bevel-in" id="ptools">
-      <button class="pt on" data-tool="pen" title="Pencil">✏️</button>
-      <button class="pt" data-tool="brush" title="Brush">🖌️</button>
-      <button class="pt" data-tool="eraser" title="Eraser">🧽</button>
-      <button class="pt" data-tool="line" title="Line">╱</button>
-      <button class="pt" data-tool="rect" title="Rectangle">▭</button>
-      <button class="pt" data-tool="clear" title="Clear">🗑️</button>
-    </div>
-    <div class="paint-stage bevel-in">
-      <canvas id="pcv" width="232" height="176" aria-label="Drawing canvas"></canvas>
-    </div>
-  </div>
-  <div class="paint-pal">
-    <div class="cur-col"><span class="cur-fg" id="cfg"></span><span class="cur-bg"></span></div>
-    <div class="swatches" id="swatches"></div>
-  </div>
-  <div class="status-bar">
-    <span class="status-cell" id="paint-st">Doodle something cute!</span>
-  </div>
-</section>
-
-<!-- Y2K Blue Glossy Windows Media Player (Bottom-Right) -->
-<section class="win" id="w-wmp" style="z-index:12">
-  <div class="tb" data-drag="w-wmp">
-    <span>🎵</span>
-    <span class="t" id="wmp-title">Windows Media Player</span>
-    <span class="tbtn">
-      <button data-win="min:w-wmp" aria-label="Minimize Media Player">_</button>
-      <button class="x" data-win="min:w-wmp" aria-label="Close Media Player">✕</button>
-    </span>
-  </div>
-  <div class="mb">
-    <div class="m">
-      <button>File</button>
-      <div class="dd">
-        <button id="m-open">Open Audio File (.mp3)…</button>
-        <button data-win="min:w-wmp">Minimize</button>
-      </div>
-    </div>
-    <div class="m">
-      <button>View</button>
-      <div class="dd">
-        <button id="m-mode">Switch Screen: Slideshow / Visualizer</button>
-      </div>
-    </div>
-    <div class="m">
-      <button>Play</button>
-      <div class="dd" id="m-tracks"></div>
-    </div>
-  </div>
-
-  <div class="wmp-screen" id="wmp-dropzone" title="Drag & drop MP3 files here">
-    <img id="wmp-slide" src="https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/pic1.png" alt="Slideshow preview" style="object-position:top">
-    <canvas id="viz" style="display:none"></canvas>
-    <div class="wmp-overlay">
-      <b id="wmp-now">Press ▶ to play</b>
-      <span id="wmp-time">00:00 / 00:00</span>
-    </div>
-  </div>
-
-  <div class="wmp-seek-wrap">
-    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
-  </div>
-
-  <div class="wmp-deck">
-    <button class="xp-play" id="pp" title="Play / Pause" aria-label="Play">▶</button>
-    <button class="xp-btn" id="stop-btn" title="Stop" aria-label="Stop">■</button>
-    <button class="xp-btn" id="prev-btn" title="Previous track" aria-label="Previous">⏮</button>
-    <button class="xp-btn" id="next-btn" title="Next track" aria-label="Next">⏭</button>
-    <button class="xp-btn" id="mute-btn" title="Mute" aria-label="Mute">🔊</button>
-    <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume">
-  </div>
-
-  <div class="wmp-drop">
-    <span id="wmp-hint">Drop MP3 here or File → Open</span>
-    <button id="wmp-add-mini" style="background:none;border:0;color:#fff;font:11px Tahoma,sans-serif;text-decoration:underline">+ MP3</button>
-  </div>
-</section>
-
-<!-- Start Menu & Taskbar -->
-<div id="sm">
-  <div class="sm-head"><span>💿</span>Tina’s Desktop</div>
-  <div class="sm-list">
-    <div id="sm-nav"></div>
-    <hr>
-    <button data-open-now="paint">🎨 MS Paint</button>
-    <button data-open-now="wmp">🎵 Windows Media Player</button>
-    <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
+    <button class="rpg-btn cyan" id="resume-btn">▶ RESUME</button>
   </div>
 </div>
 
-<div id="task">
-  <button class="start" id="start"><span>🪟</span>Start</button>
-  <div class="tks">
-    <button class="tk active" data-task="w-port">💻 Tina’s Portfolio</button>
-    <button class="tk" data-task="w-paint">🎨 untitled - Paint</button>
-    <button class="tk" data-task="w-wmp">🎵 Media Player</button>
-  </div>
-  <div class="tray">
-    <span>🔊</span>
-    <span id="clock"></span>
-  </div>
-</div>
-
-<!-- Immediate Welcome Screen -->
-<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wel-title">
-  <div class="wel-win">
-    <div class="tb" style="background:linear-gradient(180deg,#5299ff,#1450c4);color:#fff;cursor:default">
-      <span>💿</span>
-      <span class="t">Welcome to Tina’s Desktop</span>
-      <span class="tbtn"><button class="x" id="wel-close" aria-label="Close welcome">✕</button></span>
+<!-- Immediate Welcome Modal -->
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wel-h">
+  <div class="wel-card">
+    <div class="wel-top">
+      <span class="wel-tag">SYSTEM READY · PLAYER 01</span>
+      <button class="jb-btn" id="wel-x" aria-label="Close welcome">✕</button>
     </div>
-    <div class="wel-body">
+    <div class="wel-grid">
       <div class="wel-pic">
         <img src="https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/pic1.png" alt="Portrait of Tina">
       </div>
       <div>
-        <h2 id="wel-title">Hi! I’m Tina ✨</h2>
-        <div class="wel-sub">Martina Mae Trisha N. Hetil · CS Student & Artist</div>
-        <p>Welcome to my Y2K desktop! Browse my projects, flip through the photo carousel, doodle in MS Paint, play Cat Runner, or drop your favorite MP3s into the Media Player.</p>
-        <div class="btns" style="margin:0">
-          <button class="btn-y2k" id="wel-play">▶ Enter & Play Music</button>
-          <button class="btn-y2k sec" id="wel-enter">Enter Desktop</button>
+        <h1 id="wel-h">WELCOME TO TINA’S WORLD</h1>
+        <div class="wel-sub">BSCS STUDENT · ARTIST · CAT CARETAKER</div>
+        <p>Press Start to inspect my training grounds, skill tree, projects, 10 cats, photo carousel, and Cat Runner mini-game.</p>
+        <div class="wel-btns">
+          <button class="rpg-btn" id="wel-music">▶ PRESS START + BGM</button>
+          <button class="rpg-btn dark" id="wel-enter">ENTER QUIETLY</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- SECTION 1: #about (Player Profile) -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-title">PLAYER PROFILE</h2>
+    <div class="sec-line"></div>
+
+    <a class="quest-banner" href="#education">
+      <div class="quest-bang">!</div>
+      <div>
+        <b>NEW QUEST: THE DEVELOPER’S ORIGIN</b>
+        <span>Inspect Asia Pacific College &amp; earlier training grounds →</span>
+      </div>
+    </a>
+
+    <div class="profile-grid">
+      <div class="profile-main">
+        <div class="portrait-col">
+          <div class="portrait-box" id="portrait-btn" title="Click to switch portrait">
+            <img id="portrait-img" src="https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/pic1.png" alt="Portrait of Tina">
+          </div>
+          <div class="portrait-hint">[TAP PHOTO]</div>
+        </div>
+
+        <div class="dialogue-stack">
+          <div class="rpg-dialogue">
+            <div class="speaker-badge">TINA HETIL</div>
+            <p>Hi! I’m <strong>Martina Mae Trisha N. Hetil</strong>, a 2nd-year Computer Science student based in the Philippines. I love combining logic and creativity—whether solving problems in code or drawing in ibisPaint X.</p>
+            <p style="margin-bottom:0;color:var(--muted)">Also a proud caretaker of ten cats at home.</p>
+            <span class="blink-arrow">▼</span>
+          </div>
+
+          <div class="lore-grid">
+            <div class="lore-item"><span>ORIGIN</span><b>Philippines</b></div>
+            <div class="lore-item"><span>CLASS</span><b>BSCS · 2nd Year</b></div>
+            <div class="lore-item"><span>GUILD</span><b>JPCS Club Member</b></div>
+            <div class="lore-item"><span>PARTY</span><b>10 Rescue Cats</b></div>
+          </div>
+
+          <div class="buff-bar">
+            <span class="lbl">[ACTIVE BUFFS]:</span>
+            <span class="buff-pill">⚡ CODE</span>
+            <span class="buff-pill">🎨 IBISPAINT X</span>
+            <span class="buff-pill">🐈 CAT CARE</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="inv-box" aria-label="Contacts Inventory">
+        <div class="inv-title">INVENTORY &amp; LINKS</div>
+        <div class="inv-grid">
+          <a class="inv-slot" href="https://github.com/apctinahetil" target="_blank" rel="noopener">
+            <span>💾</span><small>GITHUB</small>
+          </a>
+          <a class="inv-slot" href="#gallery">
+            <span>🖼️</span><small>GALLERY</small>
+          </a>
+          <a class="inv-slot" href="#arcade">
+            <span>📒</span><small>GUESTBOOK</small>
+          </a>
+          <button class="inv-slot" id="inv-music">
+            <span>🎵</span><small>JUKEBOX</small>
+          </button>
+        </div>
+        <div class="inv-stats">
+          <div><span>HP</span><span class="hp">100 / 100</span></div>
+          <div><span>MP</span><span class="mp">∞ / ∞</span></div>
+          <div><span>STATUS</span><span class="st">READY</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: #education (Training Grounds) -->
+<section id="education">
+  <div class="wrap">
+    <div class="center-head">
+      <h2 class="sec-title">TRAINING GROUNDS: EDUCATION</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-row">
+        <div class="t-side">
+          <div class="edu-card">
+            <div class="edu-top">
+              <span class="edu-yr">[2025 – PRESENT]</span>
+              <span class="badge now">LEVELING UP…</span>
+            </div>
+            <h3>Asia Pacific College</h3>
+            <p class="edu-sub">Bachelor of Science in Computer Science (2nd Year)</p>
+            <div class="xp-bar"><div class="xp-fill" style="width:50%"></div></div>
+            <div class="tags">
+              <span class="tag">Data Structures</span>
+              <span class="tag">Algorithms</span>
+              <span class="tag">Discrete Math</span>
+              <span class="tag">Web Programming</span>
+            </div>
+          </div>
+        </div>
+        <div class="t-node active">🎓</div>
+        <div class="t-spacer"></div>
+      </div>
+
+      <div class="t-row rev">
+        <div class="t-side">
+          <div class="edu-card">
+            <div class="edu-top">
+              <span class="edu-yr">[2023 – 2025]</span>
+              <span class="badge done">COMPLETED</span>
+            </div>
+            <h3>Pasay City National High School</h3>
+            <p class="edu-sub">Senior High School</p>
+            <div class="xp-bar"><div class="xp-fill" style="width:100%"></div></div>
+            <div class="tags"><span class="tag">SHS Graduate</span></div>
+          </div>
+        </div>
+        <div class="t-node">🏫</div>
+        <div class="t-spacer"></div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-side">
+          <div class="edu-card">
+            <div class="edu-top">
+              <span class="edu-yr">[2019 – 2023]</span>
+              <span class="badge done">COMPLETED</span>
+            </div>
+            <h3>Pasay City National High School</h3>
+            <p class="edu-sub">Junior High School</p>
+            <div class="xp-bar"><div class="xp-fill" style="width:100%"></div></div>
+            <div class="tags"><span class="tag">JHS Graduate</span></div>
+          </div>
+        </div>
+        <div class="t-node">📘</div>
+        <div class="t-spacer"></div>
+      </div>
+
+      <div class="t-row rev">
+        <div class="t-side">
+          <div class="edu-card">
+            <div class="edu-top">
+              <span class="edu-yr">[2013 – 2019]</span>
+              <span class="badge done">COMPLETED</span>
+            </div>
+            <h3>Padre Burgos Elementary School</h3>
+            <p class="edu-sub">Elementary Education</p>
+            <div class="xp-bar"><div class="xp-fill" style="width:100%"></div></div>
+            <div class="tags"><span class="tag">Origin Story</span></div>
+          </div>
+        </div>
+        <div class="t-node">🌱</div>
+        <div class="t-spacer"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <a class="rpg-btn" href="#skills">LEVEL UP: VIEW ATTRIBUTES ▼</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: #skills (Skill Tree & Projects) -->
+<section id="skills">
+  <div class="wrap">
+    <div class="center-head">
+      <h2 class="sec-title">SKILL TREE &amp; QUEST LOG</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="rpg-panel">
+        <div class="panel-head">BASE ATTRIBUTES</div>
+        <div class="stat-row">
+          <div class="stat-meta"><span>CODING &amp; CS</span><span style="color:var(--cyan)">LVL 35</span></div>
+          <div class="stat-track"><div class="stat-fill" style="width:72%;background:var(--cyan);color:var(--cyan)"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-meta"><span>DIGITAL ART</span><span style="color:var(--red)">LVL 42</span></div>
+          <div class="stat-track"><div class="stat-fill" style="width:84%;background:var(--red);color:var(--red)"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-meta"><span>UI/UX &amp; DESIGN</span><span style="color:var(--green)">LVL 34</span></div>
+          <div class="stat-track"><div class="stat-fill" style="width:68%;background:var(--green);color:var(--green)"></div></div>
+        </div>
+        <div class="stat-row" style="margin-bottom:0">
+          <div class="stat-meta"><span>CAT CARETAKING</span><span style="color:var(--gold)">LVL 99</span></div>
+          <div class="stat-track"><div class="stat-fill" style="width:99%;background:var(--gold);color:var(--gold)"></div></div>
+        </div>
+      </div>
+
+      <div class="rpg-panel">
+        <div class="panel-head">EQUIPPED SKILLS &amp; HOBBIES (HOVER OR TAP)</div>
+        <div class="eq-grid" id="skill-grid">
+          <button class="skill-btn on" data-desc="SKILL: WEB PROGRAMMING | HTML, CSS &amp; JS interactive builds."><span>💻</span><b>WEB PROG</b></button>
+          <button class="skill-btn" data-desc="SKILL: ALGORITHMS &amp; DSA | Core 2nd-year CS problem solving."><span>🧠</span><b>DSA</b></button>
+          <button class="skill-btn" data-desc="HOBBY: DRAWING | Traditional sketches &amp; digital art in ibisPaint X."><span>🎨</span><b>DRAWING</b></button>
+          <button class="skill-btn" data-desc="SKILL: CHARACTER &amp; PIN DESIGN | Merch layouts, pins &amp; mascots."><span>✏️</span><b>DESIGN</b></button>
+          <button class="skill-btn" data-desc="HOBBY: READING | Stories that spark the next illustration."><span>📖</span><b>READING</b></button>
+          <button class="skill-btn" data-desc="PASSIVE: CAT CARE | Daily keeper of ten cats at home."><span>🐈</span><b>CAT CARE</b></button>
+        </div>
+        <div class="skill-readout" id="skill-readout">SKILL: WEB PROGRAMMING | HTML, CSS &amp; JS interactive builds.</div>
+      </div>
+    </div>
+
+    <div class="quest-divider"><span>FEATURED PROJECTS</span></div>
+
+    <div class="proj-grid" id="proj-grid"></div>
+
+    <div style="text-align:center;margin-top:38px">
+      <a class="rpg-btn cyan" href="#goals">UNLOCK MAIN OBJECTIVES ▼</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: #goals (Main Goals & Objectives) -->
+<section id="goals">
+  <div class="wrap">
+    <div class="center-head">
+      <h2 class="sec-title">MAIN GOALS &amp; OBJECTIVES</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="goals-grid">
+      <div class="goal-card epic">
+        <div class="goal-rarity">[IN PROGRESS] | EPIC</div>
+        <h3>FINANCIAL &amp; MENTAL STABILITY</h3>
+        <p>Building sustainable habits, growing my CS skills, and staying grounded through every semester.</p>
+        <div class="load-bar"><div class="load-fill"></div></div>
+      </div>
+
+      <div class="goal-card legend">
+        <div class="goal-rarity">[MAIN QUEST] | LEGENDARY</div>
+        <h3>HAPPINESS &amp; CREATIVE FREEDOM</h3>
+        <p>Creating art, building playful web experiences, and keeping all ten cats happy and spoiled.</p>
+        <div class="load-bar"><div class="load-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="portal-cta">
+      <div class="portal-rings"></div>
+      <a class="rpg-btn cyan" href="#gallery">ENTER THE MEMORY ARCHIVE ▼</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: #gallery (Carousel + Polaroids + 10 Cats) -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="center-head">
+      <h2 class="sec-title">MEMORY ARCHIVE: PHOTOS &amp; CATS</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- Interactive Slide Carousel -->
+    <div class="carousel-wrap" aria-label="Photo Carousel">
+      <div class="car-stage">
+        <div class="car-track" id="car-track"></div>
+      </div>
+      <div class="car-controls">
+        <div style="display:flex;gap:8px">
+          <button class="jb-btn" id="car-prev" aria-label="Previous slide">◀ PREV</button>
+          <button class="jb-btn" id="car-next" aria-label="Next slide">NEXT ▶</button>
+        </div>
+        <div class="car-dots" id="car-dots"></div>
+        <span class="px" style="font-size:9px;color:var(--gold)" id="car-num">1 / 5</span>
+      </div>
+    </div>
+
+    <!-- Gwen-style Tilted Polaroid Grid -->
+    <div class="polaroid-grid" id="polaroid-grid"></div>
+
+    <!-- Interactive 10-Cat Roster -->
+    <div class="cat-roster">
+      <h3>PARTY ROSTER: MY 10 CATS</h3>
+      <p style="color:var(--muted);font-size:13px">Select a companion below to say hi:</p>
+      <div class="cat-chips" id="cat-chips"></div>
+      <div id="cat-talk">Tap any cat’s name to hear from them.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: #arcade (Guild Ledger & Cat Runner) -->
+<section id="arcade">
+  <div class="wrap">
+    <div class="center-head">
+      <h2 class="sec-title">GUILD LEDGER &amp; ARCADE</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="arcade-grid">
+      <div class="rpg-panel">
+        <div class="panel-head">SIGN THE GUILD LEDGER</div>
+        <form class="gb-form" id="gf">
+          <label>ADVENTURER NAME<input id="gn" maxlength="30" required placeholder="Your name"></label>
+          <label>LEAVE A MESSAGE<textarea id="gm" maxlength="140" rows="3" required placeholder="Say hi to Tina &amp; the cats!"></textarea></label>
+          <button class="rpg-btn" type="submit">✍ POST TO LEDGER</button>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:8px">Saved locally in your browser.</p>
+        </form>
+        <div class="gb-notes" id="nt"></div>
+      </div>
+
+      <div class="rpg-panel">
+        <div class="panel-head">MINI-GAME: CAT RUNNER</div>
+        <canvas class="g" id="cg" width="600" height="200" tabindex="0" aria-label="Cat Runner game. Press space or tap to jump."></canvas>
+        <div class="game-meta">
+          <span>SPACE / ↑ / TAP TO JUMP</span>
+          <span>SCORE: <b id="sc" style="color:var(--cyan)">0</b> · BEST: <b id="hi" style="color:var(--gold)">0</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating Ad-Free Collapsible Jukebox -->
+<aside class="jukebox mini" id="jukebox" aria-label="Music Player">
+  <div class="jb-head">
+    <button id="jb-toggle" aria-expanded="false">🎵 <span id="jb-pill">BGM: OFF</span></button>
+    <button id="jb-collapse" aria-label="Toggle player size">＋</button>
+  </div>
+  <div class="jb-body" id="jb-drop">
+    <div class="jb-track" id="jb-title">Warm Cabin (Built-in)</div>
+    <div class="jb-ctl">
+      <button class="jb-btn" id="jb-prev" aria-label="Previous">⏮</button>
+      <button class="jb-btn" id="jb-play" aria-label="Play or Pause">▶</button>
+      <button class="jb-btn" id="jb-next" aria-label="Next">⏭</button>
+      <input id="jb-vol" type="range" min="0" max="100" value="65" aria-label="Volume">
+    </div>
+    <div class="jb-hint">
+      <span>Ad-free · Drop MP3 here</span>
+      <button class="jb-btn" id="jb-add" style="padding:3px 6px">+ MP3</button>
+    </div>
+  </div>
+</aside>
+
 <audio id="A" preload="metadata"></audio>
 <input type="file" id="file" accept="audio/*" multiple hidden>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="lb-win">
-    <div class="tb" style="background:linear-gradient(180deg,#5299ff,#1450c4);color:#fff;cursor:default">
-      <span>🖼️</span>
-      <span class="t">Photo Preview</span>
-      <span class="tbtn"><button class="x" id="lbx" aria-label="Close preview">✕</button></span>
-    </div>
-    <div class="lb-inner">
-      <img alt="">
-      <p id="lbcap"></p>
+<!-- Lightbox Modal -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo Preview">
+  <div class="lb-card">
+    <img alt="">
+    <div class="lb-foot">
+      <span id="lbcap"></span>
+      <button class="jb-btn" id="lbx">CLOSE ✕</button>
     </div>
   </div>
 </div>
@@ -726,706 +965,148 @@ document.addEventListener("error", e => {
   if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
 }, true);
 
-/* Soft Y2K Sky Bubbles */
-(function mkBubbles() {
-  const host = $("#bubbles");
-  for (let i = 0; i < 10; i++) {
-    const b = document.createElement("div");
-    const sz = 36 + Math.random() * 84;
-    b.className = "bub";
-    b.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*94}%;animation-duration:${20+Math.random()*22}s;animation-delay:-${Math.random()*30}s`;
-    host.append(b);
-  }
-})();
-
-/* ---------- Photo Gallery + Carousel Data ---------- */
 const PHOTOS = [
-  {f:"pic1.png", t:"portrait.jpg", alt:"Portrait of Tina with long dark curly hair in a black blazer", r:"15/16", p:"top"},
-  {f:"pic5.png", t:"beach.png", alt:"Person sitting on a sandy beach looking out at the sea", r:"1/1", p:"center"},
-  {f:"pic2.png", t:"my-cats.png", alt:"My multi-cat household: " + cats.join(", "), r:"16/9", p:"center"},
-  {f:"pic4", t:"leaves.jpg", alt:"Person in a black shirt standing by green leaves", r:"3/4", p:"top"},
-  {f:"pic3.png", t:"cutout.png", alt:"Cut-out portrait of Tina", r:"15/16", p:"top"}
+  {f:"pic1.png", cap:"Tina · Portrait", alt:"Portrait of Tina with long dark curly hair in a black blazer", p:"top"},
+  {f:"pic5.png", cap:"By the Sea", alt:"Person sitting on a sandy beach looking out at the sea", p:"center"},
+  {f:"pic2.png", cap:"My Multi-Cat Household", alt:"My multi-cat household: " + cats.join(", "), p:"center"},
+  {f:"pic4", cap:"Among Green Leaves", alt:"Person in a black shirt standing by green leaves", p:"top"},
+  {f:"pic3.png", cap:"Sticker Cutout", alt:"Cut-out portrait of Tina", p:"top"}
 ];
-
-const fr = (f, title, alt, ratio, pos) => `
-  <figure class="wf">
-    <div class="wt"><span>${title}</span><span>✕</span></div>
-    <button class="wb" data-lb="${B+f}" data-alt="${alt}" style="aspect-ratio:${ratio}" aria-label="Open ${alt}">
-      <img src="${B+f}" alt="${alt}" style="object-position:${pos||"center"}">
-    </button>
-  </figure>`;
 
 const PROJ = [
   {
     t:"KLIMAWEAR",
     img:"klimawear.png",
-    tags:["E-commerce","UI/UX","Prototype"],
-    d:"A smart adaptive clothing brand concept with an e-commerce site and an interactive mobile app demo. The clothes both cool and warm, made for unpredictable weather. The design takes cues from smart health watches, turning sensor data into simple, glanceable status."
+    tags:["E-COMMERCE","UI/UX","PROTOTYPE"],
+    d:"Smart adaptive clothing brand concept with an e-commerce site and interactive mobile app demo that turns sensor data into simple, glanceable status."
   },
   {
     t:"JPCS Minecraft Pins",
     img:"jpcs-pins.png",
-    tags:["Digital art","Minecraft","JPCS"],
-    d:"Minecraft-themed pin designs for the JPCS computer club: three concept pins and a club mascot in diamond armor, designed to be made into physical pins."
+    tags:["DIGITAL ART","MINECRAFT","JPCS"],
+    d:"Minecraft-themed pin designs for the JPCS computer club: three concept pins and a club mascot in diamond armor made for physical pins."
   }
 ];
 
-function buildCarouselHTML() {
-  return `
-    <div class="car-box" id="car">
-      <div class="car-view">
-        <div class="car-track" id="car-track">
-          ${PHOTOS.map(ph => `
-            <div class="car-slide">
-              <button data-lb="${B+ph.f}" data-alt="${ph.alt}" aria-label="Zoom ${ph.alt}">
-                <img src="${B+ph.f}" alt="${ph.alt}" style="object-position:${ph.p}">
-              </button>
-              <div class="car-cap"><span>${ph.t}</span><span>Click photo to zoom</span></div>
-            </div>`).join("")}
-        </div>
-      </div>
-      <div class="car-bar">
-        <div class="car-nav">
-          <button class="car-btn" id="car-prev" aria-label="Previous photo">◀</button>
-          <button class="car-btn" id="car-next" aria-label="Next photo">▶</button>
-        </div>
-        <div class="car-dots" id="car-dots">
-          ${PHOTOS.map((_, i) => `<button class="car-dot${i===0?" on":""}" data-ci="${i}" aria-label="Slide ${i+1}"></button>`).join("")}
-        </div>
-        <span style="font-size:11px;color:#2b477d" id="car-count">1 / ${PHOTOS.length}</span>
-      </div>
-    </div>`;
+/* ---------- Populate Projects, Carousel, Polaroids, Cats, Guestbook ---------- */
+$("#proj-grid").innerHTML = PROJ.map(p => `
+  <article class="proj-card">
+    <button class="proj-img" data-lb="${B+p.img}" data-alt="${p.t} preview">
+      <span class="ph">🖼️<br>PREVIEW COMING SOON</span>
+      <img src="${B+p.img}" alt="${p.t} preview">
+    </button>
+    <div class="proj-body">
+      <h3>${p.t}</h3>
+      <p>${p.d}</p>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+$("#car-track").innerHTML = PHOTOS.map(ph => `
+  <div class="car-slide">
+    <button data-lb="${B+ph.f}" data-alt="${ph.alt}" aria-label="Zoom ${ph.alt}">
+      <img src="${B+ph.f}" alt="${ph.alt}" style="object-position:${ph.p}">
+    </button>
+    <div class="car-cap"><span>${ph.cap}</span><span>TAP TO ZOOM</span></div>
+  </div>`).join("");
+
+$("#car-dots").innerHTML = PHOTOS.map((_, i) =>
+  `<button class="car-dot${i===0?" on":""}" data-ci="${i}" aria-label="Slide ${i+1}"></button>`
+).join("");
+
+let ci = 0;
+function setSlide(n) {
+  ci = (n + PHOTOS.length) % PHOTOS.length;
+  $("#car-track").style.transform = `translateX(-${ci * 100}%)`;
+  $("#car-dots").querySelectorAll(".car-dot").forEach((d, i) => d.classList.toggle("on", i === ci));
+  $("#car-num").textContent = `${ci + 1} / ${PHOTOS.length}`;
 }
+$("#car-prev").onclick = () => setSlide(ci - 1);
+$("#car-next").onclick = () => setSlide(ci + 1);
+$("#car-dots").onclick = e => { const d = e.target.closest("[data-ci]"); if (d) setSlide(+d.dataset.ci); };
 
-function wireCarousel() {
-  let ci = 0;
-  const track = $("#car-track");
-  if (!track) return;
-  const upd = n => {
-    ci = (n + PHOTOS.length) % PHOTOS.length;
-    track.style.transform = `translateX(-${ci * 100}%)`;
-    $("#car-dots").querySelectorAll(".car-dot").forEach((d, i) => d.classList.toggle("on", i === ci));
-    $("#car-count").textContent = `${ci + 1} / ${PHOTOS.length}`;
+$("#polaroid-grid").innerHTML = PHOTOS.map(ph => `
+  <button class="shard" data-lb="${B+ph.f}" data-alt="${ph.alt}">
+    <div class="shard-frame"><img src="${B+ph.f}" alt="${ph.alt}" style="object-position:${ph.p}"></div>
+    <div class="shard-cap">${ph.cap}</div>
+  </button>`).join("");
+
+$("#cat-chips").innerHTML = cats.map(c => `<button class="cat-chip">${c}</button>`).join("");
+$("#cat-chips").onclick = e => {
+  const b = e.target.closest(".cat-chip");
+  if (!b) return;
+  $("#cat-chips").querySelectorAll(".cat-chip").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  $("#cat-talk").textContent = `${b.textContent} says: meow! 🐾`;
+  spark(e.clientX, e.clientY, "🐾");
+};
+
+/* Skill hover readout (from Gwen's Reference) */
+$("#skill-grid").querySelectorAll(".skill-btn").forEach(b => {
+  const show = () => {
+    $("#skill-grid").querySelectorAll(".skill-btn").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $("#skill-readout").textContent = b.dataset.desc;
   };
-  $("#car-prev").onclick = () => upd(ci - 1);
-  $("#car-next").onclick = () => upd(ci + 1);
-  $("#car-dots").onclick = e => {
-    const d = e.target.closest("[data-ci]");
-    if (d) upd(+d.dataset.ci);
-  };
-}
-
-const T = [
-  {
-    id:"about", t:"About Me", i:"💻",
-    h:() => `
-      <div class="two">
-        <div>
-          <p class="kick">Hello, I’m</p>
-          <h1>Martina Mae Trisha N. Hetil</h1>
-          <p class="role">Computer Science student · artist · cat caretaker</p>
-          <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
-          <div class="btns">
-            <button class="btn-y2k" id="go-play-music">▶ Play Music</button>
-            <button class="btn-y2k sec" data-g="gallery">🖼️ Photo Carousel</button>
-            <a class="btn-y2k sec" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
-          </div>
-          <div class="cards">
-            <div class="box"><b>2nd year</b>BS Computer Science</div>
-            <div class="box"><b>10</b>cats at home</div>
-            <div class="box"><b>JPCS</b>computer club member</div>
-          </div>
-        </div>
-        ${fr("pic1.png","tina.jpg","Portrait of Tina with long dark curly hair in a black blazer","15/16","top")}
-      </div>`,
-    o() { $("#go-play-music").onclick = () => { focusWin("w-wmp"); if (!playing) toggle(); }; }
-  },
-  {
-    id:"education", t:"Education", i:"🎓",
-    h:() => `
-      <div class="two">
-        <div>
-          <h2>Education & achievements</h2>
-          <table>
-            <thead><tr><th>Level</th><th>School</th><th>Years</th></tr></thead>
-            <tbody>
-              <tr><td>College</td><td>Asia Pacific College</td><td>2025 – present</td></tr>
-              <tr><td>Senior High School</td><td>Pasay City National High School</td><td>2023 – 2025</td></tr>
-              <tr><td>Junior High School</td><td>Pasay City National High School</td><td>2019 – 2023</td></tr>
-              <tr><td>Elementary</td><td>Padre Burgos Elementary School</td><td>2013 – 2019</td></tr>
-            </tbody>
-          </table>
-        </div>
-        ${fr("pic4","memories.jpg","Photo of a person in a black shirt standing by green leaves","3/4","top")}
-      </div>`
-  },
-  {
-    id:"course", t:"Course", i:"📘",
-    h:() => `
-      <h2>Bachelor of Science in Computer Science</h2>
-      <p class="t">First year: 2025 · Currently second year: 2026</p>
-      <div class="chips">
-        <span class="chip">Data structures</span>
-        <span class="chip">Algorithms</span>
-        <span class="chip">Discrete mathematics</span>
-        <span class="chip">Web programming</span>
-      </div>
-      <div class="btns">
-        <button class="btn-y2k" id="go-paint">🎨 Doodle in Paint</button>
-        <button class="btn-y2k sec" data-g="play">🎮 Take a game break</button>
-      </div>`,
-    o() { $("#go-paint").onclick = () => focusWin("w-paint"); }
-  },
-  {
-    id:"projects", t:"Projects", i:"💼",
-    h:() => `
-      <h2>Projects</h2>
-      <div class="projs">
-        ${PROJ.map(p => `
-          <article class="proj">
-            <button class="wb slot" data-lb="${B+p.img}" data-alt="${p.t} preview" style="aspect-ratio:16/10" aria-label="Open ${p.t} preview">
-              <span class="ph">🖼️<br>Preview coming soon</span>
-              <img src="${B+p.img}" alt="${p.t} preview">
-            </button>
-            <div class="pbody">
-              <h3>${p.t}</h3>
-              <p>${p.d}</p>
-              ${p.tags.map(g => `<span class="tag">${g}</span>`).join("")}
-            </div>
-          </article>`).join("")}
-      </div>`
-  },
-  {
-    id:"hobbies", t:"Hobbies", i:"🎨",
-    h:() => `
-      <h2>Hobbies & interests</h2>
-      <div class="two">
-        <div class="cards" style="grid-template-columns:1fr 1fr">
-          <div class="box">🎨<b>Drawing</b>Traditional and digital, in ibisPaint X.</div>
-          <div class="box">✏️<b>Design & digital art</b>Layouts, pins, characters.</div>
-          <div class="box">📖<b>Reading</b>Stories that feed the next drawing.</div>
-          <div class="box">🐈<b>Cat care</b>Ten cats, one busy home.</div>
-        </div>
-        ${fr("pic5.png","beach.png","Person sitting on a sandy beach looking out at the sea","1/1","center")}
-      </div>`
-  },
-  {
-    id:"cats", t:"My Cats", i:"🐈",
-    h:() => `
-      <h2>Meet my cats</h2>
-      ${fr("pic2.png","my-cats.png","My multi-cat household: "+cats.join(", "),"16/9","center")}
-      <div class="chips">${cats.map(c => `<button class="chip">${c}</button>`).join("")}</div>
-      <p class="t" id="ct">Tap a name to say hi.</p>`,
-    o() {
-      $("#pane").querySelectorAll("button.chip").forEach(b => b.onclick = e => {
-        $("#pane").querySelectorAll(".chip.on").forEach(x => x.classList.remove("on"));
-        b.classList.add("on");
-        $("#ct").textContent = b.textContent + " says: meow! 🐾";
-        spark(e.clientX, e.clientY, "🐾");
-      });
-    }
-  },
-  {
-    id:"gallery", t:"Photos", i:"🖼️",
-    h:() => `
-      <h2>Picture gallery & carousel</h2>
-      ${buildCarouselHTML()}
-      <div class="collage">
-        ${PHOTOS.map(ph => fr(ph.f, ph.t, ph.alt, ph.r, ph.p)).join("")}
-      </div>`,
-    o: wireCarousel
-  },
-  {
-    id:"guestbook", t:"Guestbook", i:"📒",
-    h:() => `
-      <h2>Guestbook</h2>
-      <div class="gb">
-        <form id="gf">
-          <label>Your name<input id="gn" maxlength="30" required></label>
-          <label>Leave a note<textarea id="gm" maxlength="140" rows="4" required></textarea></label>
-          <button class="btn-y2k" type="submit">✍ Sign guestbook</button>
-          <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser.</p>
-        </form>
-        <div class="notes" id="nt"></div>
-      </div>`,
-    o() {
-      const seed = [{n:"Tina",m:"Welcome to my corner of the internet! 🐈"}];
-      let L = [];
-      try { L = JSON.parse(localStorage.getItem("gbook") || "[]"); } catch(e) {}
-      const draw = () => {
-        $("#nt").innerHTML = [...L, ...seed].map(x => `<div class="note"><b>${esc(x.n)}</b><br>${esc(x.m)}</div>`).join("");
-      };
-      draw();
-      $("#gf").onsubmit = e => {
-        e.preventDefault();
-        L.unshift({n:$("#gn").value.trim(), m:$("#gm").value.trim()});
-        L = L.slice(0, 30);
-        try { localStorage.setItem("gbook", JSON.stringify(L)); } catch(er) {}
-        $("#gf").reset();
-        draw();
-        $("#p-status").textContent = "Guestbook signed!";
-      };
-    }
-  },
-  {
-    id:"goals", t:"Goals", i:"⭐",
-    h:() => `
-      <h2>Goals in life / dream</h2>
-      <p class="goal">Financial and mental stability, and happiness.</p>
-      <p class="t" style="margin-top:12px">Try doodling in MS Paint, flipping through the Photo Carousel, or dropping your own MP3s into the Media Player!</p>`
-  },
-  {
-    id:"play", t:"Cat Runner", i:"🎮",
-    h:() => `
-      <h2>Help my cat run</h2>
-      <canvas class="g" id="cg" width="600" height="200" tabindex="0" aria-label="Cat runner game. Press space or tap to jump."></canvas>
-      <p class="t" style="margin-top:8px">Space, ↑, or tap to jump over the cacti. Score <b id="sc">0</b> · Best <b id="hi">0</b></p>`,
-    o() { gstop = game($("#cg")); }
-  }
-];
-
-let idx = 0, gstop = () => {};
-const gi = id => T.findIndex(s => s.id === id);
-
-T.forEach((s, k) => {
-  const b = document.createElement("button");
-  b.className = "tab"; b.textContent = `${s.i} ${s.t}`;
-  b.onclick = () => go(k);
-  $("#tabs").append(b);
-
-  const f = document.createElement("button");
-  f.textContent = `${s.i} ${s.t}`;
-  f.onclick = () => { go(k); document.activeElement.blur(); };
-  $("#fav-dd").append(f);
-
-  const m = document.createElement("button");
-  m.textContent = `${s.i} ${s.t}`;
-  m.onclick = () => { go(k); focusWin("w-port"); $("#sm").classList.remove("on"); };
-  $("#sm-nav").append(m);
+  b.addEventListener("mouseenter", show);
+  b.addEventListener("click", show);
 });
 
-function go(k) { const h = "#" + T[k].id; location.hash === h ? route() : location.hash = h; }
-function route() {
-  let k = gi(location.hash.slice(1));
-  if (k < 0) k = 0;
-  gstop(); gstop = () => {}; idx = k;
-  document.querySelectorAll("#tabs .tab").forEach((b, j) => b.classList.toggle("on", j === k));
-  const p = $("#pane");
-  p.innerHTML = `<div class="pane-anim">${T[k].h()}</div>`;
-  T[k].o && T[k].o();
-  p.scrollTop = 0;
-  $("#addr").textContent = `C:\\Users\\Tina\\Portfolio\\${T[k].id}.htm`;
-  $("#p-status").textContent = "Viewing " + T[k].t;
-}
-addEventListener("hashchange", route);
+/* Portrait switcher */
+let pi = 0;
+$("#portrait-btn").onclick = () => {
+  pi = (pi + 1) % 3;
+  const src = [PHOTOS[0], PHOTOS[1], PHOTOS[3]][pi];
+  const img = $("#portrait-img");
+  img.style.visibility = "visible";
+  img.src = B + src.f;
+  img.style.objectPosition = src.p;
+};
 
-/* ---------- Window Management ---------- */
-let topZ = 20;
-function syncTaskbar() {
-  document.querySelectorAll(".tk").forEach(btn => {
-    const w = $("#" + btn.dataset.task);
-    btn.classList.toggle("active", !w.classList.contains("hid") && w.classList.contains("active"));
-  });
-}
-function focusWin(id) {
-  const w = $("#" + id);
-  w.classList.remove("hid");
-  document.querySelectorAll(".win").forEach(x => x.classList.remove("active"));
-  w.classList.add("active");
-  w.style.zIndex = ++topZ;
-  syncTaskbar();
-}
-document.querySelectorAll(".win").forEach(w => {
-  w.addEventListener("pointerdown", () => focusWin(w.id));
-});
-document.querySelectorAll(".tk").forEach(btn => {
-  btn.onclick = () => {
-    const w = $("#" + btn.dataset.task);
-    if (!w.classList.contains("hid") && w.classList.contains("active")) {
-      w.classList.add("hid");
-      w.classList.remove("active");
-      syncTaskbar();
-    } else {
-      focusWin(w.id);
-    }
+/* Guestbook */
+(function initGB() {
+  const seed = [{n:"Tina",m:"Welcome to my RPG desktop! 🐈"}];
+  let L = [];
+  try { L = JSON.parse(localStorage.getItem("gbook") || "[]"); } catch(e) {}
+  const draw = () => {
+    $("#nt").innerHTML = [...L, ...seed].map(x => `<div class="gb-note"><b>${esc(x.n)}</b>${esc(x.m)}</div>`).join("");
   };
-});
-
-document.querySelectorAll("[data-drag]").forEach(bar => {
-  const w = $("#" + bar.dataset.drag);
-  let sx, sy, ox, oy, on = false;
-  w._x = w._y = 0;
-  bar.addEventListener("pointerdown", e => {
-    if (innerWidth <= 980 || w.classList.contains("max") || e.target.closest("button")) return;
-    on = true; sx = e.clientX; sy = e.clientY; ox = w._x; oy = w._y;
-    bar.setPointerCapture(e.pointerId);
-  });
-  bar.addEventListener("pointermove", e => {
-    if (!on) return;
-    w._x = ox + e.clientX - sx;
-    w._y = oy + e.clientY - sy;
-    w.style.translate = w._x + "px " + w._y + "px";
-  });
-  bar.addEventListener("pointerup", () => on = false);
-});
-
-/* ---------- MS Paint ---------- */
-(function initPaint() {
-  const cv = $("#pcv"), ctx = cv.getContext("2d");
-  const colors = [
-    "#000000","#808080","#800000","#808000","#008000","#008080","#000080","#800080",
-    "#808040","#004040","#0080ff","#004080","#4000ff","#804000",
-    "#ffffff","#c0c0c0","#ff0000","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff",
-    "#ffff80","#00ff80","#80ffff","#8080ff","#ff0080","#ff8040"
-  ];
-  let tool = "pen", col = "#000000", down = false, sx = 0, sy = 0, snap = null;
-
-  function clearCanvas() {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    // Cute starter heart + cat doodle
-    ctx.strokeStyle = "#3b7ef2"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(116, 88, 34, 0, 6.28); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(90, 64); ctx.lineTo(84, 38); ctx.lineTo(106, 55); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(142, 64); ctx.lineTo(148, 38); ctx.lineTo(126, 55); ctx.stroke();
-    ctx.fillStyle = "#1144aa"; ctx.fillRect(102, 80, 5, 6); ctx.fillRect(125, 80, 5, 6);
-    ctx.fillStyle = "#ff6fa5"; ctx.fillRect(113, 91, 6, 4);
-  }
-  clearCanvas();
-
-  colors.forEach(c => {
-    const b = document.createElement("button");
-    b.className = "sw"; b.style.background = c; b.title = c;
-    b.onclick = () => { col = c; $("#cfg").style.background = c; };
-    $("#swatches").append(b);
-  });
-
-  $("#ptools").onclick = e => {
-    const b = e.target.closest(".pt");
-    if (!b) return;
-    if (b.dataset.tool === "clear") {
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
-      $("#paint-st").textContent = "Canvas cleared."; return;
-    }
-    tool = b.dataset.tool;
-    $("#ptools").querySelectorAll(".pt").forEach(x => x.classList.toggle("on", x === b));
-    $("#paint-st").textContent = "Tool: " + b.title;
-  };
-
-  const pt = e => {
-    const r = cv.getBoundingClientRect();
-    return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height];
-  };
-
-  cv.addEventListener("pointerdown", e => {
-    down = true;
-    [sx, sy] = pt(e);
-    cv.setPointerCapture(e.pointerId);
-    if (tool === "line" || tool === "rect") snap = ctx.getImageData(0, 0, cv.width, cv.height);
-    else {
-      ctx.beginPath(); ctx.moveTo(sx, sy);
-      ctx.lineCap = "round"; ctx.lineJoin = "round";
-      ctx.strokeStyle = tool === "eraser" ? "#ffffff" : col;
-      ctx.lineWidth = tool === "eraser" ? 12 : tool === "brush" ? 5 : 2;
-      ctx.lineTo(sx + .01, sy + .01); ctx.stroke();
-    }
-  });
-
-  cv.addEventListener("pointermove", e => {
-    const [x, y] = pt(e);
-    if (!down) return;
-    if (tool === "line" || tool === "rect") {
-      ctx.putImageData(snap, 0, 0);
-      ctx.strokeStyle = col; ctx.lineWidth = 2;
-      if (tool === "line") {
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(x, y); ctx.stroke();
-      } else {
-        ctx.strokeRect(sx, sy, x - sx, y - sy);
-      }
-    } else {
-      ctx.lineTo(x, y); ctx.stroke();
-    }
-  });
-
-  cv.addEventListener("pointerup", () => { down = false; snap = null; });
-  $("#p-new").onclick = () => { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height); };
-  $("#p-help").onclick = () => $("#paint-st").textContent = "Pick a tool & color, then draw!";
-  $("#p-save").onclick = () => {
-    const a = document.createElement("a");
-    a.download = "tina-paint-doodle.png";
-    a.href = cv.toDataURL("image/png");
-    a.click();
-    $("#paint-st").textContent = "Saved doodle as PNG.";
+  draw();
+  $("#gf").onsubmit = e => {
+    e.preventDefault();
+    L.unshift({n:$("#gn").value.trim(), m:$("#gm").value.trim()});
+    L = L.slice(0, 30);
+    try { localStorage.setItem("gbook", JSON.stringify(L)); } catch(er) {}
+    $("#gf").reset();
+    draw();
   };
 })();
 
-/* ---------- Ad-Free Y2K Windows Media Player (Repo MP3s / Drag-Drop / Built-in Acoustic) ---------- */
-/* TO ADD REAL ADRIANNE LENKER SONGS WITH ZERO ADS:
-   Upload your .mp3 files into a /music folder in your GitHub repo and add lines like:
-   {t:"anything", a:"Adrianne Lenker", src:"music/anything.mp3"},
-   {t:"Sadness As A Gift", a:"Adrianne Lenker", src:"music/sadness-as-a-gift.mp3"},
-*/
-const TR = [
-  {t:"Warm Cabin (Acoustic)", a:"Built-in · ad-free", bpm:74, root:60, seed:11, bars:32, sc:[0,2,4,7,9], prog:[[0,4,7,11],[5,9,12,16],[4,7,11,14],[2,5,9,12]]},
-  {t:"Rainy Window (Folk)", a:"Built-in · ad-free", bpm:68, root:57, seed:22, bars:32, sc:[0,3,5,7,10], prog:[[0,3,7,10],[5,8,12,15],[-4,0,3,7],[7,10,14,17]]},
-  {t:"Soft Porch (Lo-Fi)", a:"Built-in · ad-free", bpm:64, root:53, seed:33, bars:28, sc:[0,2,4,7,9], prog:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[2,5,9,12]]}
-];
-
-let ctx, master, an, bus, cur = -1, playing = false, t0 = 0, step = 0, nxt = 0, timer;
-let vol = .7, muted = false, seeking = false, screenMode = "slide", slideIdx = 0;
-const A = $("#A");
-const sd = t => 60 / t.bpm / 2;
-const len = t => t.src ? (A.duration || t.dur || 0) : t.bars * 240 / t.bpm;
-const mtof = m => 440 * 2 ** ((m - 69) / 12);
-const fmtT = s => isFinite(s) && s > 0 ? String(Math.floor(s / 60)).padStart(2,"0") + ":" + String(Math.floor(s % 60)).padStart(2,"0") : "00:00";
-
-function initAudio() {
-  if (ctx) return;
-  ctx = new (window.AudioContext || window.webkitAudioContext)();
-  master = ctx.createGain();
-  master.gain.value = muted ? 0 : vol;
-  an = ctx.createAnalyser();
-  an.fftSize = 128;
-  master.connect(an);
-  an.connect(ctx.destination);
-  ctx.createMediaElementSource(A).connect(master);
+/* ---------- HUD, Pause Menu, Welcome & Lightbox ---------- */
+$("#hud-toggle").onclick = () => $("#hud").classList.toggle("open");
+function togglePause(force) {
+  const ov = $("#pause-overlay");
+  const on = force !== undefined ? force : !ov.classList.contains("on");
+  ov.classList.toggle("on", on);
+  $("#pause-btn").textContent = on ? "▶ RESUME" : "= MENU";
 }
+$("#pause-btn").onclick = () => togglePause();
+$("#resume-btn").onclick = () => togglePause(false);
+document.querySelectorAll(".pm-link").forEach(a => a.onclick = () => togglePause(false));
+$("#pm-welcome").onclick = () => { togglePause(false); $("#welcome").classList.remove("gone"); };
 
-function newBus() {
-  if (bus) { const o = bus; o.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => o.disconnect(), 400); }
-  bus = ctx.createGain();
-  bus.connect(master);
-}
-
-const rnd = n => { const x = Math.sin(n * 127.1 + TR[cur].seed * 311.7) * 43758.5453; return x - Math.floor(x); };
-
-function pluck(t, f, dur, v) {
-  const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
-  o.type = "triangle"; o.frequency.value = f;
-  fl.type = "lowpass"; fl.frequency.setValueAtTime(2200, t); fl.frequency.exponentialRampToValueAtTime(520, t + dur);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(fl); fl.connect(g); g.connect(bus);
-  o.start(t); o.stop(t + dur + .04);
-}
-
-function sched(tr, s, t) {
-  const d = sd(tr), bar = Math.floor(s / 8), b = s % 8, ch = tr.prog[bar % tr.prog.length], r = tr.root;
-  // Warm fingerpicked guitar pattern
-  const arp = [0, 2, 1, 3, 2, 1, 3, 2];
-  const note = ch[arp[b] % ch.length];
-  pluck(t, mtof(r - 12 + note), d * 3.4, b === 0 ? .14 : .085);
-  if (b === 0) pluck(t, mtof(r - 24 + ch[0]), d * 4.5, .15);
-  if (bar >= 1 && rnd(s) < (b % 2 ? .28 : .52)) {
-    const mel = tr.sc[Math.floor(rnd(s + .5) * tr.sc.length)] + (rnd(s + .9) > .7 ? 12 : 0);
-    pluck(t, mtof(r + 12 + mel), d * 2.4, .065);
-  }
-}
-
-function tick() {
-  const tr = TR[cur];
-  if (!tr || tr.src) return;
-  const d = sd(tr), total = tr.bars * 8;
-  while (nxt < ctx.currentTime + .3 && step < total) {
-    sched(tr, step, nxt + (step % 2 ? d * .12 : 0));
-    step++; nxt += d;
-  }
-}
-
-const pos = () => cur < 0 ? 0 : TR[cur].src ? A.currentTime : Math.max(0, ctx.currentTime - t0);
-
-function stopEng() {
-  A.pause();
-  clearInterval(timer);
-  if (bus) { const o = bus; o.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => o.disconnect(), 400); bus = null; }
-}
-
-function renderWMPMenu() {
-  $("#m-tracks").innerHTML = TR.map((t, i) =>
-    `<button data-ti="${i}">${i === cur ? "▶ " : ""}${esc(t.t)} (${esc(t.a)})</button>`
-  ).join("");
-}
-
-function loadTrack(i, p = 0, autoplay = true) {
-  initAudio();
-  ctx.resume();
-  stopEng();
-  cur = (i + TR.length) % TR.length;
-  const tr = TR[cur];
-  if (tr.src) {
-    A.src = tr.src;
-    A.onloadedmetadata = () => {
-      if (cur !== i) return;
-      A.currentTime = p;
-      if (autoplay) A.play().catch(() => $("#wmp-now").textContent = "Click ▶ to play");
-    };
-    if (autoplay) A.play().catch(() => {});
-  } else {
-    newBus();
-    const d = sd(tr);
-    step = Math.round(p / d);
-    nxt = ctx.currentTime + .06;
-    t0 = nxt - step * d;
-    timer = setInterval(tick, 40);
-    tick();
-    if (!autoplay) ctx.suspend();
-  }
-  setPlay(autoplay);
-  $("#wmp-now").textContent = `♪ ${tr.t}`;
-  $("#wmp-title").textContent = `${tr.t} – Windows Media Player`;
-  renderWMPMenu();
-}
-
-function setPlay(p) {
-  playing = p;
-  $("#pp").textContent = p ? "❚❚" : "▶";
-  $("#pp").setAttribute("aria-label", p ? "Pause" : "Play");
-}
-
-function toggle() {
-  if (cur < 0) return loadTrack(0);
-  initAudio();
-  const tr = TR[cur];
-  if (playing) {
-    tr.src ? A.pause() : ctx.suspend();
-    setPlay(false);
-  } else {
-    ctx.resume();
-    if (tr.src) A.play();
-    setPlay(true);
-  }
-}
-
-$("#pp").onclick = toggle;
-$("#stop-btn").onclick = () => {
-  stopEng(); setPlay(false);
-  if (cur >= 0 && TR[cur].src) A.currentTime = 0;
-  $("#seek").value = 0;
-  $("#wmp-now").textContent = cur >= 0 ? `Stopped · ${TR[cur].t}` : "Stopped";
-};
-$("#prev-btn").onclick = () => loadTrack(cur < 0 ? 0 : cur - 1);
-$("#next-btn").onclick = () => loadTrack(cur < 0 ? 0 : cur + 1);
-$("#mute-btn").onclick = () => {
-  muted = !muted;
-  $("#mute-btn").textContent = muted ? "🔇" : "🔊";
-  if (master) master.gain.value = muted ? 0 : vol;
-};
-$("#vol").oninput = e => {
-  vol = e.target.value / 100;
-  muted = vol === 0;
-  $("#mute-btn").textContent = muted ? "🔇" : "🔊";
-  if (master) master.gain.value = vol;
-};
-$("#seek").oninput = () => { seeking = true; };
-$("#seek").onchange = () => {
-  seeking = false;
-  if (cur < 0) return;
-  const tr = TR[cur], p = $("#seek").value / 1000 * len(tr);
-  if (tr.src) A.currentTime = p;
-  else loadTrack(cur, p, playing);
-};
-$("#m-tracks").onclick = e => {
-  const b = e.target.closest("[data-ti]");
-  if (b) { loadTrack(+b.dataset.ti); document.activeElement.blur(); }
-};
-$("#m-mode").onclick = () => {
-  screenMode = screenMode === "slide" ? "viz" : "slide";
-  $("#wmp-slide").style.display = screenMode === "slide" ? "block" : "none";
-  $("#viz").style.display = screenMode === "viz" ? "block" : "none";
-  document.activeElement.blur();
-};
-
-function addAudioFiles(fileList) {
-  const files = [...fileList].filter(f => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|flac)$/i.test(f.name));
-  if (!files.length) return;
-  const first = TR.length;
-  files.forEach(f => {
-    const tr = {t:f.name.replace(/\.[^.]+$/,""), a:"Your MP3", src:URL.createObjectURL(f)};
-    TR.push(tr);
-    const a = new Audio(tr.src);
-    a.onloadedmetadata = () => { tr.dur = a.duration; };
-  });
-  loadTrack(first);
-  $("#wmp-hint").textContent = `Loaded ${files.length} audio file(s)`;
-}
-$("#m-open").onclick = $("#wmp-add-mini").onclick = () => $("#file").click();
-$("#file").onchange = e => { addAudioFiles(e.target.files); e.target.value = ""; };
-$("#wmp-dropzone").addEventListener("dragover", e => e.preventDefault());
-$("#wmp-dropzone").addEventListener("drop", e => { e.preventDefault(); addAudioFiles(e.dataTransfer.files); });
-A.onended = () => loadTrack(cur + 1);
-
-/* WMP Slideshow + Visualizer Loop */
-setInterval(() => {
-  if (screenMode !== "slide") return;
-  slideIdx = (slideIdx + 1) % PHOTOS.length;
-  const img = $("#wmp-slide");
-  img.style.opacity = .25;
-  setTimeout(() => {
-    img.style.visibility = "visible";
-    img.src = B + PHOTOS[slideIdx].f;
-    img.style.objectPosition = PHOTOS[slideIdx].p;
-    img.style.opacity = 1;
-  }, 220);
-}, 4500);
-
-const vcv = $("#viz"), vctx = vcv.getContext("2d");
-let vdata;
-function loopWMP(ts) {
-  if (screenMode === "viz") {
-    const w = vcv.clientWidth || 298, h = vcv.clientHeight || 142;
-    if (vcv.width !== w) vcv.width = w;
-    if (vcv.height !== h) vcv.height = h;
-    vctx.fillStyle = "#060c1f";
-    vctx.fillRect(0, 0, w, h);
-    const n = 28, t = ts / 1000;
-    if (an && playing) {
-      if (!vdata) vdata = new Uint8Array(an.frequencyBinCount);
-      an.getByteFrequencyData(vdata);
-    }
-    const bw = w / n;
-    for (let i = 0; i < n; i++) {
-      const val = (an && playing && vdata) ? vdata[Math.floor(i * vdata.length * .7 / n)] / 255 : (.08 + .05 * Math.sin(t * 2 + i * .5));
-      const bh = Math.max(4, val * h * .8);
-      const g = vctx.createLinearGradient(0, h - bh, 0, h);
-      g.addColorStop(0, "#7de3ff"); g.addColorStop(.5, "#3b88f5"); g.addColorStop(1, "#38d96c");
-      vctx.fillStyle = g;
-      vctx.fillRect(i * bw + 2, h - bh, Math.max(2, bw - 4), bh);
-    }
-  }
-  if (cur >= 0) {
-    const tr = TR[cur], p = pos(), d = len(tr);
-    if (playing && !tr.src && d && p >= d) loadTrack(cur + 1);
-    if (!seeking && d > 0) $("#seek").value = Math.min(1000, Math.round(p / d * 1000));
-    $("#wmp-time").textContent = `${fmtT(p)} / ${fmtT(d)}`;
-  }
-  requestAnimationFrame(loopWMP);
-}
-requestAnimationFrame(loopWMP);
-
-/* ---------- Welcome Modal + Global Controls ---------- */
-function closeWelcome(playMusic) {
+function dismissWelcome(startMusic) {
   $("#welcome").classList.add("gone");
-  if (playMusic) { focusWin("w-wmp"); loadTrack(0); }
+  if (startMusic) {
+    $("#jukebox").classList.remove("mini");
+    $("#jb-collapse").textContent = "－";
+    loadTrack(0);
+  }
 }
-$("#wel-close").onclick = $("#wel-enter").onclick = () => closeWelcome(false);
-$("#wel-play").onclick = () => closeWelcome(true);
-$("#reopen-wel").onclick = () => { $("#welcome").classList.remove("gone"); document.activeElement.blur(); };
+$("#wel-enter").onclick = $("#wel-x").onclick = () => dismissWelcome(false);
+$("#wel-music").onclick = () => dismissWelcome(true);
 
 document.addEventListener("click", e => {
-  const g = e.target.closest("[data-g]");
-  if (g) { go(gi(g.dataset.g)); focusWin("w-port"); return; }
-
-  const onow = e.target.closest("[data-open-now]");
-  if (onow) { focusWin("w-" + onow.dataset.openNow); document.activeElement.blur(); return; }
-
-  const wact = e.target.closest("[data-win]");
-  if (wact) {
-    const [act, id] = wact.dataset.win.split(":");
-    const w = $("#" + id);
-    if (act === "min") { w.classList.add("hid"); w.classList.remove("active"); syncTaskbar(); }
-    else if (act === "max") { w.classList.toggle("max"); w.style.translate = "none"; w._x = w._y = 0; }
-    return;
-  }
-
   const lb = e.target.closest("[data-lb]");
   if (lb) {
     const im = lb.querySelector("img");
@@ -1434,30 +1115,11 @@ document.addEventListener("click", e => {
     $("#lb img").alt = lb.dataset.alt;
     $("#lbcap").textContent = lb.dataset.alt;
     $("#lb").classList.add("on");
-    return;
   }
-
-  if (!e.target.closest("#sm,#start")) $("#sm").classList.remove("on");
 });
-
-document.querySelectorAll(".di").forEach(d => {
-  d.onclick = () => {
-    document.querySelectorAll(".di").forEach(x => x.classList.remove("sel"));
-    d.classList.add("sel");
-  };
-  d.ondblclick = () => {
-    if (d.dataset.g) { go(gi(d.dataset.g)); focusWin("w-port"); }
-    else if (d.dataset.open) focusWin("w-" + d.dataset.open);
-    else if (d.hasAttribute("data-bin")) { focusWin("w-port"); $("#p-status").textContent = "Recycle Bin is empty. All 10 cats are safe."; }
-    else if (d.dataset.url) open(d.dataset.url, "_blank", "noopener");
-  };
-  d.onkeydown = e => { if (e.key === "Enter") d.ondblclick(); };
-});
-
-$("#start").onclick = () => $("#sm").classList.toggle("on");
 $("#lb").onclick = e => { if (e.target === $("#lb") || e.target === $("#lbx")) $("#lb").classList.remove("on"); };
 addEventListener("keydown", e => {
-  if (e.key === "Escape") { $("#lb").classList.remove("on"); $("#sm").classList.remove("on"); closeWelcome(false); }
+  if (e.key === "Escape") { $("#lb").classList.remove("on"); togglePause(false); dismissWelcome(false); }
 });
 
 function spark(x, y, ch) {
@@ -1467,7 +1129,7 @@ function spark(x, y, ch) {
     s.className = "spk"; s.textContent = ch || "🐾";
     s.style.cssText = `left:${x}px;top:${y}px`;
     document.body.append(s);
-    const a = Math.random() * 6.28, d = 20 + Math.random() * 30;
+    const a = Math.random() * 6.28, d = 22 + Math.random() * 28;
     s.animate([
       {transform:"translate(-50%,-50%) scale(1)",opacity:1},
       {transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d - 12}px) scale(.35)`,opacity:0}
@@ -1475,19 +1137,122 @@ function spark(x, y, ch) {
   }
 }
 
-function updClock() {
-  const d = new Date();
-  $("#clock").innerHTML = `${d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}<br>${d.toLocaleDateString([], {month:"numeric",day:"numeric",year:"numeric"})}`;
-}
-updClock(); setInterval(updClock, 20000);
+/* ---------- Ad-Free Jukebox (Built-in Acoustic + Repo MP3 / Drag-Drop) ---------- */
+/* To add real Adrianne Lenker songs with zero ads, upload .mp3 files into /music/ and add:
+   {t:"anything – Adrianne Lenker", src:"music/anything.mp3"},
+*/
+const TR = [
+  {t:"Warm Cabin (Acoustic)", bpm:74, root:60, seed:11, bars:32, sc:[0,2,4,7,9], prog:[[0,4,7,11],[5,9,12,16],[4,7,11,14],[2,5,9,12]]},
+  {t:"Rainy Window (Folk)", bpm:68, root:57, seed:22, bars:32, sc:[0,3,5,7,10], prog:[[0,3,7,10],[5,8,12,15],[-4,0,3,7],[7,10,14,17]]},
+  {t:"Soft Porch (Lo-Fi)", bpm:64, root:53, seed:33, bars:28, sc:[0,2,4,7,9], prog:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[2,5,9,12]]}
+];
 
-/* ---------- Cat Runner ---------- */
-function game(c) {
-  const x = c.getContext("2d"), G = 142;
+let actx, master, bus, cur = -1, playing = false, step = 0, nxt = 0, timer, vol = .65;
+const A = $("#A");
+const sd = t => 60 / t.bpm / 2;
+const mtof = m => 440 * 2 ** ((m - 69) / 12);
+
+function initAudio() {
+  if (actx) return;
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  master = actx.createGain(); master.gain.value = vol;
+  master.connect(actx.destination);
+  actx.createMediaElementSource(A).connect(master);
+}
+function newBus() {
+  if (bus) { const o = bus; o.gain.setTargetAtTime(0, actx.currentTime, .05); setTimeout(() => o.disconnect(), 400); }
+  bus = actx.createGain(); bus.connect(master);
+}
+const rnd = n => { const x = Math.sin(n * 127.1 + TR[cur].seed * 311.7) * 43758.5453; return x - Math.floor(x); };
+function pluck(t, f, dur, v) {
+  const o = actx.createOscillator(), g = actx.createGain(), fl = actx.createBiquadFilter();
+  o.type = "triangle"; o.frequency.value = f;
+  fl.type = "lowpass"; fl.frequency.setValueAtTime(2200, t); fl.frequency.exponentialRampToValueAtTime(520, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(fl); fl.connect(g); g.connect(bus);
+  o.start(t); o.stop(t + dur + .04);
+}
+function tick() {
+  const tr = TR[cur];
+  if (!tr || tr.src) return;
+  const d = sd(tr), total = tr.bars * 8;
+  while (nxt < actx.currentTime + .3 && step < total) {
+    const bar = Math.floor(step / 8), b = step % 8, ch = tr.prog[bar % tr.prog.length], r = tr.root;
+    const arp = [0,2,1,3,2,1,3,2];
+    pluck(nxt, mtof(r - 12 + ch[arp[b] % ch.length]), d * 3.4, b === 0 ? .13 : .08);
+    if (b === 0) pluck(nxt, mtof(r - 24 + ch[0]), d * 4.2, .14);
+    if (bar >= 1 && rnd(step) < (b % 2 ? .25 : .5)) {
+      const mel = tr.sc[Math.floor(rnd(step + .5) * tr.sc.length)] + (rnd(step + .9) > .7 ? 12 : 0);
+      pluck(nxt, mtof(r + 12 + mel), d * 2.2, .06);
+    }
+    step++; nxt += d;
+  }
+  if (step >= total && actx.currentTime > nxt) loadTrack(cur + 1);
+}
+function stopEng() {
+  A.pause(); clearInterval(timer);
+  if (bus) { const o = bus; o.gain.setTargetAtTime(0, actx.currentTime, .05); setTimeout(() => o.disconnect(), 400); bus = null; }
+}
+function loadTrack(i) {
+  initAudio(); actx.resume(); stopEng();
+  cur = (i + TR.length) % TR.length;
+  const tr = TR[cur];
+  if (tr.src) {
+    A.src = tr.src;
+    A.play().catch(() => {});
+  } else {
+    newBus(); step = 0; nxt = actx.currentTime + .05;
+    timer = setInterval(tick, 45); tick();
+  }
+  setPlay(true);
+  $("#jb-title").textContent = tr.t;
+}
+function setPlay(p) {
+  playing = p;
+  $("#jb-play").textContent = p ? "❚❚" : "▶";
+  $("#jb-pill").textContent = p ? "BGM: ON" : "BGM: OFF";
+}
+function toggleBGM() {
+  if (cur < 0) return loadTrack(0);
+  initAudio();
+  if (playing) { TR[cur].src ? A.pause() : actx.suspend(); setPlay(false); }
+  else { actx.resume(); if (TR[cur].src) A.play(); setPlay(true); }
+}
+
+$("#jb-play").onclick = toggleBGM;
+$("#jb-prev").onclick = () => loadTrack(cur < 0 ? 0 : cur - 1);
+$("#jb-next").onclick = () => loadTrack(cur < 0 ? 0 : cur + 1);
+$("#jb-vol").oninput = e => { vol = e.target.value / 100; if (master) master.gain.value = vol; };
+$("#jb-toggle").onclick = $("#jb-collapse").onclick = () => {
+  const m = $("#jukebox").classList.toggle("mini");
+  $("#jb-collapse").textContent = m ? "＋" : "－";
+};
+$("#inv-music").onclick = () => {
+  $("#jukebox").classList.remove("mini");
+  $("#jb-collapse").textContent = "－";
+  if (!playing) toggleBGM();
+};
+
+function addMP3s(files) {
+  const list = [...files].filter(f => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a)$/i.test(f.name));
+  if (!list.length) return;
+  const first = TR.length;
+  list.forEach(f => TR.push({t:f.name.replace(/\.[^.]+$/,""), src:URL.createObjectURL(f)}));
+  loadTrack(first);
+}
+$("#jb-add").onclick = () => $("#file").click();
+$("#file").onchange = e => { addMP3s(e.target.files); e.target.value = ""; };
+$("#jb-drop").addEventListener("dragover", e => e.preventDefault());
+$("#jb-drop").addEventListener("drop", e => { e.preventDefault(); addMP3s(e.dataTransfer.files); });
+A.onended = () => loadTrack(cur + 1);
+
+/* ---------- Cat Runner Mini-Game ---------- */
+(function initGame() {
+  const c = $("#cg"), x = c.getContext("2d"), G = 142;
   let best = 0;
   try { best = +localStorage.getItem("catbest") || 0; } catch(e) {}
   $("#hi").textContent = best;
-  let st, run = false, raf, last = performance.now();
+  let st, run = false, last = performance.now();
   const reset = () => st = {y:G, v:0, o:[], sp:5, s:0, t:0, next:60, dead:false};
   reset();
 
@@ -1497,11 +1262,15 @@ function game(c) {
     if (st.y >= G) st.v = -12;
   };
   c.onclick = jump;
-  const kd = e => { if (e.code === "Space" || e.key === "ArrowUp") { e.preventDefault(); jump(); } };
-  addEventListener("keydown", kd);
+  addEventListener("keydown", e => {
+    if ((e.code === "Space" || e.key === "ArrowUp") && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) {
+      const r = c.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) { e.preventDefault(); jump(); }
+    }
+  });
 
   const cactus = o => {
-    x.fillStyle = "#5f8f6a";
+    x.fillStyle = "#00ff66";
     x.fillRect(o.x, G + 30 - o.h, 12, o.h);
     x.fillRect(o.x - 8, G + 30 - o.h * .65, 8, 6);
     x.fillRect(o.x - 8, G + 30 - o.h * .65 - 12, 6, 14);
@@ -1511,16 +1280,16 @@ function game(c) {
 
   const cat = () => {
     const y = st.y, l = Math.floor(st.t / 6) % 2, air = y < G;
-    x.save(); x.translate(60, y); x.fillStyle = "#ffc94d"; x.strokeStyle = "#121212"; x.lineWidth = 2.5;
+    x.save(); x.translate(60, y); x.fillStyle = "#ffcc00"; x.strokeStyle = "#000"; x.lineWidth = 2.5;
     x.beginPath(); x.moveTo(-6, -10);
     x.quadraticCurveTo(-30, -26 - (air ? 6 : Math.sin(st.t / 5) * 5), -22, -4);
-    x.strokeStyle = "#ffc94d"; x.stroke(); x.strokeStyle = "#121212";
+    x.strokeStyle = "#ffcc00"; x.stroke(); x.strokeStyle = "#000";
     x.fillRect(-4, -10, 40, 22); x.strokeRect(-4, -10, 40, 22);
     x.fillRect(26, -26, 26, 22); x.strokeRect(26, -26, 26, 22);
     x.beginPath(); x.moveTo(28, -26); x.lineTo(31, -38); x.lineTo(38, -26);
     x.moveTo(44, -26); x.lineTo(49, -38); x.lineTo(52, -26); x.fill(); x.stroke();
-    x.fillStyle = "#121212"; x.fillRect(38, -19, 4, 5); x.fillRect(46, -19, 4, 5);
-    x.fillStyle = "#ff9fba"; x.fillRect(43, -12, 4, 3); x.fillStyle = "#ffc94d";
+    x.fillStyle = "#000"; x.fillRect(38, -19, 4, 5); x.fillRect(46, -19, 4, 5);
+    x.fillStyle = "#ff6fa5"; x.fillRect(43, -12, 4, 3); x.fillStyle = "#ffcc00";
     const a = air ? 0 : l * 6, b = air ? 0 : (1 - l) * 6;
     x.fillRect(a, 12, 8, 18 - a / 2); x.strokeRect(a, 12, 8, 18 - a / 2);
     x.fillRect(24 + b, 12, 8, 18 - b / 2); x.strokeRect(24 + b, 12, 8, 18 - b / 2);
@@ -1530,11 +1299,9 @@ function game(c) {
   const loop = now => {
     const dt = Math.min(2.5, (now - last) / 16.6667);
     last = now;
-    const sg = x.createLinearGradient(0, 0, 0, 200);
-    sg.addColorStop(0, "#aebfb8"); sg.addColorStop(1, "#efe7d9");
-    x.fillStyle = sg; x.fillRect(0, 0, 600, 200);
-    x.fillStyle = "#8a9a68"; x.fillRect(0, G + 30, 600, 40);
-    x.fillStyle = "#fff"; x.fillRect(0, G + 30, 600, 3);
+    x.fillStyle = "#0b0f18"; x.fillRect(0, 0, 600, 200);
+    x.fillStyle = "#1d2638"; x.fillRect(0, G + 30, 600, 40);
+    x.fillStyle = "#00d4ff"; x.fillRect(0, G + 30, 600, 3);
     for (let i = 0; i < 8; i++) x.fillRect(((i * 113 - st.t * st.sp * .6) % 660 + 660) % 660 - 20, G + 38 + (i % 3) * 6, 14, 2);
 
     if (run && !st.dead) {
@@ -1561,17 +1328,13 @@ function game(c) {
     st.o.forEach(cactus);
     cat();
     $("#sc").textContent = Math.floor(st.s);
-    x.fillStyle = "#111"; x.font = "700 16px 'Pixelify Sans',sans-serif"; x.textAlign = "center";
-    if (!run) x.fillText("Tap or press space to start", 300, 52);
-    if (st.dead) x.fillText("Hissss! Tap or press space to try again", 300, 52);
-    raf = requestAnimationFrame(loop);
+    x.fillStyle = "#f1f2f6"; x.font = "11px 'Press Start 2P',sans-serif"; x.textAlign = "center";
+    if (!run) x.fillText("TAP OR PRESS SPACE TO START", 300, 52);
+    if (st.dead) x.fillText("HISSSS! TAP OR SPACE TO RETRY", 300, 52);
+    requestAnimationFrame(loop);
   };
-  raf = requestAnimationFrame(loop);
-  return () => { cancelAnimationFrame(raf); removeEventListener("keydown", kd); };
-}
-
-renderWMPMenu();
-route();
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
