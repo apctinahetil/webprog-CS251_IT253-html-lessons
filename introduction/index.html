@@ -410,21 +410,60 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
 #w-welcome p{font:12px/1.5 "Courier New",monospace;margin-bottom:16px;color:#222}
 #w-welcome .wl-btn{display:block;margin:0 auto;padding:7px 22px;font:700 12px "Courier New",monospace;letter-spacing:.06em;background:var(--face);color:#000;border-top:2px solid var(--hi);border-left:2px solid var(--hi);border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);box-shadow:inset -1px -1px 0 var(--shadow)}
 #w-welcome .wl-btn:active{border-top-color:var(--dark);border-left-color:var(--dark);border-right-color:var(--hi);border-bottom-color:var(--hi)}
+[v-cloak]{display:none}
+/* Subtle static TV lines over the whole screen */
+.tvlines{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0,rgba(0,0,0,.06) 1px,transparent 1px,transparent 3px);
+  animation:tvflick 5s steps(1) infinite}
+.tvlines::before{content:"";position:absolute;left:0;right:0;top:-140px;height:140px;
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.06),rgba(255,255,255,0));
+  animation:tvroll 9s linear infinite}
+.tvlines::after{content:"";position:absolute;inset:-20px;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  animation:tvnoise .5s steps(5) infinite}
+@keyframes tvroll{to{transform:translateY(calc(100vh + 280px))}}
+@keyframes tvnoise{0%{transform:translate(0,0)}20%{transform:translate(-14px,9px)}40%{transform:translate(11px,-13px)}60%{transform:translate(-9px,-6px)}80%{transform:translate(13px,12px)}100%{transform:translate(0,0)}}
+@keyframes tvflick{0%,92%,100%{opacity:1}93%{opacity:.7}94%{opacity:1}96%{opacity:.8}97%{opacity:1}}
+/* Centered page text */
+.pane{text-align:center}
+.pane h2{text-align:center}
+.pane p.t,.goal{margin-left:auto;margin-right:auto}
+.two{grid-template-columns:1fr;justify-items:center}
+.two .wf{width:min(100%,240px)}
+.btns,.chips{justify-content:center}
+.cards{justify-items:stretch}
+th,td{text-align:center}
+.collage{justify-content:center}
+canvas.g{margin:0 auto}
+.gb{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+.gb label:not(.btn98){text-align:left}
+.note{text-align:left}
+.proj{text-align:center}
+
+/* Guestbook photo booth */
+.booth{margin:0 auto 14px;max-width:340px}
+.booth-screen{position:relative;width:100%;aspect-ratio:4/3;background:#111;overflow:hidden;
+  border-top:2px solid var(--shadow);border-left:2px solid var(--shadow);border-right:2px solid var(--hi);border-bottom:2px solid var(--hi)}
+.booth-screen video,.booth-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.booth-screen video{transform:scaleX(-1)}
+.booth-empty{position:absolute;inset:0;display:grid;place-content:center;color:#9a9a9a;font-size:13px;line-height:1.6}
+.booth-count{position:absolute;inset:0;display:grid;place-items:center;font:700 84px/1 Tahoma,sans-serif;color:#fff;text-shadow:0 0 12px #000,2px 2px 0 #000}
+.booth-flash{position:absolute;inset:0;background:#fff;animation:bflash .25s ease-out forwards}
+@keyframes bflash{to{opacity:0}}
+.booth .btns{margin:8px 0 0}
+.gb label.btn98{display:inline-flex;margin:0;cursor:pointer;font-size:12px}
+.btn98:disabled{opacity:.6}
+.gb input[hidden]{display:none}
+.booth-err{font-size:11.5px;color:#a00;margin-top:6px}
+.note-pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script>window.Vue||document.write('<script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"><\/script>')</script>
 </head>
 <body>
+<div class="tvlines" aria-hidden="true"></div>
 
-<div class="icons" id="icons">
-  <button class="di" data-open="port" data-g="about"><span>💻</span>About Me</button>
-  <button class="di" data-open="port" data-g="projects"><span>💼</span>Projects</button>
-  <button class="di" data-open="port" data-g="cats"><span>🐈</span>My Cats</button>
-  <button class="di" data-open="port" data-g="gallery"><span>🖼️</span>Photos</button>
-  <button class="di" data-open="port" data-g="play"><span>🎮</span>Cat Runner</button>
-  <button class="di" data-open="paint"><span>🎨</span>MS Paint</button>
-  <button class="di" data-open="wmp"><span>🎵</span>Media Player</button>
-  <button class="di" data-url="https://github.com/apctinahetil"><span>🌐</span>My GitHub</button>
-  <button class="di" data-bin><span>🗑️</span>Recycle Bin</button>
-</div>
+<div class="icons" id="icons" v-cloak></div>
 
 <!-- Portfolio Explorer Window -->
 <section class="win bevel-out active" id="w-port" style="z-index:10">
@@ -450,7 +489,7 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
     </div>
     <div class="m">
       <button>Favorites</button>
-      <div class="dd" id="fav-dd"></div>
+      <div class="dd" id="fav-dd" v-cloak></div>
     </div>
     <div class="m">
       <button>Help</button>
@@ -462,12 +501,12 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
   </div>
   <div class="addr-bar">
     <span>Address</span>
-    <div class="addr-box" id="addr">C:\Users\Tina\Portfolio\about.htm</div>
+    <div class="addr-box" id="addr" v-cloak></div>
   </div>
-  <nav class="tabs" id="tabs" aria-label="Portfolio sections"></nav>
-  <article class="pane bevel-in" id="pane" tabindex="-1" aria-live="polite"></article>
+  <nav class="tabs" id="tabs" aria-label="Portfolio sections" v-cloak></nav>
+  <article class="pane bevel-in" id="pane" tabindex="-1" aria-live="polite" v-cloak></article>
   <div class="status-bar">
-    <span class="status-cell" id="p-status">Done</span>
+    <span class="status-cell" id="p-status" v-cloak></span>
     <span class="status-cell" style="flex:0 0 130px">My Computer</span>
   </div>
 </section>
@@ -590,16 +629,7 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
 </section>
 
 <!-- Start Menu & Taskbar -->
-<div id="sm">
-  <div class="sm-side">Windows 98</div>
-  <div class="sm-list">
-    <div id="sm-nav"></div>
-    <hr>
-    <button data-open-now="paint">🎨 MS Paint</button>
-    <button data-open-now="wmp">🎵 Windows Media Player</button>
-    <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
-  </div>
-</div>
+<div id="sm-app" v-cloak></div>
 
 <div id="task">
   <button class="start" id="start"><span>🪟</span>Start</button>
@@ -611,26 +641,14 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
   </div>
   <div class="tray">
     <span title="Volume">🔊</span>
-    <span id="clock"></span>
+    <span id="clock" v-cloak></span>
   </div>
 </div>
 
 <audio id="A" preload="metadata"></audio>
 <input type="file" id="file" accept="audio/*" multiple hidden>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="win bevel-out lb-win">
-    <div class="tb" style="background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;cursor:default">
-      <span class="ico">🖼️</span>
-      <span class="t">Preview</span>
-      <span class="tbtn"><button id="lbx" aria-label="Close preview">✕</button></span>
-    </div>
-    <div class="lb-inner">
-      <img alt="">
-      <p id="lbcap"></p>
-    </div>
-  </div>
-</div>
+<div id="lb-app" v-cloak></div>
 
 <!-- Welcome Window -->
 <section class="win bevel-out active" id="w-welcome" aria-label="Welcome">
@@ -651,6 +669,8 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
 
 <script>
 const $ = s => document.querySelector(s);
+const { createApp, reactive, computed, nextTick } = Vue;
+const store = reactive({ cur: "about", n: 0, status: "Done", smOpen: false, lb: { on: false, src: "", alt: "" }, time: "", date: "" });
 const B = "https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/";
 const esc = s => s.replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
 const cats = ["Gelo","Lily","Mamoy","Jiji","Bingbing","Maomao","Mimi","Chichi","Kyatkyat","Twinkle"];
@@ -659,234 +679,7 @@ document.addEventListener("error", e => {
   if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
 }, true);
 
-/* ---------- Portfolio Sections ---------- */
-const fr = (f, title, alt, ratio, pos) => `
-  <figure class="wf">
-    <div class="wt"><span>${title}</span><span>✕</span></div>
-    <button class="wb" data-lb="${B+f}" data-alt="${alt}" style="aspect-ratio:${ratio}" aria-label="Open ${alt}">
-      <img src="${B+f}" alt="${alt}" style="object-position:${pos||"center"}">
-    </button>
-  </figure>`;
-
-const PROJ = [
-  {
-    t:"KLIMAWEAR",
-    imgs:["klimawear1","klimawear2"],
-    tags:["E-commerce","UI/UX","Prototype"],
-    d:"A smart adaptive clothing brand concept with an e-commerce site and an interactive mobile app demo. The clothes both cool and warm, made for unpredictable weather. The design takes cues from smart health watches, turning sensor data into simple, glanceable status."
-  },
-  {
-    t:"JPCS Minecraft Pins",
-    imgs:["mc","mc2","mc3","mc4","mc5","mc6","mc7","mc8","mc9"],
-    tags:["Digital art","Minecraft","JPCS"],
-    d:"Minecraft-themed pin designs for the JPCS computer club: three concept pins and a club mascot in diamond armor, designed to be made into physical pins."
-  }
-];
-
-const T = [
-  {
-    id:"about", t:"About Me", i:"💻",
-    h:() => `
-      <div class="two">
-        <div>
-          <p class="kick">Hello, I’m</p>
-          <h1>Martina Mae Trisha N. Hetil</h1>
-          <p class="role">Computer Science student · artist · cat caretaker</p>
-          <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
-          <div class="btns">
-            <button class="btn98" id="go-play-music">▶ Play Adrianne Lenker</button>
-            <button class="btn98" data-g="cats">🐈 Meet my cats</button>
-            <a class="btn98" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
-          </div>
-          <div class="cards">
-            <div class="box"><b>2nd year</b>BS Computer Science</div>
-            <div class="box"><b>10</b>cats at home</div>
-            <div class="box"><b>JPCS</b>computer club member</div>
-          </div>
-        </div>
-        ${fr("pic1.png","tina.jpg","Portrait of Tina with long dark curly hair in a black blazer","15/16","top")}
-      </div>`,
-    o() { $("#go-play-music").onclick = () => { focusWin("w-wmp"); playTrack(Math.max(0, cur)); }; }
-  },
-  {
-    id:"education", t:"Education", i:"🎓",
-    h:() => `
-      <div class="two">
-        <div>
-          <h2>Education & achievements</h2>
-          <table>
-            <thead><tr><th>Level</th><th>School</th><th>Years</th></tr></thead>
-            <tbody>
-              <tr><td>College</td><td>Asia Pacific College</td><td>2025 – present</td></tr>
-              <tr><td>Senior High School</td><td>Pasay City National High School</td><td>2023 – 2025</td></tr>
-              <tr><td>Junior High School</td><td>Pasay City National High School</td><td>2019 – 2023</td></tr>
-              <tr><td>Elementary</td><td>Padre Burgos Elementary School</td><td>2013 – 2019</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>`
-  },
-  {
-    id:"course", t:"Course", i:"📘",
-    h:() => `
-      <h2>Bachelor of Science in Computer Science</h2>
-      <p class="t">First year: 2025 · Currently second year: 2026</p>
-      <div class="chips">
-        <span class="chip">Data structures</span>
-        <span class="chip">Algorithms</span>
-        <span class="chip">Discrete mathematics</span>
-        <span class="chip">Web programming</span>
-      </div>
-      <div class="btns">
-        <button class="btn98" id="go-paint">🎨 Doodle in Paint</button>
-        <button class="btn98" data-g="play">🎮 Take a game break</button>
-      </div>`,
-    o() { $("#go-paint").onclick = () => focusWin("w-paint"); }
-  },
-  {
-    id:"projects", t:"Projects", i:"💼",
-    h:() => `
-      <h2>Projects</h2>
-      <div class="projs">
-        ${PROJ.map(p => `
-          <article class="proj">
-            <button class="wb slot" data-lb="${B+p.imgs[0]}" data-alt="${p.t} preview 1" style="aspect-ratio:16/10" aria-label="Open ${p.t} preview 1">
-              <span class="ph">🖼️<br>Preview coming soon</span>
-              <img src="${B+p.imgs[0]}" alt="${p.t} preview 1">
-            </button>
-            ${p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.slice(1).map((f,n) => `<button class="wb" data-lb="${B+f}" data-alt="${p.t} preview ${n+2}" aria-label="Open ${p.t} preview ${n+2}"><img src="${B+f}" alt="${p.t} preview ${n+2}"></button>`).join("")}</div>` : ""}
-            <div class="pbody">
-              <h3>${p.t}</h3>
-              <p>${p.d}</p>
-              ${p.tags.map(g => `<span class="tag">${g}</span>`).join("")}
-            </div>
-          </article>`).join("")}
-      </div>`
-  },
-  {
-    id:"hobbies", t:"Hobbies", i:"🎨",
-    h:() => `
-      <h2>Hobbies & interests</h2>
-      <div class="two">
-        <div class="cards" style="grid-template-columns:1fr 1fr">
-          <div class="box">🎨<b>Drawing</b>Traditional and digital, in ibisPaint X.</div>
-          <div class="box">✏️<b>Design & digital art</b>Layouts, pins, characters.</div>
-          <div class="box">📖<b>Reading</b>Stories that feed the next drawing.</div>
-          <div class="box">🐈<b>Cat care</b>Ten cats, one busy home.</div>
-        </div>
-        ${fr("pic5.png","beach.png","Person sitting on a sandy beach looking out at the sea","1/1","center")}
-      </div>`
-  },
-  {
-    id:"cats", t:"My Cats", i:"🐈",
-    h:() => `
-      <h2>Meet my cats</h2>
-      ${fr("pic2.png","my-cats.png","My multi-cat household: "+cats.join(", "),"16/9","center")}
-      <div class="chips">${cats.map(c => `<button class="chip">${c}</button>`).join("")}</div>
-      <p class="t" id="ct">Tap a name to say hi.</p>`,
-    o() {
-      $("#pane").querySelectorAll("button.chip").forEach(b => b.onclick = e => {
-        $("#pane").querySelectorAll(".chip.on").forEach(x => x.classList.remove("on"));
-        b.classList.add("on");
-        $("#ct").textContent = b.textContent + " says: meow! 🐾";
-        spark(e.clientX, e.clientY, "🐾");
-      });
-    }
-  },
-  {
-    id:"gallery", t:"Photos", i:"🖼️",
-    h:() => `
-      <h2>Picture gallery</h2>
-      <div class="collage">
-        ${fr("pic1.png","portrait.jpg","Portrait of Tina","15/16","top")}
-        ${fr("pic5.png","beach.png","Person on a sandy beach by the sea","1/1")}
-        ${fr("pic2.png","my-cats.png","My multi-cat household","16/9")}
-        ${fr("pic4","leaves.jpg","Person in a black shirt by green leaves","3/4","top")}
-        ${fr("pic3.png","cutout.png","Cut-out portrait of Tina","15/16","top")}
-      </div>`
-  },
-  {
-    id:"guestbook", t:"Guestbook", i:"📒",
-    h:() => `
-      <h2>Guestbook</h2>
-      <div class="gb">
-        <form id="gf">
-          <label>Your name<input id="gn" maxlength="30" required></label>
-          <label>Leave a note<textarea id="gm" maxlength="140" rows="4" required></textarea></label>
-          <button class="btn98" type="submit">✍ Sign guestbook</button>
-          <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser.</p>
-        </form>
-        <div class="notes" id="nt"></div>
-      </div>`,
-    o() {
-      const seed = [{n:"Tina",m:"Welcome to my corner of the internet! 🐈"}];
-      let L = [];
-      try { L = JSON.parse(localStorage.getItem("gbook") || "[]"); } catch(e) {}
-      const draw = () => {
-        $("#nt").innerHTML = [...L, ...seed].map(x => `<div class="note"><b>${esc(x.n)}</b><br>${esc(x.m)}</div>`).join("");
-      };
-      draw();
-      $("#gf").onsubmit = e => {
-        e.preventDefault();
-        L.unshift({n:$("#gn").value.trim(), m:$("#gm").value.trim()});
-        L = L.slice(0, 30);
-        try { localStorage.setItem("gbook", JSON.stringify(L)); } catch(er) {}
-        $("#gf").reset();
-        draw();
-        $("#p-status").textContent = "Guestbook signed!";
-      };
-    }
-  },
-  {
-    id:"goals", t:"Goals", i:"⭐",
-    h:() => `
-      <h2>Goals in life / dream</h2>
-      <p class="goal">Financial and mental stability, and happiness.</p>
-      <p class="t" style="margin-top:12px">Try doodling in MS Paint or listening to Adrianne Lenker in the Media Player while browsing.</p>`
-  },
-  {
-    id:"play", t:"Cat Runner", i:"🎮",
-    h:() => `
-      <h2>Help my cat run</h2>
-      <canvas class="g" id="cg" width="600" height="200" tabindex="0" aria-label="Cat runner game. Press space or tap to jump."></canvas>
-      <p class="t" style="margin-top:8px">Space, ↑, or tap to jump over the cacti. Score <b id="sc">0</b> · Best <b id="hi">0</b></p>`,
-    o() { gstop = game($("#cg")); }
-  }
-];
-
-let idx = 0, gstop = () => {};
-const gi = id => T.findIndex(s => s.id === id);
-
-T.forEach((s, k) => {
-  const b = document.createElement("button");
-  b.className = "tab"; b.textContent = s.t;
-  b.onclick = () => go(k);
-  $("#tabs").append(b);
-
-  const f = document.createElement("button");
-  f.textContent = `${s.i} ${s.t}`;
-  f.onclick = () => { go(k); document.activeElement.blur(); };
-  $("#fav-dd").append(f);
-
-  const m = document.createElement("button");
-  m.textContent = `${s.i} ${s.t}`;
-  m.onclick = () => { go(k); focusWin("w-port"); $("#sm").classList.remove("on"); };
-  $("#sm-nav").append(m);
-});
-
-function go(k) { const h = "#" + T[k].id; location.hash === h ? route() : location.hash = h; }
-function route() {
-  let k = gi(location.hash.slice(1));
-  if (k < 0) k = 0;
-  gstop(); gstop = () => {}; idx = k;
-  document.querySelectorAll("#tabs .tab").forEach((b, j) => b.classList.toggle("on", j === k));
-  $("#pane").innerHTML = T[k].h();
-  T[k].o && T[k].o();
-  $("#pane").scrollTop = 0;
-  $("#addr").textContent = `C:\\Users\\Tina\\Portfolio\\${T[k].id}.htm`;
-  $("#p-status").textContent = "Viewing " + T[k].t;
-}
-addEventListener("hashchange", route);
+/* Portfolio sections, tabs and menus are rendered by Vue (see "Vue app" below). */
 
 /* ---------- Window Management ---------- */
 let topZ = 20;
@@ -1197,44 +990,14 @@ document.addEventListener("click", e => {
     return;
   }
 
-  const lb = e.target.closest("[data-lb]");
-  if (lb) {
-    const im = lb.querySelector("img");
-    if (im && (!im.complete || !im.naturalWidth)) return;
-    $("#lb img").src = lb.dataset.lb;
-    $("#lb img").alt = lb.dataset.alt;
-    $("#lbcap").textContent = lb.dataset.alt;
-    $("#lb").classList.add("on");
-    return;
-  }
-
   if (!e.target.closest("#sm,#start")) {
-    $("#sm").classList.remove("on");
-    $("#start").classList.remove("on");
+    store.smOpen = false;
   }
 });
 
-document.querySelectorAll(".di").forEach(d => {
-  d.onclick = () => {
-    document.querySelectorAll(".di").forEach(x => x.classList.remove("sel"));
-    d.classList.add("sel");
-  };
-  d.ondblclick = () => {
-    if (d.dataset.g) { go(gi(d.dataset.g)); focusWin("w-port"); }
-    else if (d.dataset.open) focusWin("w-" + d.dataset.open);
-    else if (d.hasAttribute("data-bin")) { focusWin("w-port"); $("#p-status").textContent = "Recycle Bin is empty. All 10 cats are safe."; }
-    else if (d.dataset.url) open(d.dataset.url, "_blank", "noopener");
-  };
-  d.onkeydown = e => { if (e.key === "Enter") d.ondblclick(); };
-});
-
-$("#start").onclick = () => {
-  const on = $("#sm").classList.toggle("on");
-  $("#start").classList.toggle("on", on);
-};
-$("#lb").onclick = e => { if (e.target === $("#lb") || e.target === $("#lbx")) $("#lb").classList.remove("on"); };
+$("#start").onclick = () => { store.smOpen = !store.smOpen; };
 addEventListener("keydown", e => {
-  if (e.key === "Escape") { $("#lb").classList.remove("on"); $("#sm").classList.remove("on"); $("#start").classList.remove("on"); }
+  if (e.key === "Escape") { store.lb.on = false; store.smOpen = false; }
 });
 
 function spark(x, y, ch) {
@@ -1256,7 +1019,7 @@ function updClock() {
   const d = new Date();
   const tm = d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
   const dt = d.toLocaleDateString([], {month:"numeric",day:"numeric",year:"numeric"});
-  $("#clock").innerHTML = `${tm}<br>${dt}`;
+  store.time = tm; store.date = dt;
 }
 updClock(); setInterval(updClock, 20000);
 
@@ -1350,6 +1113,316 @@ function game(c) {
 }
 
 updateTrackMeta();
+
+/* ---------- Vue app: sections, tabs, icons, start menu, lightbox, clock ---------- */
+const SECS = [
+  { id:"about", t:"About Me", i:"💻" }, { id:"education", t:"Education", i:"🎓" }, { id:"projects", t:"Projects", i:"💼" },
+  { id:"hobbies", t:"Hobbies & Goals", i:"🎨" }, { id:"cats", t:"My Cats", i:"🐈" }, { id:"gallery", t:"Photos", i:"🖼️" },
+  { id:"guestbook", t:"Guestbook", i:"📒" }
+];
+const ALIAS = { course: "education", goals: "hobbies", play: "cats" };
+const PROJ = [
+  {
+    t:"KLIMAWEAR",
+    imgs:["klimawear1","klimawear2"],
+    tags:["E-commerce","UI/UX","Prototype"],
+    d:"A smart adaptive clothing brand concept with an e-commerce site and an interactive mobile app demo. The clothes both cool and warm, made for unpredictable weather. The design takes cues from smart health watches, turning sensor data into simple, glanceable status."
+  },
+  {
+    t:"JPCS Minecraft Pins",
+    imgs:["mc","mc2","mc3","mc4","mc5","mc6","mc7","mc8","mc9"],
+    tags:["Digital art","Minecraft","JPCS"],
+    d:"Minecraft-themed pin designs for the JPCS computer club: three concept pins and a club mascot in diamond armor, designed to be made into physical pins."
+  }
+];
+const ICONS = [
+  { e:"💻", l:"About Me", g:"about" }, { e:"💼", l:"Projects", g:"projects" }, { e:"🐈", l:"My Cats", g:"cats" },
+  { e:"🖼️", l:"Photos", g:"gallery" }, { e:"🎮", l:"Cat Runner", g:"cats" }, { e:"🎨", l:"MS Paint", open:"paint" },
+  { e:"🎵", l:"Media Player", open:"wmp" }, { e:"🌐", l:"My GitHub", url:"https://github.com/apctinahetil" }, { e:"🗑️", l:"Recycle Bin", bin:true }
+];
+const gi = id => id;
+function go(id) { const h = "#" + id; location.hash === h ? route() : location.hash = h; }
+function route() {
+  const raw = location.hash.slice(1), id = ALIAS[raw] || raw, s = SECS.find(x => x.id === id) || SECS[0];
+  gstop(); gstop = () => {};
+  store.cur = s.id; store.n++; store.status = "Viewing " + s.t;
+  nextTick(() => { const p = $("#pane"); if (p) p.scrollTop = 0; });
+}
+addEventListener("hashchange", route);
+let gstop = () => {};
+function lbOpen(src, alt, e) {
+  const im = e && e.currentTarget && e.currentTarget.querySelector("img");
+  if (im && (!im.complete || !im.naturalWidth)) return;
+  store.lb.src = src; store.lb.alt = alt; store.lb.on = true;
+}
+
+const Frame = {
+  props: ["f", "title", "alt", "ratio", "pos"],
+  setup(p) { return { src: computed(() => B + p.f), open: lbOpen }; },
+  template: `<figure class="wf">
+    <button class="wb" :style="{ aspectRatio: ratio }" :aria-label="'Open ' + alt" @click="open(src, alt, $event)">
+      <img :src="src" :alt="alt" :style="{ objectPosition: pos || 'center' }">
+    </button>
+  </figure>`
+};
+
+const SecComps = {
+  "sec-about": {
+    components: { Frame },
+    setup() { return { playMusic() { focusWin("w-wmp"); playTrack(Math.max(0, cur)); }, go }; },
+    template: `<div class="two">
+      <div>
+        <p class="kick">Hello, I’m</p>
+        <h1>Martina Mae Trisha N. Hetil</h1>
+        <p class="role">Computer Science student · artist · cat caretaker</p>
+        <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
+        <div class="btns">
+          <button class="btn98" @click="playMusic">▶ Play Adrianne Lenker</button>
+          <button class="btn98" @click="go('cats')">🐈 Meet my cats</button>
+          <a class="btn98" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
+        </div>
+        <div class="cards">
+          <div class="box"><b>2nd year</b>BS Computer Science</div>
+          <div class="box"><b>10</b>cats at home</div>
+          <div class="box"><b>JPCS</b>computer club member</div>
+        </div>
+      </div>
+      <Frame f="pic1.png" title="tina.jpg" alt="Portrait of Tina with long dark curly hair in a black blazer" ratio="15/16" pos="top" />
+    </div>`
+  },
+  "sec-education": {
+    setup() { return { chips: ["Data structures", "Algorithms", "Discrete mathematics", "Web programming"], go, paint: () => focusWin("w-paint") }; },
+    data: () => ({ rows: [
+      ["College", "Asia Pacific College", "2025 – present"],
+      ["Senior High School", "Pasay City National High School", "2023 – 2025"],
+      ["Junior High School", "Pasay City National High School", "2019 – 2023"],
+      ["Elementary", "Padre Burgos Elementary School", "2013 – 2019"]
+    ] }),
+    template: `<div class="two"><div>
+      <h2>Education & achievements</h2>
+      <table>
+        <thead><tr><th>Level</th><th>School</th><th>Years</th></tr></thead>
+        <tbody><tr v-for="r in rows" :key="r[0]"><td v-for="c in r" :key="c">{{ c }}</td></tr></tbody>
+      </table>
+    </div></div>
+      <h2 style="margin-top:22px">Bachelor of Science in Computer Science</h2>
+      <p class="t">First year: 2025 · Currently second year: 2026</p>
+      <div class="chips"><span class="chip" v-for="c in chips" :key="c">{{ c }}</span></div>
+      <div class="btns">
+        <button class="btn98" @click="paint">🎨 Doodle in Paint</button>
+        <button class="btn98" @click="go('cats')">🎮 Take a game break</button>
+      </div>`
+  },
+  "sec-projects": {
+    setup() { return { PROJ, B, open: lbOpen }; },
+    template: `<h2>Projects</h2>
+      <div class="projs">
+        <article class="proj" v-for="p in PROJ" :key="p.t">
+          <button class="wb slot" style="aspect-ratio:16/10" :aria-label="'Open ' + p.t + ' preview 1'" @click="open(B + p.imgs[0], p.t + ' preview 1', $event)">
+            <span class="ph">🖼️<br>Preview coming soon</span>
+            <img :src="B + p.imgs[0]" :alt="p.t + ' preview 1'">
+          </button>
+          <div class="thumbs" v-if="p.imgs.length > 1">
+            <button class="wb" v-for="(f, n) in p.imgs.slice(1)" :key="f" :aria-label="'Open ' + p.t + ' preview ' + (n + 2)" @click="open(B + f, p.t + ' preview ' + (n + 2), $event)">
+              <img :src="B + f" :alt="p.t + ' preview ' + (n + 2)">
+            </button>
+          </div>
+          <div class="pbody">
+            <h3>{{ p.t }}</h3>
+            <p>{{ p.d }}</p>
+            <span class="tag" v-for="g in p.tags" :key="g">{{ g }}</span>
+          </div>
+        </article>
+      </div>`
+  },
+  "sec-hobbies": {
+    components: { Frame },
+    setup() { return { items: [
+      ["🎨", "Drawing", "Traditional and digital, in ibisPaint X."], ["✏️", "Design & digital art", "Layouts, pins, characters."],
+      ["📖", "Reading", "Stories that feed the next drawing."], ["🐈", "Cat care", "Ten cats, one busy home."]
+    ] }; },
+    template: `<h2>Hobbies & interests</h2>
+      <div class="two">
+        <div class="cards" style="grid-template-columns:1fr 1fr">
+          <div class="box" v-for="h in items" :key="h[1]">{{ h[0] }}<b>{{ h[1] }}</b>{{ h[2] }}</div>
+        </div>
+        <Frame f="pic5.png" title="beach.png" alt="Person sitting on a sandy beach looking out at the sea" ratio="1/1" pos="center" />
+      </div>
+      <h2 style="margin-top:22px">Goals in life / dream</h2>
+      <p class="goal">Financial and mental stability, and happiness.</p>
+      <p class="t" style="margin-top:12px">Try doodling in MS Paint or listening to Adrianne Lenker in the Media Player while browsing.</p>`
+  },
+  "sec-cats": {
+    components: { Frame },
+    data: () => ({ cats, on: "", text: "Tap a name to say hi." }),
+    mounted() { gstop = game(this.$refs.cv); },
+    unmounted() { gstop(); gstop = () => {}; },
+    methods: { hi(c, e) { this.on = c; this.text = c + " says: meow! 🐾"; spark(e.clientX, e.clientY, "🐾"); } },
+    computed: { alt() { return "My multi-cat household: " + cats.join(", "); } },
+    template: `<h2>Meet my cats</h2>
+      <Frame f="pic2.png" title="my-cats.png" :alt="alt" ratio="16/9" pos="center" />
+      <div class="chips"><button class="chip" v-for="c in cats" :key="c" :class="{ on: on === c }" @click="hi(c, $event)">{{ c }}</button></div>
+      <p class="t" id="ct">{{ text }}</p>
+      <h2 style="margin-top:22px">Help my cat run</h2>
+      <canvas class="g" id="cg" ref="cv" width="600" height="200" tabindex="0" aria-label="Cat runner game. Press space or tap to jump."></canvas>
+      <p class="t" style="margin-top:8px">Space, ↑, or tap to jump over the cacti. Score <b id="sc">0</b> · Best <b id="hi">0</b></p>`
+  },
+  "sec-gallery": {
+    components: { Frame },
+    setup() { return { pics: [
+      ["pic1.png", "portrait.jpg", "Portrait of Tina", "15/16", "top"], ["pic5.png", "beach.png", "Person on a sandy beach by the sea", "1/1", "center"],
+      ["pic2.png", "my-cats.png", "My multi-cat household", "16/9", "center"], ["pic4", "leaves.jpg", "Person in a black shirt by green leaves", "3/4", "top"],
+      ["pic3.png", "cutout.png", "Cut-out portrait of Tina", "15/16", "top"]
+    ] }; },
+    template: `<h2>Picture gallery</h2>
+      <div class="collage"><Frame v-for="p in pics" :key="p[0]" :f="p[0]" :title="p[1]" :alt="p[2]" :ratio="p[3]" :pos="p[4]" /></div>`
+  },
+  "sec-guestbook": {
+    data() {
+      let L = [];
+      try { L = JSON.parse(localStorage.getItem("gbook") || "[]"); } catch (e) {}
+      return { L, n: "", m: "", photo: "", cam: false, count: 0, err: "", flash: false, seed: [{ n: "Tina", m: "Welcome to my corner of the internet! 🐈" }] };
+    },
+    computed: { all() { return [...this.L, ...this.seed]; } },
+    methods: {
+      isPic(p) { return typeof p === "string" && p.startsWith("data:image/jpeg;base64,"); },
+      async openCam() {
+        this.err = "";
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.err = "This browser can't open a camera. Try uploading a selfie instead."; return; }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+          this.cam = true; this.photo = "";
+          await this.$nextTick();
+          this.$refs.vid.srcObject = this.stream;
+          await this.$refs.vid.play().catch(() => {});
+        } catch (e) { this.err = "Couldn't open the camera. Please allow camera access, or upload a selfie instead."; }
+      },
+      closeCam() {
+        clearInterval(this.timer); this.count = 0;
+        if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+        this.stream = null; this.cam = false;
+      },
+      snap() {
+        if (this.count) return;
+        this.count = 3;
+        this.timer = setInterval(() => {
+          this.count--;
+          if (this.count <= 0) { clearInterval(this.timer); this.count = 0; this.shoot(); }
+        }, 800);
+      },
+      draw(src, w, h, mirror) {
+        const c = document.createElement("canvas"); c.width = 320; c.height = 240;
+        const x = c.getContext("2d"), r = Math.max(320 / w, 240 / h), dw = w * r, dh = h * r;
+        if (mirror) { x.translate(320, 0); x.scale(-1, 1); }
+        x.drawImage(src, (320 - dw) / 2, (240 - dh) / 2, dw, dh);
+        this.photo = c.toDataURL("image/jpeg", 0.72);
+      },
+      shoot() {
+        const v = this.$refs.vid;
+        if (!v || !v.videoWidth) { this.closeCam(); return; }
+        this.draw(v, v.videoWidth, v.videoHeight, true);
+        this.flash = true; setTimeout(() => (this.flash = false), 250);
+        this.closeCam();
+      },
+      pickFile(e) {
+        const f = e.target.files && e.target.files[0]; e.target.value = "";
+        if (!f || !f.type.startsWith("image/")) return;
+        const url = URL.createObjectURL(f), im = new Image();
+        im.onload = () => { this.closeCam(); this.draw(im, im.naturalWidth, im.naturalHeight, false); URL.revokeObjectURL(url); };
+        im.onerror = () => { this.err = "That file couldn't be opened."; URL.revokeObjectURL(url); };
+        im.src = url;
+      },
+      save() {
+        try { localStorage.setItem("gbook", JSON.stringify(this.L)); return; } catch (er) {}
+        this.L.forEach((x, i) => { if (i > 2) delete x.p; });
+        try { localStorage.setItem("gbook", JSON.stringify(this.L)); } catch (er) {}
+      },
+      sign() {
+        const note = { n: this.n.trim(), m: this.m.trim() };
+        if (this.photo) note.p = this.photo;
+        this.L.unshift(note);
+        this.L = this.L.slice(0, 30);
+        this.save();
+        this.n = this.m = ""; this.photo = ""; store.status = "Guestbook signed!";
+      }
+    },
+    unmounted() { this.closeCam(); },
+    template: `<h2>Guestbook</h2>
+      <div class="gb">
+        <div class="booth">
+          <div class="booth-screen">
+            <video v-show="cam" ref="vid" playsinline muted></video>
+            <img v-if="!cam && photo" :src="photo" alt="Your selfie">
+            <div v-if="!cam && !photo" class="booth-empty">📷<br>Photo booth</div>
+            <div v-if="count" class="booth-count">{{ count }}</div>
+            <div v-if="flash" class="booth-flash"></div>
+          </div>
+          <div class="btns">
+            <button type="button" class="btn98" v-if="!cam" @click="openCam">📷 {{ photo ? 'Retake' : 'Open camera' }}</button>
+            <button type="button" class="btn98" v-if="cam" @click="snap" :disabled="count > 0">📸 Take photo</button>
+            <button type="button" class="btn98" v-if="cam" @click="closeCam">Cancel</button>
+            <label class="btn98" v-if="!cam">Upload selfie<input type="file" accept="image/*" capture="user" hidden @change="pickFile"></label>
+            <button type="button" class="btn98" v-if="photo && !cam" @click="photo = ''">Remove photo</button>
+          </div>
+          <p class="t booth-err" v-if="err">{{ err }}</p>
+        </div>
+        <form @submit.prevent="sign">
+          <label>Your name<input v-model="n" maxlength="30" required></label>
+          <label>Leave a note<textarea v-model="m" maxlength="140" rows="4" required></textarea></label>
+          <button class="btn98" type="submit">✍ Sign guestbook{{ photo ? ' with selfie' : '' }}</button>
+          <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser. Your photo never leaves your device.</p>
+        </form>
+        <div class="notes"><div class="note" v-for="(x, i) in all" :key="i"><img v-if="isPic(x.p)" class="note-pic" :src="x.p" :alt="'Selfie from ' + x.n"><b>{{ x.n }}</b><br>{{ x.m }}</div></div>
+      </div>`
+  }
+};
+
+const mount = (sel, opts) => createApp(opts).mount(sel);
+mount("#pane", { components: SecComps, setup: () => ({ store }), template: `<component :is="'sec-' + store.cur" :key="store.cur + store.n"></component>` });
+mount("#tabs", { setup: () => ({ store, SECS, go }), template: `<button class="tab" v-for="s in SECS" :key="s.id" :class="{ on: store.cur === s.id }" @click="go(s.id)">{{ s.t }}</button>` });
+mount("#fav-dd", { setup: () => ({ SECS, go }), template: `<button v-for="s in SECS" :key="s.id" @click="go(s.id); $event.currentTarget.blur()">{{ s.i }} {{ s.t }}</button>` });
+mount("#addr", { setup: () => ({ store }), template: `C:\\Users\\Tina\\Portfolio\\{{ store.cur }}.htm` });
+mount("#p-status", { setup: () => ({ store }), template: `{{ store.status }}` });
+mount("#clock", { setup: () => ({ store }), template: `{{ store.time }}<br>{{ store.date }}` });
+mount("#icons", {
+  setup() {
+    const sel = Vue.ref("");
+    const act = d => {
+      if (d.g) { go(d.g); focusWin("w-port"); }
+      else if (d.open) focusWin("w-" + d.open);
+      else if (d.bin) { focusWin("w-port"); store.status = "Recycle Bin is empty. All 10 cats are safe."; }
+      else if (d.url) open(d.url, "_blank", "noopener");
+    };
+    return { ICONS, sel, act };
+  },
+  template: `<button class="di" v-for="d in ICONS" :key="d.l" :class="{ sel: sel === d.l }" @click="sel = d.l" @dblclick="act(d)" @keydown.enter="act(d)"><span>{{ d.e }}</span>{{ d.l }}</button>`
+});
+mount("#sm-app", {
+  setup() { return { store, SECS, nav(id) { go(id); focusWin("w-port"); store.smOpen = false; } }; },
+  template: `<div id="sm" :class="{ on: store.smOpen }">
+    <div class="sm-side">Windows 98</div>
+    <div class="sm-list">
+      <div id="sm-nav"><button v-for="s in SECS" :key="s.id" @click="nav(s.id)">{{ s.i }} {{ s.t }}</button></div>
+      <hr>
+      <button data-open-now="paint">🎨 MS Paint</button>
+      <button data-open-now="wmp">🎵 Windows Media Player</button>
+      <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
+    </div>
+  </div>`
+});
+mount("#lb-app", {
+  setup() { return { store, show: e => (e.target.style.visibility = "") }; },
+  template: `<div id="lb" :class="{ on: store.lb.on }" role="dialog" aria-modal="true" aria-label="Image preview" @click.self="store.lb.on = false">
+    <div class="win bevel-out lb-win">
+      <div class="tb" style="background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;cursor:default">
+        <span class="ico">🖼️</span><span class="t">Preview</span>
+        <span class="tbtn"><button id="lbx" aria-label="Close preview" @click="store.lb.on = false">✕</button></span>
+      </div>
+      <div class="lb-inner"><img :src="store.lb.src" :alt="store.lb.alt" @load="show"><p id="lbcap">{{ store.lb.alt }}</p></div>
+    </div>
+  </div>`
+});
+Vue.watch(() => store.smOpen, v => $("#start").classList.toggle("on", v));
 route();
 
 /* ---------- Welcome window ---------- */
