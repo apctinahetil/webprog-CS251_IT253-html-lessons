@@ -3,265 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Martina Mae Trisha N. Hetil | Portfolio</title>
-<meta name="description" content="Portfolio of Tina Hetil, BS Computer Science student, artist and cat caretaker, styled as a classic Windows 98 desktop with MS Paint, Windows Media Player, and Cat Runner.">
+<title>Martina Mae Trisha N. Hetil | Y2K Portfolio</title>
+<meta name="description" content="Y2K desktop portfolio of Tina Hetil, BS Computer Science student, artist and cat caretaker, featuring Windows Media Player, MS Paint, a photo carousel, and Cat Runner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 
 :root{
-  --face:#c0c0c0;
+  --face:#ece9d8;
+  --c98:#c0c0c0;
   --hi:#ffffff;
   --light:#dfdfdf;
   --shadow:#808080;
   --dark:#404040;
-  --navy:#000080;
-  --sky:#1084d0;
-  --txt:#111111;
+  --navy:#003399;
+  --sky:#2b71e8;
+  --xp1:#3a82f6;
+  --xp2:#0a45bd;
+  --txt:#1a1a1a;
 }
 
 body{
-  font:12px/1.45 Tahoma,"MS Sans Serif","Segoe UI",sans-serif;
+  font:13px/1.5 Tahoma,"Segoe UI",Verdana,sans-serif;
   color:var(--txt);
   overflow:hidden;
   user-select:none;
-  background-color:#72acd8;
+  background-color:#4fa3f7;
   background-image:
-    radial-gradient(ellipse 340px 150px at 22% 22%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.48) 52%,transparent 76%),
-    radial-gradient(ellipse 420px 180px at 42% 30%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.4) 55%,transparent 78%),
-    radial-gradient(ellipse 300px 130px at 78% 18%,rgba(255,255,255,.82) 0%,rgba(255,255,255,.35) 50%,transparent 75%),
-    radial-gradient(ellipse 380px 145px at 66% 58%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.28) 52%,transparent 76%),
-    radial-gradient(ellipse 340px 135px at 18% 72%,rgba(255,255,255,.75) 0%,rgba(255,255,255,.32) 52%,transparent 78%),
-    radial-gradient(ellipse 460px 160px at 48% 86%,rgba(255,255,255,.68) 0%,rgba(255,255,255,.22) 55%,transparent 80%),
-    linear-gradient(180deg,#5b9ad1 0%,#83bbe6 48%,#a4cfee 100%);
+    radial-gradient(ellipse 320px 140px at 18% 20%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.45) 50%,transparent 76%),
+    radial-gradient(ellipse 440px 180px at 46% 28%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.4) 55%,transparent 78%),
+    radial-gradient(ellipse 300px 130px at 80% 16%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 52%,transparent 76%),
+    radial-gradient(ellipse 360px 150px at 70% 62%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.28) 52%,transparent 78%),
+    radial-gradient(ellipse 340px 140px at 20% 76%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.3) 52%,transparent 78%),
+    linear-gradient(180deg,#358de6 0%,#63b3f9 52%,#96cdfc 100%);
 }
 
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:1px dotted #000;outline-offset:1px}
 
-/* Classic Win98 3D bevel helpers */
-.bevel-out{
-  background:var(--face);
-  border-top:2px solid var(--hi);
-  border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);
-  border-bottom:2px solid var(--dark);
-  box-shadow:inset -1px -1px 0 var(--shadow),inset 1px 1px 0 var(--light);
+/* Gentle Y2K Sky Bubbles (behind windows) */
+#bubbles{position:fixed;inset:0 0 32px 0;overflow:hidden;pointer-events:none;z-index:1}
+.bub{
+  position:absolute;bottom:-120px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.7);
+  background:
+    radial-gradient(circle at 28% 26%,rgba(255,255,255,.85),rgba(255,255,255,0) 32%),
+    radial-gradient(circle,transparent 58%,rgba(255,150,235,.22) 76%,rgba(120,235,255,.35) 90%,rgba(255,255,255,.65));
+  animation:rise linear infinite;
+  opacity:.72;
 }
-.bevel-in{
-  border-top:2px solid var(--shadow);
-  border-left:2px solid var(--shadow);
-  border-right:2px solid var(--hi);
-  border-bottom:2px solid var(--hi);
-  box-shadow:inset 1px 1px 0 var(--dark),inset -1px -1px 0 var(--light);
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0)}
+  50%{transform:translateY(-60vh) translateX(18px)}
+  100%{transform:translateY(-125vh) translateX(-10px)}
 }
 
 /* Desktop Icons */
 .icons{
-  position:fixed;left:10px;top:10px;bottom:38px;
+  position:fixed;left:12px;top:12px;bottom:40px;
   display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;
   gap:8px 10px;z-index:2;
 }
 .di{
-  width:74px;background:none;border:1px solid transparent;
-  color:#fff;text-align:center;padding:4px 2px;
-  text-shadow:1px 1px 2px rgba(0,0,0,.85);font-size:11px;line-height:1.25;
+  width:76px;background:none;border:1px solid transparent;border-radius:3px;
+  color:#fff;text-align:center;padding:5px 2px;
+  text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:11px;line-height:1.25;
+  transition:background .15s,transform .15s;
 }
+.di:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
 .di span{display:block;font-size:28px;line-height:1.2;margin-bottom:2px}
-.di.sel{background:rgba(0,0,128,.55);border:1px dotted #fff}
+.di.sel{background:rgba(11,88,216,.62);border:1px dotted #fff}
 
-/* Windows */
+/* Classic Win98 / XP Hybrid Chrome */
+.bevel-out{
+  background:var(--c98);
+  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
+  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
+  box-shadow:inset -1px -1px 0 var(--shadow),inset 1px 1px 0 var(--light);
+}
+.bevel-in{
+  border-top:2px solid var(--shadow);border-left:2px solid var(--shadow);
+  border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);
+  box-shadow:inset 1px 1px 0 var(--dark),inset -1px -1px 0 var(--light);
+}
+
 .win{
   position:fixed;display:flex;flex-direction:column;padding:3px;
-  box-shadow:2px 4px 14px rgba(0,0,0,.28);
+  box-shadow:0 10px 28px rgba(0,25,80,.28);
+  transition:opacity .18s ease,transform .18s ease;
 }
-.win.hid{display:none}
+.win.hid{opacity:0;transform:scale(.95);pointer-events:none}
 .win.max{
   left:0!important;top:0!important;right:0!important;bottom:32px!important;
-  width:auto!important;height:auto!important;
+  width:auto!important;height:auto!important;translate:none!important;
 }
 
 .tb{
-  display:flex;align-items:center;gap:5px;padding:2px 4px;height:22px;
-  background:var(--shadow);color:#dcdcdc;font-weight:700;font-size:12px;
-  cursor:grab;touch-action:none;
+  display:flex;align-items:center;gap:6px;padding:3px 6px;height:24px;
+  background:linear-gradient(180deg,#9fb0cf,#7e90b3);color:#eef4ff;
+  font-weight:700;font-size:12px;cursor:grab;touch-action:none;
 }
-.win.active .tb{background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff}
-.tb .ico{font-size:13px;line-height:1}
+.win.active .tb{
+  background:linear-gradient(180deg,#5299ff 0%,#2466db 38%,#1450c4 85%,#1b5be0 100%);
+  color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.5);
+}
 .tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbtn{display:flex;gap:2px}
+.tbtn{display:flex;gap:3px}
 .tbtn button{
-  width:16px;height:14px;padding:0;font:700 9px/1 Tahoma,sans-serif;
-  background:var(--face);color:#000;
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
-  box-shadow:inset -1px -1px 0 var(--shadow);
+  width:18px;height:16px;padding:0;font:700 10px/1 Tahoma,sans-serif;
+  background:linear-gradient(180deg,#fff,#cfd8ea);color:#0b2a5c;
+  border:1px solid #163b8c;border-radius:2px;
 }
-.tbtn button:active{
-  border-top:1px solid var(--dark);border-left:1px solid var(--dark);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
-}
+.tbtn button.x{background:linear-gradient(180deg,#ff9e8a,#d63c22);color:#fff;border-color:#7c1808}
+.tbtn button:hover{filter:brightness(1.08)}
 
-/* Menu bar */
-.mb{display:flex;background:var(--face);padding:1px 2px;border-bottom:1px solid var(--shadow);position:relative;z-index:12}
+/* Menu Bar */
+.mb{display:flex;background:var(--face);padding:1px 3px;border-bottom:1px solid #b5b0a2;position:relative;z-index:14}
 .m{position:relative}
-.m>button{background:none;border:0;padding:2px 7px;font-size:11px;color:#000}
-.m>button:hover,.m:focus-within>button{background:var(--navy);color:#fff}
+.m>button{background:none;border:0;padding:2px 8px;font-size:11px;color:#000}
+.m>button:hover,.m:focus-within>button{background:#2361d8;color:#fff}
 .dd{
-  display:none;position:absolute;top:100%;left:0;z-index:30;min-width:190px;
-  background:var(--face);padding:2px;
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
-  box-shadow:2px 2px 6px rgba(0,0,0,.3);
+  display:none;position:absolute;top:100%;left:0;z-index:30;min-width:195px;
+  background:#fff;padding:2px;border:1px solid #7f9db9;
+  box-shadow:2px 3px 8px rgba(0,0,0,.22);
 }
 .m:hover .dd,.m:focus-within .dd{display:block}
 .dd button,.dd a{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
   width:100%;text-align:left;background:none;border:0;
-  padding:4px 12px;font-size:11px;color:#000;text-decoration:none;
+  padding:5px 12px;font-size:11px;color:#111;text-decoration:none;
 }
-.dd button:hover,.dd a:hover{background:var(--navy);color:#fff}
-.dd hr{border:0;border-top:1px solid var(--shadow);border-bottom:1px solid var(--hi);margin:3px 2px}
+.dd button:hover,.dd a:hover{background:#2361d8;color:#fff}
+.dd hr{border:0;border-top:1px solid #dcd9cf;margin:3px 4px}
 
-/* Portfolio Window (left-center) */
-#w-port{left:108px;top:24px;width:min(660px,calc(100vw - 440px));height:min(580px,calc(100vh - 68px))}
+/* Portfolio Explorer Window (Left-Center) */
+#w-port{
+  left:106px;top:22px;width:min(660px,calc(100vw - 448px));height:min(590px,calc(100vh - 68px));
+  background:var(--face);border:2px solid #0c47b8;border-radius:6px 6px 2px 2px;padding:2px;
+}
 .addr-bar{
-  display:flex;align-items:center;gap:6px;padding:3px 6px;
-  background:var(--face);border-top:1px solid var(--hi);border-bottom:1px solid var(--shadow);
-  font-size:11px;
+  display:flex;align-items:center;gap:6px;padding:4px 6px;
+  background:var(--face);border-bottom:1px solid #c2beb0;font-size:11px;
 }
 .addr-box{
-  flex:1;background:#fff;padding:2px 6px;border:1px solid var(--shadow);
-  box-shadow:inset 1px 1px 0 var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  flex:1;background:#fff;padding:2px 7px;border:1px solid #7f9db9;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .tabs{
   display:flex;flex-wrap:wrap;gap:3px;padding:4px 6px;background:var(--face);
-  border-top:1px solid var(--hi);border-bottom:1px solid var(--shadow);
+  border-bottom:1px solid #b8b3a5;
 }
 .tab{
-  padding:3px 8px;font-size:11px;background:var(--face);color:#000;
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
+  padding:3px 9px;font-size:11px;background:linear-gradient(180deg,#fff,#dcd9cf);
+  border:1px solid #8c8a80;border-radius:3px;transition:transform .12s,background .12s;
 }
-.tab.on{
-  background:var(--navy);color:#fff;font-weight:700;
-  border-color:var(--dark) var(--hi) var(--hi) var(--dark);
-}
+.tab:hover{transform:translateY(-1px);border-color:#2361d8}
+.tab.on{background:linear-gradient(180deg,#3b7ef2,#1852bd);color:#fff;border-color:#0e3d96;font-weight:700}
 
 .pane{
-  flex:1;overflow:auto;background:#fff;padding:18px 20px 24px;
-  margin:2px;user-select:text;font-size:13px;line-height:1.58;
+  flex:1;overflow:auto;background:#fff;padding:18px 22px 26px;
+  margin:2px;border:1px solid #8f9bb3;user-select:text;font-size:13px;line-height:1.6;
 }
-.pane h1{font-size:24px;color:var(--navy);line-height:1.15;margin:2px 0 4px}
-.pane h2{font-size:18px;color:var(--navy);border-bottom:1px solid #d4d0c8;padding-bottom:4px;margin-bottom:12px}
-.kick{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.06em}
-.role{font-weight:700;color:#444;margin-bottom:10px}
+.pane-anim{animation:paneIn .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.pane h1{font:700 26px/1.1 'Pixelify Sans',Tahoma,sans-serif;color:#1144aa;margin:2px 0 4px}
+.pane h2{
+  font:700 20px/1.2 'Pixelify Sans',Tahoma,sans-serif;color:#1144aa;
+  border-bottom:1px solid #dce4f2;padding-bottom:5px;margin-bottom:12px;
+}
+.kick{font:18px VT323,monospace;color:#3d66b5}
+.role{font-weight:700;color:#4a5568;margin-bottom:10px}
 .pane p.t{max-width:58ch;margin-bottom:10px}
-.two{display:grid;grid-template-columns:1fr minmax(170px,220px);gap:18px;align-items:start}
+.two{display:grid;grid-template-columns:1fr minmax(175px,225px);gap:18px;align-items:start}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.btn98{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 12px;
-  background:var(--face);color:#000;text-decoration:none;font-size:12px;font-weight:700;
-  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
-  box-shadow:inset -1px -1px 0 var(--shadow);
+
+.btn-y2k{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 14px;
+  border-radius:99px;border:1px solid #2b64c6;
+  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.75),transparent 60%),linear-gradient(180deg,#64a4f9,#2261cc);
+  color:#fff;font-weight:700;font-size:12px;text-decoration:none;
+  text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 2px 5px rgba(0,40,120,.22);
+  transition:transform .14s,filter .14s;
 }
-.btn98:active{
-  border-top:2px solid var(--dark);border-left:2px solid var(--dark);
-  border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);
+.btn-y2k:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn-y2k.sec{
+  background:linear-gradient(180deg,#fff,#dcd9cf);color:#112;border-color:#888;text-shadow:none;
 }
+
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
-.box{background:#f5f4f0;border:1px solid #b5b2a8;padding:8px 10px;font-size:12px}
-.box b{display:block;font-size:15px;color:var(--navy)}
+.box{
+  background:#f4f7fc;border:1px solid #b9cae6;border-radius:4px;padding:9px 11px;font-size:12px;
+  transition:transform .15s,box-shadow .15s;
+}
+.box:hover{transform:translateY(-2px);box-shadow:0 3px 8px rgba(20,70,170,.12)}
+.box b{display:block;font:700 17px 'Pixelify Sans',sans-serif;color:#1144aa}
 
 table{border-collapse:collapse;width:100%;font-size:12.5px}
-th{text-align:left;background:#e4e2dc;padding:6px 8px;border:1px solid #aba89e;color:var(--navy)}
-td{padding:6px 8px;border:1px solid #c6c3ba}
-tbody tr:nth-child(even) td{background:#f7f6f2}
+th{text-align:left;background:#e6eefc;padding:7px 9px;border:1px solid #b5c6e3;color:#1144aa}
+td{padding:7px 9px;border:1px solid #cdd8eb}
+tbody tr:nth-child(even) td{background:#f7faff}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{
-  padding:3px 10px;background:var(--face);font-size:12px;
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
+  padding:4px 12px;border-radius:99px;background:#eef3fc;border:1px solid #a9bfe6;
+  font-size:12px;transition:all .15s;
 }
-button.chip.on{background:var(--navy);color:#fff}
+button.chip:hover{background:#2b64c6;color:#fff;border-color:#1a4799;transform:translateY(-1px)}
+button.chip.on{background:#1144aa;color:#fff;border-color:#0b2f7a}
 
-.wf{background:var(--face);padding:2px;border:1px solid var(--dark)}
-.wf .wt{
-  background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;
-  font-size:11px;font-weight:700;padding:2px 5px;display:flex;justify-content:space-between;
-}
+/* Y2K Photo Frame + Subtle Scanlines */
+.wf{background:linear-gradient(180deg,#5299ff,#1b5be0);padding:2px;border-radius:4px;border:1px solid #133c94}
+.wf .wt{color:#fff;font-size:11px;font-weight:700;padding:2px 6px;display:flex;justify-content:space-between}
 .wb{
-  display:block;width:100%;border:1px solid var(--shadow);padding:0;
-  background:#e8e6df;cursor:zoom-in;overflow:hidden;position:relative;
+  display:block;width:100%;border:0;padding:0;background:#111;cursor:zoom-in;overflow:hidden;position:relative;
 }
-.wb img{display:block;width:100%;height:100%;object-fit:cover}
-.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.wb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.wb:hover img{transform:scale(1.04)}
+.wb::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);
+}
+
+/* Interactive Photo Carousel */
+.car-box{
+  border:2px solid #2b64c6;border-radius:6px;background:linear-gradient(180deg,#dce8fa,#eef4ff);
+  padding:10px;margin-bottom:16px;
+}
+.car-view{overflow:hidden;border:1px solid #7f9db9;background:#091429;border-radius:3px}
+.car-track{display:flex;transition:transform .42s cubic-bezier(.22,.85,.32,1)}
+.car-slide{flex:0 0 100%;position:relative}
+.car-slide button{display:block;width:100%;height:260px;border:0;padding:0;background:#091429;cursor:zoom-in;position:relative}
+.car-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.car-slide::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px);
+}
+.car-cap{
+  background:rgba(8,22,52,.85);color:#fff;font-size:12px;padding:5px 10px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.car-bar{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
+.car-nav{display:flex;gap:6px}
+.car-btn{
+  width:32px;height:24px;background:linear-gradient(180deg,#fff,#cfd8ea);
+  border:1px solid #48679e;border-radius:3px;font-weight:700;color:#0b2a5c;
+}
+.car-btn:hover{filter:brightness(1.06)}
+.car-dots{display:flex;gap:6px;align-items:center}
+.car-dot{
+  width:9px;height:9px;border-radius:50%;border:1px solid #1e4b9e;background:#fff;padding:0;
+  transition:transform .15s,background .15s;
+}
+.car-dot.on{background:#1e56cc;transform:scale(1.25)}
+
+.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.proj{background:#f8f7f3;border:1px solid #aca99f}
-.proj .pbody{padding:10px}
-.proj h3{font-size:15px;color:var(--navy);margin-bottom:4px}
+.proj{background:#f7faff;border:1px solid #a9bfe6;border-radius:4px;overflow:hidden;transition:transform .18s}
+.proj:hover{transform:translateY(-3px)}
+.proj .pbody{padding:11px}
+.proj h3{font:700 16px 'Pixelify Sans',sans-serif;color:#1144aa;margin-bottom:4px}
 .proj p{font-size:12.5px;margin-bottom:8px}
-.tag{display:inline-block;margin:0 4px 4px 0;padding:1px 7px;background:#e4e2dc;border:1px solid #b8b5ab;font-size:11px}
-.slot .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#555;font-size:12px;font-weight:700}
+.tag{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border-radius:99px;background:#e3ecfc;border:1px solid #adc3eb;font-size:11px}
+.slot .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cfe0ff;font-size:12px;font-weight:700}
 .slot img{position:absolute;inset:0;z-index:1}
 
 .gb{display:grid;grid-template-columns:minmax(180px,220px) 1fr;gap:16px}
 .gb label{display:block;font-weight:700;margin-bottom:8px;font-size:12px}
 .gb input,.gb textarea{
-  display:block;width:100%;margin-top:3px;padding:5px 7px;background:#fff;
-  border-top:2px solid var(--shadow);border-left:2px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
+  display:block;width:100%;margin-top:3px;padding:6px 8px;background:#fff;
+  border:1px solid #7f9db9;border-radius:2px;
 }
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.note{padding:9px;background:#fff7b2;border:1px solid #d5c86e;font-size:12px;word-wrap:break-word}
+.note{padding:10px;background:#fff7b2;border:1px solid #d5c86e;font-size:12px;word-wrap:break-word;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
 .note:nth-child(3n+2){background:#ffd9ec;border-color:#d49fbc}
 .note:nth-child(3n){background:#d4ebff;border-color:#94badd}
-.goal{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25;max-width:22ch}
-canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow);cursor:pointer}
+.goal{font:700 22px/1.25 'Pixelify Sans',sans-serif;color:#1144aa;max-width:22ch}
+canvas.g{width:100%;max-width:600px;display:block;border:2px solid #2b64c6;border-radius:4px;cursor:pointer}
 
-.status-bar{
-  display:flex;gap:4px;padding:2px 2px 0;font-size:11px;
-}
+.status-bar{display:flex;gap:4px;padding:3px 2px 1px;font-size:11px}
 .status-cell{
-  flex:1;padding:1px 6px;border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  flex:1;padding:1px 6px;border-top:1px solid #aca899;border-left:1px solid #aca899;
+  border-right:1px solid #fff;border-bottom:1px solid #fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
-/* MS Paint Window (top-right, matching screenshot) */
-#w-paint{right:28px;top:24px;width:300px;height:310px}
+/* MS Paint Window (Top-Right) */
+#w-paint{right:24px;top:22px;width:308px;height:292px}
 .paint-body{flex:1;display:flex;min-height:0;gap:3px;padding:3px}
-.paint-tools{
-  width:52px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px;
-  padding:2px;background:var(--face);
-}
+.paint-tools{width:50px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px;padding:2px;background:var(--c98)}
 .pt{
-  height:22px;padding:0;font-size:12px;background:var(--face);
+  height:22px;padding:0;font-size:12px;background:var(--c98);
   border-top:1px solid var(--hi);border-left:1px solid var(--hi);
   border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
 }
-.pt.on{
-  background:#dfdfdf;
-  border-top:1px solid var(--dark);border-left:1px solid var(--dark);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
-}
-.paint-stage{
-  flex:1;background:#808080;padding:3px;overflow:hidden;display:flex;
-}
-#pcv{
-  background:#fff;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;
-}
-.paint-pal{
-  display:flex;align-items:center;gap:6px;padding:3px 4px;background:var(--face);
-  border-top:1px solid var(--hi);
-}
+.pt.on{background:#dfdfdf;border-top:1px solid var(--dark);border-left:1px solid var(--dark);border-right:1px solid var(--hi);border-bottom:1px solid var(--hi)}
+.paint-stage{flex:1;background:#808080;padding:3px;overflow:hidden;display:flex}
+#pcv{background:#fff;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.paint-pal{display:flex;align-items:center;gap:6px;padding:3px 4px;background:var(--c98);border-top:1px solid var(--hi)}
 .cur-col{
   width:26px;height:26px;position:relative;flex:none;
   border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
-  background:#dfdfdf;
+  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);background:#dfdfdf;
 }
 .cur-fg{position:absolute;left:3px;top:3px;width:13px;height:13px;border:1px solid #404040;background:#000}
 .cur-bg{position:absolute;right:3px;bottom:3px;width:13px;height:13px;border:1px solid #404040;background:#fff}
@@ -272,137 +318,172 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
   border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
 }
 
-/* Windows Media Player 6.4 Mini Window (bottom-right, matching screenshot) */
-#w-wmp{right:28px;top:356px;width:300px}
-.wmp-vid-wrap{
-  background:#000;overflow:hidden;height:0;transition:height .15s ease;position:relative;
+/* Y2K Glossy Blue Windows Media Player (Bottom-Right, like Images 1 & 3) */
+#w-wmp{
+  right:24px;top:330px;width:308px;
+  background:linear-gradient(180deg,#649ef8,#215ed4 14%,#123da4 100%);
+  border:2px solid #0e3594;border-radius:8px 8px 4px 4px;padding:2px;
 }
-.wmp-vid-wrap.open{height:152px;margin:2px;border:1px solid var(--shadow)}
-/* Keeps YouTube API iframe active & unthrottled without blocking UI when video box is closed */
-.wmp-vid-wrap:not(.open) #yt-host{
-  position:fixed;right:12px;bottom:40px;width:200px;height:120px;opacity:.001;pointer-events:none;z-index:-1;
+#w-wmp .mb{
+  background:linear-gradient(180deg,#5290f5,#2966da);border-bottom:1px solid #0f368d;
 }
-.wmp-vid-wrap.open #yt-host{width:100%;height:100%}
-.wmp-seek-row{padding:6px 8px 3px}
-#seek{
-  -webkit-appearance:none;appearance:none;width:100%;height:6px;background:#dfdfdf;
-  border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);outline:none;
+#w-wmp .m>button{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+#w-wmp .m>button:hover,#w-wmp .m:focus-within>button{background:#0f3a99}
+
+.wmp-screen{
+  position:relative;height:142px;margin:2px;background:#060c1f;
+  border:2px solid #163d99;overflow:hidden;
 }
-#seek::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:11px;height:17px;background:var(--face);
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);cursor:pointer;
+.wmp-screen img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:opacity .45s ease;
 }
-.wmp-ctl{
-  display:flex;align-items:center;gap:2px;padding:3px 6px 5px;
+.wmp-screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wmp-screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
 }
-.wb-ctl{
-  width:22px;height:20px;padding:0;font-size:10px;background:var(--face);color:#000;
-  border:1px solid transparent;display:grid;place-items:center;
+.wmp-overlay{
+  position:absolute;left:0;right:0;bottom:0;padding:5px 8px;z-index:2;
+  background:linear-gradient(transparent,rgba(0,8,28,.82));
+  color:#fff;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;
 }
-.wb-ctl:hover{
-  border-top:1px solid var(--hi);border-left:1px solid var(--hi);
-  border-right:1px solid var(--dark);border-bottom:1px solid var(--dark);
+.wmp-overlay b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmp-overlay span{font:15px VT323,monospace;color:#9cf7a8;flex:none}
+
+.wmp-seek-wrap{
+  padding:4px 8px 2px;background:linear-gradient(180deg,#dbe6f9,#b4c9ec);
 }
-.wb-ctl.on,.wb-ctl:active{
-  border-top:1px solid var(--dark);border-left:1px solid var(--dark);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
+#seek{width:100%;accent-color:#34c759;height:5px;cursor:pointer}
+
+.wmp-deck{
+  display:flex;align-items:center;gap:4px;padding:4px 8px 6px;
+  background:linear-gradient(180deg,#eef4ff 0%,#b8ccf0 52%,#92b0e4 100%);
+  border-top:1px solid #fff;border-radius:0 0 3px 3px;
 }
-.wmp-sep{width:1px;height:16px;background:var(--shadow);border-right:1px solid var(--hi);margin:0 4px}
-#vol{width:54px;height:4px;accent-color:var(--navy);cursor:pointer}
-.wmp-lcd{
-  background:#000;color:#d6d6d6;margin:0 2px 2px;padding:3px 7px;
-  font:11px/1.35 "Courier New",monospace;display:flex;align-items:center;gap:6px;
-  border-top:1px solid var(--dark);border-left:1px solid var(--dark);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
+.xp-play{
+  width:34px;height:34px;border-radius:50%;border:2px solid #1d4fb8;
+  background:radial-gradient(circle at 35% 28%,#fff,#7eb3ff 42%,#1f5ee0 92%);
+  color:#fff;font-size:13px;display:grid;place-items:center;
+  box-shadow:0 2px 5px rgba(0,25,90,.35);
 }
-.wmp-lcd .lcd-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wmp-lcd .lcd-tm{color:#9fe89f;flex:none}
-.wmp-lcd a{color:#7ec8ff;text-decoration:underline;flex:none}
+.xp-play:hover{filter:brightness(1.08);transform:scale(1.04)}
+.xp-btn{
+  width:24px;height:22px;border-radius:99px;border:1px solid #6b88bd;
+  background:linear-gradient(180deg,#fff,#cddbf2);color:#12377d;
+  font-size:10px;display:grid;place-items:center;
+}
+.xp-btn:hover{filter:brightness(1.05)}
+#vol{width:56px;accent-color:#28b446;height:4px;margin-left:auto;cursor:pointer}
+.wmp-drop{
+  background:#091228;color:#9cc4ff;font:11px "Courier New",monospace;
+  padding:2px 8px;display:flex;justify-content:space-between;align-items:center;
+}
 
 /* Taskbar & Start Menu */
 #task{
-  position:fixed;left:0;right:0;bottom:0;height:30px;z-index:60;
-  display:flex;align-items:center;gap:4px;padding:2px 3px;
-  background:var(--face);border-top:2px solid var(--hi);
+  position:fixed;left:0;right:0;bottom:0;height:32px;z-index:60;
+  display:flex;align-items:center;gap:5px;padding:2px 4px;
+  background:linear-gradient(180deg,#3b88f5 0%,#2362d6 40%,#194bb8 100%);
+  border-top:1px solid #75b0ff;color:#fff;
 }
 .start{
-  height:24px;padding:0 10px 0 6px;display:flex;align-items:center;gap:5px;
-  font-weight:700;font-size:12px;background:var(--face);
-  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
+  height:26px;padding:0 14px 0 10px;display:flex;align-items:center;gap:5px;
+  font:italic 700 14px 'Pixelify Sans',Tahoma,sans-serif;color:#fff;
+  background:linear-gradient(180deg,#6fd35a 0%,#3a9f29 55%,#277c1b 100%);
+  border:1px solid #1e5f14;border-radius:0 12px 12px 0;
+  text-shadow:0 1px 1px rgba(0,0,0,.5);box-shadow:inset 0 1px rgba(255,255,255,.6);
 }
-.start.on{
-  border-top:2px solid var(--dark);border-left:2px solid var(--dark);
-  border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);
-}
-.tk-sep{width:2px;height:22px;border-left:1px solid var(--shadow);border-right:1px solid var(--hi);margin:0 2px}
 .tks{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
 .tk{
-  height:24px;min-width:110px;max-width:190px;padding:0 8px;
-  display:flex;align-items:center;gap:5px;font-size:11px;
-  background:var(--face);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
+  height:24px;min-width:105px;max-width:185px;padding:0 9px;border-radius:3px;
+  display:flex;align-items:center;gap:5px;font-size:11px;color:#fff;
+  background:linear-gradient(180deg,#4c8df5,#2b6ad9);border:1px solid #184ab0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .tk.active{
-  font-weight:700;background:#dcdcdc;
-  border-top:2px solid var(--dark);border-left:2px solid var(--dark);
-  border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);
+  background:linear-gradient(180deg,#1a48a8,#1e55c2);font-weight:700;
+  box-shadow:inset 1px 1px 3px rgba(0,0,0,.4);
 }
 .tray{
-  height:24px;padding:0 8px;display:flex;align-items:center;gap:6px;font-size:11px;
-  border-top:1px solid var(--shadow);border-left:1px solid var(--shadow);
-  border-right:1px solid var(--hi);border-bottom:1px solid var(--hi);
+  height:24px;padding:0 10px;display:flex;align-items:center;gap:7px;font-size:11px;
+  background:linear-gradient(180deg,#1b93eb,#1374c4);border-left:1px solid #0b4c8f;
   line-height:1.1;text-align:right;
 }
+
 #sm{
-  position:fixed;left:2px;bottom:30px;z-index:70;width:210px;display:none;
-  padding:2px;background:var(--face);
-  border-top:2px solid var(--hi);border-left:2px solid var(--hi);
-  border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);
-  box-shadow:3px -3px 10px rgba(0,0,0,.35);
+  position:fixed;left:2px;bottom:32px;z-index:70;width:230px;display:none;
+  background:#fff;border:2px solid #1752c7;border-radius:6px 6px 0 0;
+  box-shadow:4px -4px 18px rgba(0,0,0,.35);overflow:hidden;
 }
-#sm.on{display:flex}
-.sm-side{
-  width:24px;background:linear-gradient(180deg,var(--navy),var(--sky));
-  color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);
-  padding:8px 3px;font-weight:700;font-size:14px;letter-spacing:.05em;
+#sm.on{display:block;animation:paneIn .16s ease}
+.sm-head{
+  background:linear-gradient(180deg,#3d8bff,#1250c4);color:#fff;
+  padding:8px 12px;font:700 14px 'Pixelify Sans',sans-serif;display:flex;align-items:center;gap:8px;
 }
-.sm-list{flex:1;padding:2px}
+.sm-list{padding:4px}
 .sm-list button,.sm-list a{
-  display:flex;align-items:center;gap:7px;width:100%;text-align:left;
-  padding:5px 8px;background:none;border:0;color:#000;text-decoration:none;font-size:12px;
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  padding:6px 10px;background:none;border:0;color:#112;text-decoration:none;font-size:12px;border-radius:2px;
 }
-.sm-list button:hover,.sm-list a:hover{background:var(--navy);color:#fff}
-.sm-list hr{border:0;border-top:1px solid var(--shadow);border-bottom:1px solid var(--hi);margin:3px 2px}
+.sm-list button:hover,.sm-list a:hover{background:#2463d8;color:#fff}
+.sm-list hr{border:0;border-top:1px solid #dce3f0;margin:4px 6px}
+
+/* Immediate Y2K Welcome Modal */
+#welcome{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
+  background:rgba(10,32,82,.48);backdrop-filter:blur(3px);
+  transition:opacity .28s ease;
+}
+#welcome.gone{opacity:0;pointer-events:none}
+.wel-win{
+  width:min(490px,100%);background:var(--face);border:2px solid #0e46b8;
+  border-radius:8px 8px 4px 4px;padding:3px;box-shadow:0 20px 50px rgba(0,18,70,.45);
+  animation:popIn .32s cubic-bezier(.2,.9,.3,1.1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:none}}
+.wel-body{
+  background:#fff;padding:18px;border:1px solid #8ea6d1;
+  display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;
+}
+.wel-pic{
+  width:120px;height:132px;border:2px solid #2463d8;border-radius:4px;overflow:hidden;
+  box-shadow:0 4px 12px rgba(20,70,170,.2);
+}
+.wel-pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wel-body h2{font:700 22px/1.15 'Pixelify Sans',sans-serif;color:#1144aa;margin-bottom:4px}
+.wel-sub{font-weight:700;color:#4a5a75;font-size:12px;margin-bottom:8px}
+.wel-body p{font-size:12.5px;margin-bottom:12px}
 
 /* Lightbox */
 #lb{
-  position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;
-  place-items:center;z-index:90;padding:20px;
+  position:fixed;inset:0;background:rgba(6,14,38,.85);display:none;
+  place-items:center;z-index:95;padding:20px;
 }
 #lb.on{display:grid}
-.lb-win{max-width:min(92vw,760px);padding:3px}
-.lb-inner{background:#000;padding:6px;text-align:center}
-.lb-inner img{max-width:100%;max-height:76vh;display:block;margin:0 auto}
+.lb-win{max-width:min(92vw,760px);padding:3px;border:2px solid #1651c6;border-radius:6px 6px 2px 2px;background:var(--face)}
+.lb-inner{background:#060c1f;padding:8px;text-align:center}
+.lb-inner img{max-width:100%;max-height:74vh;display:block;margin:0 auto}
 #lbcap{color:#fff;font-size:12px;margin-top:6px}
 
 .spk{position:fixed;z-index:99;pointer-events:none;font-size:16px}
 
-@media(max-width:960px){
+@media(max-width:980px){
   .icons{display:none}
-  #w-port{left:10px;top:10px;width:calc(100vw - 20px);height:calc(100vh - 150px)}
-  #w-paint{left:20px;top:30px;right:auto;width:min(300px,calc(100vw - 40px))}
-  #w-wmp{left:10px;right:10px;top:auto;bottom:34px;width:auto}
-  .two,.gb{grid-template-columns:1fr}
-  .tk{min-width:60px}
+  #w-port{left:8px;top:8px;width:calc(100vw - 16px);height:calc(100vh - 220px)}
+  #w-paint{left:16px;top:24px;right:auto;width:min(308px,calc(100vw - 32px))}
+  #w-wmp{left:8px;right:8px;top:auto;bottom:36px;width:auto}
+  .wmp-screen{height:84px}
+  .two,.gb,.wel-body{grid-template-columns:1fr}
+  .wel-pic{margin:0 auto}
+  .tk{min-width:58px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<div id="bubbles" aria-hidden="true"></div>
 
 <div class="icons" id="icons">
   <button class="di" data-open="port" data-g="about"><span>💻</span>About Me</button>
@@ -417,24 +498,25 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
 </div>
 
 <!-- Portfolio Explorer Window -->
-<section class="win bevel-out active" id="w-port" style="z-index:10">
+<section class="win active" id="w-port" style="z-index:10">
   <div class="tb" data-drag="w-port">
-    <span class="ico">💻</span>
-    <span class="t">Tina’s Portfolio – Microsoft Internet Explorer</span>
+    <span>💻</span>
+    <span class="t">Tina’s Portfolio – Internet Explorer</span>
     <span class="tbtn">
       <button data-win="min:w-port" aria-label="Minimize">_</button>
       <button data-win="max:w-port" aria-label="Maximize">□</button>
-      <button data-win="min:w-port" aria-label="Close">✕</button>
+      <button class="x" data-win="min:w-port" aria-label="Close">✕</button>
     </span>
   </div>
   <div class="mb">
     <div class="m">
       <button>File</button>
       <div class="dd">
-        <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">Open GitHub…</a>
+        <a href="https://github.com/apctinahetil" target="_blank" rel="noopener">Open My GitHub…</a>
         <button data-open-now="paint">Open MS Paint</button>
         <button data-open-now="wmp">Open Media Player</button>
         <hr>
+        <button id="reopen-wel">Show Welcome Screen</button>
         <button data-win="min:w-port">Minimize</button>
       </div>
     </div>
@@ -455,21 +537,21 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
     <div class="addr-box" id="addr">C:\Users\Tina\Portfolio\about.htm</div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Portfolio sections"></nav>
-  <article class="pane bevel-in" id="pane" tabindex="-1" aria-live="polite"></article>
+  <article class="pane" id="pane" tabindex="-1" aria-live="polite"></article>
   <div class="status-bar">
     <span class="status-cell" id="p-status">Done</span>
-    <span class="status-cell" style="flex:0 0 130px">My Computer</span>
+    <span class="status-cell" style="flex:0 0 120px">Y2K Desktop</span>
   </div>
 </section>
 
-<!-- MS Paint Window (Top-Right, matching screenshot) -->
+<!-- MS Paint Window (Top-Right) -->
 <section class="win bevel-out" id="w-paint" style="z-index:11">
   <div class="tb" data-drag="w-paint">
-    <span class="ico">🎨</span>
+    <span>🎨</span>
     <span class="t">untitled - Paint</span>
     <span class="tbtn">
       <button data-win="min:w-paint" aria-label="Minimize Paint">_</button>
-      <button data-win="min:w-paint" aria-label="Close Paint">✕</button>
+      <button class="x" data-win="min:w-paint" aria-label="Close Paint">✕</button>
     </span>
   </div>
   <div class="mb">
@@ -481,12 +563,6 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
       </div>
     </div>
     <div class="m">
-      <button>Edit</button>
-      <div class="dd">
-        <button id="p-undo">Clear Canvas</button>
-      </div>
-    </div>
-    <div class="m">
       <button>Help</button>
       <div class="dd">
         <button id="p-help">About Paint</button>
@@ -495,93 +571,87 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
   </div>
   <div class="paint-body">
     <div class="paint-tools bevel-in" id="ptools">
-      <button class="pt on" data-tool="pen" title="Pencil" aria-label="Pencil">✏️</button>
-      <button class="pt" data-tool="brush" title="Brush" aria-label="Brush">🖌️</button>
-      <button class="pt" data-tool="eraser" title="Eraser" aria-label="Eraser">🧽</button>
-      <button class="pt" data-tool="line" title="Line" aria-label="Line">╱</button>
-      <button class="pt" data-tool="rect" title="Rectangle" aria-label="Rectangle">▭</button>
-      <button class="pt" data-tool="clear" title="Clear" aria-label="Clear canvas">🗑️</button>
+      <button class="pt on" data-tool="pen" title="Pencil">✏️</button>
+      <button class="pt" data-tool="brush" title="Brush">🖌️</button>
+      <button class="pt" data-tool="eraser" title="Eraser">🧽</button>
+      <button class="pt" data-tool="line" title="Line">╱</button>
+      <button class="pt" data-tool="rect" title="Rectangle">▭</button>
+      <button class="pt" data-tool="clear" title="Clear">🗑️</button>
     </div>
     <div class="paint-stage bevel-in">
-      <canvas id="pcv" width="224" height="196" aria-label="Drawing canvas"></canvas>
+      <canvas id="pcv" width="232" height="176" aria-label="Drawing canvas"></canvas>
     </div>
   </div>
   <div class="paint-pal">
-    <div class="cur-col" title="Active color"><span class="cur-fg" id="cfg"></span><span class="cur-bg"></span></div>
+    <div class="cur-col"><span class="cur-fg" id="cfg"></span><span class="cur-bg"></span></div>
     <div class="swatches" id="swatches"></div>
   </div>
   <div class="status-bar">
-    <span class="status-cell" id="paint-st">For help, click Help Topics on the Help Menu.</span>
+    <span class="status-cell" id="paint-st">Doodle something cute!</span>
   </div>
 </section>
 
-<!-- Windows Media Player 6.4 Mini Window (Bottom-Right, matching screenshot) -->
-<section class="win bevel-out" id="w-wmp" style="z-index:12">
+<!-- Y2K Blue Glossy Windows Media Player (Bottom-Right) -->
+<section class="win" id="w-wmp" style="z-index:12">
   <div class="tb" data-drag="w-wmp">
-    <span class="ico">🎵</span>
-    <span class="t" id="wmp-title">Adrianne Lenker - anything</span>
+    <span>🎵</span>
+    <span class="t" id="wmp-title">Windows Media Player</span>
     <span class="tbtn">
       <button data-win="min:w-wmp" aria-label="Minimize Media Player">_</button>
-      <button data-win="min:w-wmp" aria-label="Close Media Player">✕</button>
+      <button class="x" data-win="min:w-wmp" aria-label="Close Media Player">✕</button>
     </span>
   </div>
   <div class="mb">
     <div class="m">
       <button>File</button>
       <div class="dd">
-        <button id="m-open">Open Audio File…</button>
-        <button data-win="min:w-wmp">Close</button>
+        <button id="m-open">Open Audio File (.mp3)…</button>
+        <button data-win="min:w-wmp">Minimize</button>
       </div>
     </div>
     <div class="m">
       <button>View</button>
       <div class="dd">
-        <button id="m-vid">Toggle Video Screen</button>
+        <button id="m-mode">Switch Screen: Slideshow / Visualizer</button>
       </div>
     </div>
     <div class="m">
       <button>Play</button>
       <div class="dd" id="m-tracks"></div>
     </div>
-    <div class="m">
-      <button>Navigate</button>
-      <div class="dd">
-        <a id="m-ytlink" href="https://www.youtube.com/watch?v=QuNFG3Zt4-Q" target="_blank" rel="noopener">Open track on YouTube ↗</a>
-      </div>
+  </div>
+
+  <div class="wmp-screen" id="wmp-dropzone" title="Drag & drop MP3 files here">
+    <img id="wmp-slide" src="https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/pic1.png" alt="Slideshow preview" style="object-position:top">
+    <canvas id="viz" style="display:none"></canvas>
+    <div class="wmp-overlay">
+      <b id="wmp-now">Press ▶ to play</b>
+      <span id="wmp-time">00:00 / 00:00</span>
     </div>
   </div>
 
-  <div class="wmp-vid-wrap" id="vid-wrap">
-    <div id="yt-host"></div>
-  </div>
-
-  <div class="wmp-seek-row">
+  <div class="wmp-seek-wrap">
     <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
   </div>
 
-  <div class="wmp-ctl">
-    <button class="wb-ctl" id="play-btn" title="Play" aria-label="Play">▶</button>
-    <button class="wb-ctl" id="pause-btn" title="Pause" aria-label="Pause">❚❚</button>
-    <button class="wb-ctl" id="stop-btn" title="Stop" aria-label="Stop">■</button>
-    <span class="wmp-sep"></span>
-    <button class="wb-ctl" id="prev-btn" title="Previous track" aria-label="Previous">⏮</button>
-    <button class="wb-ctl" id="next-btn" title="Next track" aria-label="Next">⏭</button>
-    <span class="wmp-sep"></span>
-    <button class="wb-ctl" id="mute-btn" title="Mute" aria-label="Mute">🔊</button>
-    <input id="vol" type="range" min="0" max="100" value="75" aria-label="Volume">
+  <div class="wmp-deck">
+    <button class="xp-play" id="pp" title="Play / Pause" aria-label="Play">▶</button>
+    <button class="xp-btn" id="stop-btn" title="Stop" aria-label="Stop">■</button>
+    <button class="xp-btn" id="prev-btn" title="Previous track" aria-label="Previous">⏮</button>
+    <button class="xp-btn" id="next-btn" title="Next track" aria-label="Next">⏭</button>
+    <button class="xp-btn" id="mute-btn" title="Mute" aria-label="Mute">🔊</button>
+    <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume">
   </div>
 
-  <div class="wmp-lcd">
-    <span>♪</span>
-    <span class="lcd-txt" id="lcd-state">Ready · Adrianne Lenker</span>
-    <a id="lcd-yt" href="https://www.youtube.com/watch?v=QuNFG3Zt4-Q" target="_blank" rel="noopener" title="Open on YouTube" style="display:none">↗</a>
-    <span class="lcd-tm" id="lcd-time">00:00 / 00:00</span>
+  <div class="wmp-drop">
+    <span id="wmp-hint">Drop MP3 here or File → Open</span>
+    <button id="wmp-add-mini" style="background:none;border:0;color:#fff;font:11px Tahoma,sans-serif;text-decoration:underline">+ MP3</button>
   </div>
 </section>
 
 <!-- Start Menu & Taskbar -->
 <div id="sm">
-  <div class="sm-side">Windows 98</div>
+  <div class="sm-head"><span>💿</span>Tina’s Desktop</div>
   <div class="sm-list">
     <div id="sm-nav"></div>
     <hr>
@@ -593,15 +663,39 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
 
 <div id="task">
   <button class="start" id="start"><span>🪟</span>Start</button>
-  <span class="tk-sep"></span>
   <div class="tks">
     <button class="tk active" data-task="w-port">💻 Tina’s Portfolio</button>
     <button class="tk" data-task="w-paint">🎨 untitled - Paint</button>
     <button class="tk" data-task="w-wmp">🎵 Media Player</button>
   </div>
   <div class="tray">
-    <span title="Volume">🔊</span>
+    <span>🔊</span>
     <span id="clock"></span>
+  </div>
+</div>
+
+<!-- Immediate Welcome Screen -->
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wel-title">
+  <div class="wel-win">
+    <div class="tb" style="background:linear-gradient(180deg,#5299ff,#1450c4);color:#fff;cursor:default">
+      <span>💿</span>
+      <span class="t">Welcome to Tina’s Desktop</span>
+      <span class="tbtn"><button class="x" id="wel-close" aria-label="Close welcome">✕</button></span>
+    </div>
+    <div class="wel-body">
+      <div class="wel-pic">
+        <img src="https://apctinahetil.github.io/webprog-CS251_IT253-html-lessons/image/pic1.png" alt="Portrait of Tina">
+      </div>
+      <div>
+        <h2 id="wel-title">Hi! I’m Tina ✨</h2>
+        <div class="wel-sub">Martina Mae Trisha N. Hetil · CS Student & Artist</div>
+        <p>Welcome to my Y2K desktop! Browse my projects, flip through the photo carousel, doodle in MS Paint, play Cat Runner, or drop your favorite MP3s into the Media Player.</p>
+        <div class="btns" style="margin:0">
+          <button class="btn-y2k" id="wel-play">▶ Enter & Play Music</button>
+          <button class="btn-y2k sec" id="wel-enter">Enter Desktop</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -609,11 +703,11 @@ canvas.g{width:100%;max-width:600px;display:block;border:2px solid var(--shadow)
 <input type="file" id="file" accept="audio/*" multiple hidden>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="win bevel-out lb-win">
-    <div class="tb" style="background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;cursor:default">
-      <span class="ico">🖼️</span>
-      <span class="t">Preview</span>
-      <span class="tbtn"><button id="lbx" aria-label="Close preview">✕</button></span>
+  <div class="lb-win">
+    <div class="tb" style="background:linear-gradient(180deg,#5299ff,#1450c4);color:#fff;cursor:default">
+      <span>🖼️</span>
+      <span class="t">Photo Preview</span>
+      <span class="tbtn"><button class="x" id="lbx" aria-label="Close preview">✕</button></span>
     </div>
     <div class="lb-inner">
       <img alt="">
@@ -632,7 +726,27 @@ document.addEventListener("error", e => {
   if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
 }, true);
 
-/* ---------- Portfolio Sections ---------- */
+/* Soft Y2K Sky Bubbles */
+(function mkBubbles() {
+  const host = $("#bubbles");
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement("div");
+    const sz = 36 + Math.random() * 84;
+    b.className = "bub";
+    b.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*94}%;animation-duration:${20+Math.random()*22}s;animation-delay:-${Math.random()*30}s`;
+    host.append(b);
+  }
+})();
+
+/* ---------- Photo Gallery + Carousel Data ---------- */
+const PHOTOS = [
+  {f:"pic1.png", t:"portrait.jpg", alt:"Portrait of Tina with long dark curly hair in a black blazer", r:"15/16", p:"top"},
+  {f:"pic5.png", t:"beach.png", alt:"Person sitting on a sandy beach looking out at the sea", r:"1/1", p:"center"},
+  {f:"pic2.png", t:"my-cats.png", alt:"My multi-cat household: " + cats.join(", "), r:"16/9", p:"center"},
+  {f:"pic4", t:"leaves.jpg", alt:"Person in a black shirt standing by green leaves", r:"3/4", p:"top"},
+  {f:"pic3.png", t:"cutout.png", alt:"Cut-out portrait of Tina", r:"15/16", p:"top"}
+];
+
 const fr = (f, title, alt, ratio, pos) => `
   <figure class="wf">
     <div class="wt"><span>${title}</span><span>✕</span></div>
@@ -656,6 +770,51 @@ const PROJ = [
   }
 ];
 
+function buildCarouselHTML() {
+  return `
+    <div class="car-box" id="car">
+      <div class="car-view">
+        <div class="car-track" id="car-track">
+          ${PHOTOS.map(ph => `
+            <div class="car-slide">
+              <button data-lb="${B+ph.f}" data-alt="${ph.alt}" aria-label="Zoom ${ph.alt}">
+                <img src="${B+ph.f}" alt="${ph.alt}" style="object-position:${ph.p}">
+              </button>
+              <div class="car-cap"><span>${ph.t}</span><span>Click photo to zoom</span></div>
+            </div>`).join("")}
+        </div>
+      </div>
+      <div class="car-bar">
+        <div class="car-nav">
+          <button class="car-btn" id="car-prev" aria-label="Previous photo">◀</button>
+          <button class="car-btn" id="car-next" aria-label="Next photo">▶</button>
+        </div>
+        <div class="car-dots" id="car-dots">
+          ${PHOTOS.map((_, i) => `<button class="car-dot${i===0?" on":""}" data-ci="${i}" aria-label="Slide ${i+1}"></button>`).join("")}
+        </div>
+        <span style="font-size:11px;color:#2b477d" id="car-count">1 / ${PHOTOS.length}</span>
+      </div>
+    </div>`;
+}
+
+function wireCarousel() {
+  let ci = 0;
+  const track = $("#car-track");
+  if (!track) return;
+  const upd = n => {
+    ci = (n + PHOTOS.length) % PHOTOS.length;
+    track.style.transform = `translateX(-${ci * 100}%)`;
+    $("#car-dots").querySelectorAll(".car-dot").forEach((d, i) => d.classList.toggle("on", i === ci));
+    $("#car-count").textContent = `${ci + 1} / ${PHOTOS.length}`;
+  };
+  $("#car-prev").onclick = () => upd(ci - 1);
+  $("#car-next").onclick = () => upd(ci + 1);
+  $("#car-dots").onclick = e => {
+    const d = e.target.closest("[data-ci]");
+    if (d) upd(+d.dataset.ci);
+  };
+}
+
 const T = [
   {
     id:"about", t:"About Me", i:"💻",
@@ -667,9 +826,9 @@ const T = [
           <p class="role">Computer Science student · artist · cat caretaker</p>
           <p class="t">Hi! I’m Tina, a Computer Science student based in the Philippines. I love combining logic and creativity, whether I’m solving problems in code or bringing ideas to life through drawing and design. I’m also a proud cat caretaker.</p>
           <div class="btns">
-            <button class="btn98" id="go-play-music">▶ Play Adrianne Lenker</button>
-            <button class="btn98" data-g="cats">🐈 Meet my cats</button>
-            <a class="btn98" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
+            <button class="btn-y2k" id="go-play-music">▶ Play Music</button>
+            <button class="btn-y2k sec" data-g="gallery">🖼️ Photo Carousel</button>
+            <a class="btn-y2k sec" href="https://github.com/apctinahetil" target="_blank" rel="noopener">🌐 My GitHub</a>
           </div>
           <div class="cards">
             <div class="box"><b>2nd year</b>BS Computer Science</div>
@@ -679,7 +838,7 @@ const T = [
         </div>
         ${fr("pic1.png","tina.jpg","Portrait of Tina with long dark curly hair in a black blazer","15/16","top")}
       </div>`,
-    o() { $("#go-play-music").onclick = () => { focusWin("w-wmp"); playTrack(Math.max(0, cur)); }; }
+    o() { $("#go-play-music").onclick = () => { focusWin("w-wmp"); if (!playing) toggle(); }; }
   },
   {
     id:"education", t:"Education", i:"🎓",
@@ -712,8 +871,8 @@ const T = [
         <span class="chip">Web programming</span>
       </div>
       <div class="btns">
-        <button class="btn98" id="go-paint">🎨 Doodle in Paint</button>
-        <button class="btn98" data-g="play">🎮 Take a game break</button>
+        <button class="btn-y2k" id="go-paint">🎨 Doodle in Paint</button>
+        <button class="btn-y2k sec" data-g="play">🎮 Take a game break</button>
       </div>`,
     o() { $("#go-paint").onclick = () => focusWin("w-paint"); }
   },
@@ -769,14 +928,12 @@ const T = [
   {
     id:"gallery", t:"Photos", i:"🖼️",
     h:() => `
-      <h2>Picture gallery</h2>
+      <h2>Picture gallery & carousel</h2>
+      ${buildCarouselHTML()}
       <div class="collage">
-        ${fr("pic1.png","portrait.jpg","Portrait of Tina","15/16","top")}
-        ${fr("pic5.png","beach.png","Person on a sandy beach by the sea","1/1")}
-        ${fr("pic2.png","my-cats.png","My multi-cat household","16/9")}
-        ${fr("pic4","leaves.jpg","Person in a black shirt by green leaves","3/4","top")}
-        ${fr("pic3.png","cutout.png","Cut-out portrait of Tina","15/16","top")}
-      </div>`
+        ${PHOTOS.map(ph => fr(ph.f, ph.t, ph.alt, ph.r, ph.p)).join("")}
+      </div>`,
+    o: wireCarousel
   },
   {
     id:"guestbook", t:"Guestbook", i:"📒",
@@ -786,7 +943,7 @@ const T = [
         <form id="gf">
           <label>Your name<input id="gn" maxlength="30" required></label>
           <label>Leave a note<textarea id="gm" maxlength="140" rows="4" required></textarea></label>
-          <button class="btn98" type="submit">✍ Sign guestbook</button>
+          <button class="btn-y2k" type="submit">✍ Sign guestbook</button>
           <p class="t" style="font-size:11px;margin-top:6px;color:#555">Saved locally in your browser.</p>
         </form>
         <div class="notes" id="nt"></div>
@@ -815,7 +972,7 @@ const T = [
     h:() => `
       <h2>Goals in life / dream</h2>
       <p class="goal">Financial and mental stability, and happiness.</p>
-      <p class="t" style="margin-top:12px">Try doodling in MS Paint or listening to Adrianne Lenker in the Media Player while browsing.</p>`
+      <p class="t" style="margin-top:12px">Try doodling in MS Paint, flipping through the Photo Carousel, or dropping your own MP3s into the Media Player!</p>`
   },
   {
     id:"play", t:"Cat Runner", i:"🎮",
@@ -853,9 +1010,10 @@ function route() {
   if (k < 0) k = 0;
   gstop(); gstop = () => {}; idx = k;
   document.querySelectorAll("#tabs .tab").forEach((b, j) => b.classList.toggle("on", j === k));
-  $("#pane").innerHTML = T[k].h();
+  const p = $("#pane");
+  p.innerHTML = `<div class="pane-anim">${T[k].h()}</div>`;
   T[k].o && T[k].o();
-  $("#pane").scrollTop = 0;
+  p.scrollTop = 0;
   $("#addr").textContent = `C:\\Users\\Tina\\Portfolio\\${T[k].id}.htm`;
   $("#p-status").textContent = "Viewing " + T[k].t;
 }
@@ -898,7 +1056,7 @@ document.querySelectorAll("[data-drag]").forEach(bar => {
   let sx, sy, ox, oy, on = false;
   w._x = w._y = 0;
   bar.addEventListener("pointerdown", e => {
-    if (innerWidth <= 960 || w.classList.contains("max") || e.target.closest("button")) return;
+    if (innerWidth <= 980 || w.classList.contains("max") || e.target.closest("button")) return;
     on = true; sx = e.clientX; sy = e.clientY; ox = w._x; oy = w._y;
     bar.setPointerCapture(e.pointerId);
   });
@@ -925,6 +1083,13 @@ document.querySelectorAll("[data-drag]").forEach(bar => {
   function clearCanvas() {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, cv.width, cv.height);
+    // Cute starter heart + cat doodle
+    ctx.strokeStyle = "#3b7ef2"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(116, 88, 34, 0, 6.28); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(90, 64); ctx.lineTo(84, 38); ctx.lineTo(106, 55); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(142, 64); ctx.lineTo(148, 38); ctx.lineTo(126, 55); ctx.stroke();
+    ctx.fillStyle = "#1144aa"; ctx.fillRect(102, 80, 5, 6); ctx.fillRect(125, 80, 5, 6);
+    ctx.fillStyle = "#ff6fa5"; ctx.fillRect(113, 91, 6, 4);
   }
   clearCanvas();
 
@@ -938,7 +1103,10 @@ document.querySelectorAll("[data-drag]").forEach(bar => {
   $("#ptools").onclick = e => {
     const b = e.target.closest(".pt");
     if (!b) return;
-    if (b.dataset.tool === "clear") { clearCanvas(); $("#paint-st").textContent = "Canvas cleared."; return; }
+    if (b.dataset.tool === "clear") {
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      $("#paint-st").textContent = "Canvas cleared."; return;
+    }
     tool = b.dataset.tool;
     $("#ptools").querySelectorAll(".pt").forEach(x => x.classList.toggle("on", x === b));
     $("#paint-st").textContent = "Tool: " + b.title;
@@ -980,7 +1148,7 @@ document.querySelectorAll("[data-drag]").forEach(bar => {
   });
 
   cv.addEventListener("pointerup", () => { down = false; snap = null; });
-  $("#p-new").onclick = $("#p-undo").onclick = clearCanvas;
+  $("#p-new").onclick = () => { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height); };
   $("#p-help").onclick = () => $("#paint-st").textContent = "Pick a tool & color, then draw!";
   $("#p-save").onclick = () => {
     const a = document.createElement("a");
@@ -991,169 +1159,257 @@ document.querySelectorAll("[data-drag]").forEach(bar => {
   };
 })();
 
-/* ---------- Windows Media Player 6.4 (Adrianne Lenker + Local Audio) ---------- */
-const TRACKS = [
-  {title:"anything", artist:"Adrianne Lenker", yt:"QuNFG3Zt4-Q", url:"https://www.youtube.com/watch?v=QuNFG3Zt4-Q"},
-  {title:"Sadness As A Gift", artist:"Adrianne Lenker", yt:"PzS2zeI5rq4", url:"https://www.youtube.com/watch?v=PzS2zeI5rq4"},
-  {title:"not a lot, just forever", artist:"Adrianne Lenker", yt:"_kM3-mwcrP0", url:"https://www.youtube.com/watch?v=_kM3-mwcrP0"}
+/* ---------- Ad-Free Y2K Windows Media Player (Repo MP3s / Drag-Drop / Built-in Acoustic) ---------- */
+/* TO ADD REAL ADRIANNE LENKER SONGS WITH ZERO ADS:
+   Upload your .mp3 files into a /music folder in your GitHub repo and add lines like:
+   {t:"anything", a:"Adrianne Lenker", src:"music/anything.mp3"},
+   {t:"Sadness As A Gift", a:"Adrianne Lenker", src:"music/sadness-as-a-gift.mp3"},
+*/
+const TR = [
+  {t:"Warm Cabin (Acoustic)", a:"Built-in · ad-free", bpm:74, root:60, seed:11, bars:32, sc:[0,2,4,7,9], prog:[[0,4,7,11],[5,9,12,16],[4,7,11,14],[2,5,9,12]]},
+  {t:"Rainy Window (Folk)", a:"Built-in · ad-free", bpm:68, root:57, seed:22, bars:32, sc:[0,3,5,7,10], prog:[[0,3,7,10],[5,8,12,15],[-4,0,3,7],[7,10,14,17]]},
+  {t:"Soft Porch (Lo-Fi)", a:"Built-in · ad-free", bpm:64, root:53, seed:33, bars:28, sc:[0,2,4,7,9], prog:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[2,5,9,12]]}
 ];
 
-let cur = 0, ytPlayer = null, ytReady = false, pendingPlay = false, seeking = false, muted = false;
+let ctx, master, an, bus, cur = -1, playing = false, t0 = 0, step = 0, nxt = 0, timer;
+let vol = .7, muted = false, seeking = false, screenMode = "slide", slideIdx = 0;
 const A = $("#A");
+const sd = t => 60 / t.bpm / 2;
+const len = t => t.src ? (A.duration || t.dur || 0) : t.bars * 240 / t.bpm;
+const mtof = m => 440 * 2 ** ((m - 69) / 12);
+const fmtT = s => isFinite(s) && s > 0 ? String(Math.floor(s / 60)).padStart(2,"0") + ":" + String(Math.floor(s % 60)).padStart(2,"0") : "00:00";
 
-function fmtT(s) {
-  if (!isFinite(s) || s < 0) return "00:00";
-  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-  return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+function initAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain();
+  master.gain.value = muted ? 0 : vol;
+  an = ctx.createAnalyser();
+  an.fftSize = 128;
+  master.connect(an);
+  an.connect(ctx.destination);
+  ctx.createMediaElementSource(A).connect(master);
 }
 
-function renderTrackMenu() {
-  $("#m-tracks").innerHTML = TRACKS.map((tr, i) =>
-    `<button data-tr="${i}">${i === cur ? "▶ " : ""}${esc(tr.artist)} – ${esc(tr.title)}</button>`
+function newBus() {
+  if (bus) { const o = bus; o.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => o.disconnect(), 400); }
+  bus = ctx.createGain();
+  bus.connect(master);
+}
+
+const rnd = n => { const x = Math.sin(n * 127.1 + TR[cur].seed * 311.7) * 43758.5453; return x - Math.floor(x); };
+
+function pluck(t, f, dur, v) {
+  const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
+  o.type = "triangle"; o.frequency.value = f;
+  fl.type = "lowpass"; fl.frequency.setValueAtTime(2200, t); fl.frequency.exponentialRampToValueAtTime(520, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(fl); fl.connect(g); g.connect(bus);
+  o.start(t); o.stop(t + dur + .04);
+}
+
+function sched(tr, s, t) {
+  const d = sd(tr), bar = Math.floor(s / 8), b = s % 8, ch = tr.prog[bar % tr.prog.length], r = tr.root;
+  // Warm fingerpicked guitar pattern
+  const arp = [0, 2, 1, 3, 2, 1, 3, 2];
+  const note = ch[arp[b] % ch.length];
+  pluck(t, mtof(r - 12 + note), d * 3.4, b === 0 ? .14 : .085);
+  if (b === 0) pluck(t, mtof(r - 24 + ch[0]), d * 4.5, .15);
+  if (bar >= 1 && rnd(s) < (b % 2 ? .28 : .52)) {
+    const mel = tr.sc[Math.floor(rnd(s + .5) * tr.sc.length)] + (rnd(s + .9) > .7 ? 12 : 0);
+    pluck(t, mtof(r + 12 + mel), d * 2.4, .065);
+  }
+}
+
+function tick() {
+  const tr = TR[cur];
+  if (!tr || tr.src) return;
+  const d = sd(tr), total = tr.bars * 8;
+  while (nxt < ctx.currentTime + .3 && step < total) {
+    sched(tr, step, nxt + (step % 2 ? d * .12 : 0));
+    step++; nxt += d;
+  }
+}
+
+const pos = () => cur < 0 ? 0 : TR[cur].src ? A.currentTime : Math.max(0, ctx.currentTime - t0);
+
+function stopEng() {
+  A.pause();
+  clearInterval(timer);
+  if (bus) { const o = bus; o.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => o.disconnect(), 400); bus = null; }
+}
+
+function renderWMPMenu() {
+  $("#m-tracks").innerHTML = TR.map((t, i) =>
+    `<button data-ti="${i}">${i === cur ? "▶ " : ""}${esc(t.t)} (${esc(t.a)})</button>`
   ).join("");
 }
 
-function updateTrackMeta() {
-  const tr = TRACKS[cur];
-  $("#wmp-title").textContent = `${tr.artist} - ${tr.title}`;
-  $("#m-ytlink").href = tr.url || "#";
-  $("#lcd-yt").href = tr.url || "#";
-  $("#lcd-yt").style.display = tr.yt ? "inline" : "none";
-  renderTrackMenu();
-}
-
-function playTrack(i) {
-  cur = (i + TRACKS.length) % TRACKS.length;
-  const tr = TRACKS[cur];
-  updateTrackMeta();
+function loadTrack(i, p = 0, autoplay = true) {
+  initAudio();
+  ctx.resume();
+  stopEng();
+  cur = (i + TR.length) % TR.length;
+  const tr = TR[cur];
   if (tr.src) {
-    if (ytPlayer && ytReady) ytPlayer.stopVideo();
     A.src = tr.src;
-    A.volume = muted ? 0 : $("#vol").value / 100;
-    A.play().then(() => {
-      $("#lcd-state").textContent = `Playing  ${tr.artist} - ${tr.title}`;
-    }).catch(() => {
-      $("#lcd-state").textContent = "Click ▶ to play";
-    });
-    return;
-  }
-  A.pause();
-  if (ytPlayer && ytReady) {
-    ytPlayer.loadVideoById(tr.yt);
-    ytPlayer.setVolume(muted ? 0 : +$("#vol").value);
-    $("#lcd-state").textContent = `Loading  ${tr.artist} - ${tr.title}`;
+    A.onloadedmetadata = () => {
+      if (cur !== i) return;
+      A.currentTime = p;
+      if (autoplay) A.play().catch(() => $("#wmp-now").textContent = "Click ▶ to play");
+    };
+    if (autoplay) A.play().catch(() => {});
   } else {
-    pendingPlay = true;
-    $("#lcd-state").textContent = `Connecting… ${tr.title}`;
+    newBus();
+    const d = sd(tr);
+    step = Math.round(p / d);
+    nxt = ctx.currentTime + .06;
+    t0 = nxt - step * d;
+    timer = setInterval(tick, 40);
+    tick();
+    if (!autoplay) ctx.suspend();
+  }
+  setPlay(autoplay);
+  $("#wmp-now").textContent = `♪ ${tr.t}`;
+  $("#wmp-title").textContent = `${tr.t} – Windows Media Player`;
+  renderWMPMenu();
+}
+
+function setPlay(p) {
+  playing = p;
+  $("#pp").textContent = p ? "❚❚" : "▶";
+  $("#pp").setAttribute("aria-label", p ? "Pause" : "Play");
+}
+
+function toggle() {
+  if (cur < 0) return loadTrack(0);
+  initAudio();
+  const tr = TR[cur];
+  if (playing) {
+    tr.src ? A.pause() : ctx.suspend();
+    setPlay(false);
+  } else {
+    ctx.resume();
+    if (tr.src) A.play();
+    setPlay(true);
   }
 }
 
-window.onYouTubeIframeAPIReady = function () {
-  ytPlayer = new YT.Player("yt-host", {
-    height:"152", width:"290",
-    videoId: TRACKS[0].yt,
-    playerVars:{playsinline:1, rel:0, modestbranding:1},
-    events:{
-      onReady() {
-        ytReady = true;
-        ytPlayer.setVolume(+$("#vol").value);
-        if (pendingPlay) { pendingPlay = false; playTrack(cur); }
-      },
-      onStateChange(e) {
-        const tr = TRACKS[cur];
-        if (!tr || tr.src) return;
-        if (e.data === YT.PlayerState.PLAYING) $("#lcd-state").textContent = `Playing  ${tr.artist} - ${tr.title}`;
-        else if (e.data === YT.PlayerState.PAUSED) $("#lcd-state").textContent = `Paused  ${tr.title}`;
-        else if (e.data === YT.PlayerState.ENDED) playTrack(cur + 1);
-      },
-      onError() {
-        $("#lcd-state").textContent = "Embed blocked here — click ↗ or open MP3";
-      }
-    }
-  });
-};
-
-(function loadYT() {
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(s);
-})();
-
-$("#m-tracks").onclick = e => {
-  const b = e.target.closest("[data-tr]");
-  if (b) { playTrack(+b.dataset.tr); document.activeElement.blur(); }
-};
-$("#play-btn").onclick = () => {
-  const tr = TRACKS[cur];
-  if (tr.src) { A.src ? A.play() : playTrack(cur); }
-  else if (ytPlayer && ytReady) {
-    const st = ytPlayer.getPlayerState();
-    st === YT.PlayerState.PAUSED ? ytPlayer.playVideo() : playTrack(cur);
-  } else playTrack(cur);
-};
-$("#pause-btn").onclick = () => {
-  const tr = TRACKS[cur];
-  if (tr.src) A.pause();
-  else if (ytPlayer && ytReady) ytPlayer.pauseVideo();
-  $("#lcd-state").textContent = `Paused  ${tr.title}`;
-};
+$("#pp").onclick = toggle;
 $("#stop-btn").onclick = () => {
-  const tr = TRACKS[cur];
-  if (tr.src) { A.pause(); A.currentTime = 0; }
-  else if (ytPlayer && ytReady) ytPlayer.stopVideo();
+  stopEng(); setPlay(false);
+  if (cur >= 0 && TR[cur].src) A.currentTime = 0;
   $("#seek").value = 0;
-  $("#lcd-time").textContent = "00:00 / 00:00";
-  $("#lcd-state").textContent = `Stopped  ${tr.title}`;
+  $("#wmp-now").textContent = cur >= 0 ? `Stopped · ${TR[cur].t}` : "Stopped";
 };
-$("#prev-btn").onclick = () => playTrack(cur - 1);
-$("#next-btn").onclick = () => playTrack(cur + 1);
+$("#prev-btn").onclick = () => loadTrack(cur < 0 ? 0 : cur - 1);
+$("#next-btn").onclick = () => loadTrack(cur < 0 ? 0 : cur + 1);
 $("#mute-btn").onclick = () => {
   muted = !muted;
   $("#mute-btn").textContent = muted ? "🔇" : "🔊";
-  A.volume = muted ? 0 : $("#vol").value / 100;
-  if (ytPlayer && ytReady) muted ? ytPlayer.mute() : ytPlayer.unMute();
+  if (master) master.gain.value = muted ? 0 : vol;
 };
 $("#vol").oninput = e => {
-  const v = +e.target.value;
-  muted = v === 0;
+  vol = e.target.value / 100;
+  muted = vol === 0;
   $("#mute-btn").textContent = muted ? "🔇" : "🔊";
-  A.volume = v / 100;
-  if (ytPlayer && ytReady) { ytPlayer.unMute(); ytPlayer.setVolume(v); }
+  if (master) master.gain.value = vol;
 };
 $("#seek").oninput = () => { seeking = true; };
 $("#seek").onchange = () => {
   seeking = false;
-  const tr = TRACKS[cur], ratio = $("#seek").value / 1000;
-  if (tr.src && A.duration) A.currentTime = ratio * A.duration;
-  else if (ytPlayer && ytReady && ytPlayer.getDuration()) ytPlayer.seekTo(ratio * ytPlayer.getDuration(), true);
+  if (cur < 0) return;
+  const tr = TR[cur], p = $("#seek").value / 1000 * len(tr);
+  if (tr.src) A.currentTime = p;
+  else loadTrack(cur, p, playing);
 };
-$("#m-vid").onclick = () => { $("#vid-wrap").classList.toggle("open"); document.activeElement.blur(); };
-$("#m-open").onclick = () => { $("#file").click(); document.activeElement.blur(); };
-$("#file").onchange = e => {
-  const files = [...e.target.files];
+$("#m-tracks").onclick = e => {
+  const b = e.target.closest("[data-ti]");
+  if (b) { loadTrack(+b.dataset.ti); document.activeElement.blur(); }
+};
+$("#m-mode").onclick = () => {
+  screenMode = screenMode === "slide" ? "viz" : "slide";
+  $("#wmp-slide").style.display = screenMode === "slide" ? "block" : "none";
+  $("#viz").style.display = screenMode === "viz" ? "block" : "none";
+  document.activeElement.blur();
+};
+
+function addAudioFiles(fileList) {
+  const files = [...fileList].filter(f => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|flac)$/i.test(f.name));
   if (!files.length) return;
-  const firstNew = TRACKS.length;
+  const first = TR.length;
   files.forEach(f => {
-    TRACKS.push({title:f.name.replace(/\.[^.]+$/,""), artist:"Local file", src:URL.createObjectURL(f)});
+    const tr = {t:f.name.replace(/\.[^.]+$/,""), a:"Your MP3", src:URL.createObjectURL(f)};
+    TR.push(tr);
+    const a = new Audio(tr.src);
+    a.onloadedmetadata = () => { tr.dur = a.duration; };
   });
-  e.target.value = "";
-  playTrack(firstNew);
-};
-A.onended = () => playTrack(cur + 1);
+  loadTrack(first);
+  $("#wmp-hint").textContent = `Loaded ${files.length} audio file(s)`;
+}
+$("#m-open").onclick = $("#wmp-add-mini").onclick = () => $("#file").click();
+$("#file").onchange = e => { addAudioFiles(e.target.files); e.target.value = ""; };
+$("#wmp-dropzone").addEventListener("dragover", e => e.preventDefault());
+$("#wmp-dropzone").addEventListener("drop", e => { e.preventDefault(); addAudioFiles(e.dataTransfer.files); });
+A.onended = () => loadTrack(cur + 1);
 
+/* WMP Slideshow + Visualizer Loop */
 setInterval(() => {
-  if (seeking) return;
-  const tr = TRACKS[cur];
-  let c = 0, d = 0;
-  if (tr.src) { c = A.currentTime || 0; d = A.duration || 0; }
-  else if (ytPlayer && ytReady && typeof ytPlayer.getCurrentTime === "function") {
-    c = ytPlayer.getCurrentTime() || 0; d = ytPlayer.getDuration() || 0;
-  }
-  if (d > 0) $("#seek").value = Math.min(1000, Math.round(c / d * 1000));
-  $("#lcd-time").textContent = `${fmtT(c)} / ${fmtT(d)}`;
-}, 400);
+  if (screenMode !== "slide") return;
+  slideIdx = (slideIdx + 1) % PHOTOS.length;
+  const img = $("#wmp-slide");
+  img.style.opacity = .25;
+  setTimeout(() => {
+    img.style.visibility = "visible";
+    img.src = B + PHOTOS[slideIdx].f;
+    img.style.objectPosition = PHOTOS[slideIdx].p;
+    img.style.opacity = 1;
+  }, 220);
+}, 4500);
 
-/* ---------- Global Actions, Desktop Icons, Clock, Lightbox ---------- */
+const vcv = $("#viz"), vctx = vcv.getContext("2d");
+let vdata;
+function loopWMP(ts) {
+  if (screenMode === "viz") {
+    const w = vcv.clientWidth || 298, h = vcv.clientHeight || 142;
+    if (vcv.width !== w) vcv.width = w;
+    if (vcv.height !== h) vcv.height = h;
+    vctx.fillStyle = "#060c1f";
+    vctx.fillRect(0, 0, w, h);
+    const n = 28, t = ts / 1000;
+    if (an && playing) {
+      if (!vdata) vdata = new Uint8Array(an.frequencyBinCount);
+      an.getByteFrequencyData(vdata);
+    }
+    const bw = w / n;
+    for (let i = 0; i < n; i++) {
+      const val = (an && playing && vdata) ? vdata[Math.floor(i * vdata.length * .7 / n)] / 255 : (.08 + .05 * Math.sin(t * 2 + i * .5));
+      const bh = Math.max(4, val * h * .8);
+      const g = vctx.createLinearGradient(0, h - bh, 0, h);
+      g.addColorStop(0, "#7de3ff"); g.addColorStop(.5, "#3b88f5"); g.addColorStop(1, "#38d96c");
+      vctx.fillStyle = g;
+      vctx.fillRect(i * bw + 2, h - bh, Math.max(2, bw - 4), bh);
+    }
+  }
+  if (cur >= 0) {
+    const tr = TR[cur], p = pos(), d = len(tr);
+    if (playing && !tr.src && d && p >= d) loadTrack(cur + 1);
+    if (!seeking && d > 0) $("#seek").value = Math.min(1000, Math.round(p / d * 1000));
+    $("#wmp-time").textContent = `${fmtT(p)} / ${fmtT(d)}`;
+  }
+  requestAnimationFrame(loopWMP);
+}
+requestAnimationFrame(loopWMP);
+
+/* ---------- Welcome Modal + Global Controls ---------- */
+function closeWelcome(playMusic) {
+  $("#welcome").classList.add("gone");
+  if (playMusic) { focusWin("w-wmp"); loadTrack(0); }
+}
+$("#wel-close").onclick = $("#wel-enter").onclick = () => closeWelcome(false);
+$("#wel-play").onclick = () => closeWelcome(true);
+$("#reopen-wel").onclick = () => { $("#welcome").classList.remove("gone"); document.activeElement.blur(); };
+
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-g]");
   if (g) { go(gi(g.dataset.g)); focusWin("w-port"); return; }
@@ -1181,10 +1437,7 @@ document.addEventListener("click", e => {
     return;
   }
 
-  if (!e.target.closest("#sm,#start")) {
-    $("#sm").classList.remove("on");
-    $("#start").classList.remove("on");
-  }
+  if (!e.target.closest("#sm,#start")) $("#sm").classList.remove("on");
 });
 
 document.querySelectorAll(".di").forEach(d => {
@@ -1201,13 +1454,10 @@ document.querySelectorAll(".di").forEach(d => {
   d.onkeydown = e => { if (e.key === "Enter") d.ondblclick(); };
 });
 
-$("#start").onclick = () => {
-  const on = $("#sm").classList.toggle("on");
-  $("#start").classList.toggle("on", on);
-};
+$("#start").onclick = () => $("#sm").classList.toggle("on");
 $("#lb").onclick = e => { if (e.target === $("#lb") || e.target === $("#lbx")) $("#lb").classList.remove("on"); };
 addEventListener("keydown", e => {
-  if (e.key === "Escape") { $("#lb").classList.remove("on"); $("#sm").classList.remove("on"); $("#start").classList.remove("on"); }
+  if (e.key === "Escape") { $("#lb").classList.remove("on"); $("#sm").classList.remove("on"); closeWelcome(false); }
 });
 
 function spark(x, y, ch) {
@@ -1227,9 +1477,7 @@ function spark(x, y, ch) {
 
 function updClock() {
   const d = new Date();
-  const tm = d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
-  const dt = d.toLocaleDateString([], {month:"numeric",day:"numeric",year:"numeric"});
-  $("#clock").innerHTML = `${tm}<br>${dt}`;
+  $("#clock").innerHTML = `${d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}<br>${d.toLocaleDateString([], {month:"numeric",day:"numeric",year:"numeric"})}`;
 }
 updClock(); setInterval(updClock, 20000);
 
@@ -1313,7 +1561,7 @@ function game(c) {
     st.o.forEach(cactus);
     cat();
     $("#sc").textContent = Math.floor(st.s);
-    x.fillStyle = "#111"; x.font = "700 16px Tahoma,sans-serif"; x.textAlign = "center";
+    x.fillStyle = "#111"; x.font = "700 16px 'Pixelify Sans',sans-serif"; x.textAlign = "center";
     if (!run) x.fillText("Tap or press space to start", 300, 52);
     if (st.dead) x.fillText("Hissss! Tap or press space to try again", 300, 52);
     raf = requestAnimationFrame(loop);
@@ -1322,7 +1570,7 @@ function game(c) {
   return () => { cancelAnimationFrame(raf); removeEventListener("keydown", kd); };
 }
 
-updateTrackMeta();
+renderWMPMenu();
 route();
 </script>
 </body>
